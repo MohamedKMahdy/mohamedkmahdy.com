@@ -30,7 +30,7 @@ dict(slug="bim-batch", title="BIM Batch", tag="Revit 2023 to 2027 · batch", cat
   body=["<strong>BIM Batch</strong> is a desktop application with a companion add-in that runs inside Revit without a window. It performs seven tasks in a single pass: an Autodesk Model Checker run, IFC and NWC exports, PDF and DWG exports of the sheets, a model health report and a change report. It starts the appropriate installed version of Revit in the background, opens each model once, runs every selected task and closes the model without saving.",
         "Models are taken from four sources: selected models in Autodesk Construction Cloud (ACC), an entire ACC folder, a local or network folder, or a fixed list of files. Folders are read again at every run, so newly added models are included, and the results can be uploaded back to ACC.",
         "A model that has not changed since the last successful run is skipped. All output is written to a single folder, together with a history workbook for Excel and Power BI and an optional Teams message after each run.",
-        "The same codebase also produces three single-task applications: <strong>Bulk Model Checker</strong>, <strong>IFC Bulk Export</strong> and <strong>NWC Bulk Export</strong>.",
+        "The same codebase also produces three single-task applications: <strong>Bulk Model Checker</strong>, <strong>IFC Bulk Export</strong> and <strong>NWC Bulk Export</strong>. <strong>Sheet Bulk Export</strong> is a separate application with the same design for the PDF and DWG export of sheets.",
         "One codebase covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights."],
   result="",
   hl="<strong>One codebase</strong> covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights.",
@@ -53,8 +53,8 @@ dict(slug="aps-raumbuch", title="Raumbuch", tag="Revit + web", cats="revit cloud
 dict(slug="clash-management", title="Clash Organizer", tag="Navisworks · clash tools", cats="clash",
   card="Groups thousands of Navisworks clashes by building zone and preserves their status and comments when a clash test is run again.",
   head="A Navisworks add-in that groups clashes by zone and transfers their status.",
-  stack=["C#", "Navisworks API 2022 to 2027", "WPF", "xUnit"],
-  body=["<strong>Clash Organizer</strong> is an add-in for Navisworks Manage 2022 to 2027. It has three functions.",
+  stack=["C#", "Navisworks API 2023 to 2027", "WPF", "xUnit"],
+  body=["<strong>Clash Organizer</strong> is an add-in for Navisworks Manage 2023 to 2027. It has three functions.",
         "<strong>Zones.</strong> Clashes are grouped by the zone in which they are located, with one group per zone, or the zone name is placed in front of each clash name. A zone can be any 3D object: a mass, a room, or a separate zones model. The actual shape is used, not a bounding box, and where zones overlap the smallest one takes precedence.",
         "<strong>Status transfer.</strong> The status, assignee, approval, description and comments of each clash are saved and then restored to the same clashes in the same file or in another one, including from a Navisworks XML clash report. Clashes are matched first by their unique ID and then by the pair of elements.",
         "<strong>Clean-up.</strong> Clashes can be taken out of their groups again, and zone names can be removed from the clash names.",
@@ -102,11 +102,11 @@ dict(slug="boq-builder", title="BOQ Builder", tag="Revit · cost planning", cats
 dict(slug="interior-finishes", title="Interior Finishes", tag="Revit · interior finishes", cats="revit",
   card="Models the wall, floor, skirting and ceiling finishes of every room in Revit and keeps them correct when the design changes.",
   head="Wall, floor, skirting and ceiling finishes modelled per room in Revit.",
-  stack=["C#", "Revit API 2024 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF", "extensible storage", "no third-party libraries"],
+  stack=["C#", "Revit API 2023 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF", "extensible storage", "no third-party libraries"],
   body=["<strong>Interior Finishes</strong> is a Revit add-in that models the wall, floor, skirting and ceiling finishes of rooms. A finish is selected for each room, individually or for many rooms at once, in the current model or in a linked architect's model. The add-in creates a finish wall along each side of the room, a floor with cut-outs for columns and shafts, skirting that stops at doors, and a ceiling at room height. Door and window openings in the walls behind are cut through the finish walls. Lengths are displayed and entered in the project's own units.",
         "Every change is shown before anything is modelled. On a repeat run, existing finishes are updated and no duplicates are created, so tags and schedules remain valid: a new code changes the type, a room that has changed shape is remodelled, openings follow relocated doors, and a wall moved by up to 500 mm keeps its finish. A type that was changed manually is retained. The linked model is never modified.",
         "Finish types and materials are edited in a table or in Excel, where a new row creates a new type, with an optional naming convention. A single settings file holds the company standard."],
-  result="Tested end to end inside Revit, with 57 checks in Revit 2026: modelling, remodelling, manual edits, door openings, a moved and rotated linked model, and an Excel round trip. <strong>One codebase for Revit 2024 to 2027</strong>, with no third-party libraries.",
+  result="Tested end to end inside Revit, with 57 checks in Revit 2026: modelling, remodelling, manual edits, door openings, a moved and rotated linked model, and an Excel round trip. <strong>One codebase for Revit 2023 to 2027</strong>, with no third-party libraries.",
   media=[("img","img/interior-finishes-room-finishes.png","Room Finishes","Codes per room from a linked model, then save and draw. Captured in Revit 2026."),
          ("imgn","img/interior-finishes-ribbon.png","The Interior Finishes ribbon panel","Four tools: Room Finishes, Finish Types, Finish Materials and Settings."),
          ("img","img/interior-finishes-finish-types.png","Finish Types","Edit types here or in Excel; a row marked NEW creates a new type."),
@@ -115,6 +115,16 @@ dict(slug="interior-finishes", title="Interior Finishes", tag="Revit · interior
          ("video","video/finishes-drawer.mp4","An earlier version: drawing finishes","Reads room finishes and draws the walls, floors and skirting."),
          ("video","video/finishes-manager.mp4","An earlier version: finish types","Finish types exported, edited in Excel and written back to the model."),
          ("video","video/materials-manager.mp4","An earlier version: finish materials","The same round trip for finish materials.")]),
+
+dict(slug="revit-add-ins", title="Revit Productivity Add-ins", tag="Revit 2023 to 2027 · 10 tools", cats="revit cloud",
+  card="Nine Revit add-ins and one web app for Autodesk Docs: clash bypasses, pipe and duct connections, parameter values, component catalogs, legends, linked callouts and model handover.",
+  head="Nine Revit add-ins and one web app for Autodesk Docs.",
+  stack=["C#", ".NET Framework 4.8 / .NET 8 / .NET 10", "Revit API", "WPF", "ASP.NET Core", "Autodesk Platform Services"],
+  body=["Ten tools developed in 2026: nine add-ins for Revit 2023 to 2027 and one web app for Autodesk Docs. Most of the add-ins open a docked panel in German or English, show a preview before anything changes, and apply their changes in one step that Undo reverses. Linked models are only read.",
+        "Each add-in has builds for .NET Framework 4.8 (Revit 2023 and 2024), .NET 8 (Revit 2025 and 2026) and .NET 10 (Revit 2027), unit tests that run without Revit, and a per-user installer that needs no administrator rights."],
+  result="",
+  tiles="img/revit-add-ins.png",
+  media=[]),
 
 dict(slug="acc-integrations", title="ACC Backup", tag="ACC · backups", cats="cloud",
   card="Copies Autodesk Construction Cloud projects to a local drive every week, downloading only what has changed.",
@@ -168,7 +178,7 @@ dict(slug="bim-analytics", title="BIM Analytics", tag="Power BI · 9 dashboards"
   stack=["Power BI", "DAX", "SharePoint", "BIM 360 / ACC", "Revizto", "Python"],
   body=["Automated Power BI dashboards and reporting pipelines for BIM coordination: model health, clash detection, open issues, ACC account administration, resourcing and team assessment.",
         "Each dashboard reads directly from project data and refreshes on a schedule. The dashboards are published as project information hubs on SharePoint.",
-        "In 2026 the content of one programme's 52 Power BI files (model health across 376 Revit models, clash trends, issues and account administration) was rebuilt as <strong>one self-contained HTML page</strong>. It opens offline in any browser, does not require Power BI, and excludes all personal data.",
+        "In 2026 the content of one programme's 52 Power BI files (model health across 376 Revit models, clash trends, issues and account administration) was rebuilt as <strong>BIM Project Health</strong>, one self-contained HTML page. It opens offline in any browser, does not require Power BI, and excludes all personal data.",
         "Developed and refined across three organisations."],
   result="",
   media=[("img","img/image12.png","Project information hub: home page",""),
@@ -243,7 +253,7 @@ FEATURES = {
  'Matches clashes by their unique ID first, then by the pair of clashing elements; a clash with two possible matches is left alone',
  'Clean up: moves clashes out of their groups, or removes the zone names again',
  'Every action applies to the selected clash tests and is a single undo step',
- 'One add-in for Navisworks Manage 2022 to 2027, with its own ribbon tab, keyboard shortcuts and a per-user install'],
+ 'One add-in for Navisworks Manage 2023 to 2027, with its own ribbon tab, keyboard shortcuts and a per-user install'],
 'clash-matrix': [
  'Clash rules instead of matrix cells: a rule says how two sets of elements are tested, and the most specific rule wins',
  'Each side of a rule can be everything, a discipline, a tag or a single clash group',
@@ -300,7 +310,7 @@ FEATURES = {
  'Finish types and materials in a table or in Excel; new rows create new types',
  'Optional naming convention assembled from selectable parts',
  'One settings file holds the company standard and can be shared from a server; any template works',
- 'No extra project parameters and no third-party libraries; Revit 2024 to 2027 from one codebase'],
+ 'No extra project parameters and no third-party libraries; Revit 2023 to 2027 from one codebase'],
 'acc-integrations': [
  'Choose ACC and BIM 360 projects, folders and a destination; the latest version of every document is saved under its ACC name',
  'One dated folder per project and run, with a report and a list of every file and its ACC version',
@@ -347,7 +357,18 @@ FEATURES = {
  'ACC account administration: user load, products, companies, project sizes and model opening times',
  'Resourcing and team assessment dashboards',
  'Project information hubs on SharePoint with scheduled refresh',
- 'Offline rebuild: 52 Power BI files decoded into one self-contained HTML page with a project picker on every tab, no Power BI needed, and no personal data'],
+ 'Offline rebuild, BIM Project Health: 52 Power BI files decoded into one self-contained HTML page with a project picker on every tab, no Power BI needed, and no personal data'],
+'revit-add-ins': [
+ 'Clash Assist: finds where pipes and ducts clash with structure and other MEP elements, also in linked models, and proposes a bypass for each clash with 45 or 90 degree fittings from the routing preferences, applied one clash at a time',
+ 'MEP Connect: connects two open pipe or duct ends with straight pieces and the fittings from the routing preferences, in line, with an offset, with a size change or to another level',
+ 'Value Harmonizer: compares parameter values with a reference list of allowed values and synonyms from Excel or CSV, proposes the allowed spelling with a confidence and a reason, and replaces the approved values; numbers must stay equal, so F30 never becomes F60',
+ 'Parameter Transfer: copies values to related elements by rules, such as the number and name of the room, space or area an element lies in, including rooms in linked models',
+ 'Component Catalog: groups walls, floors, ceilings, roofs, doors and windows by their attributes (layer build-up, thickness, fire rating, U-value), gives each combination a stable catalog code, writes it into the elements and exports the catalog to Excel and PDF',
+ 'Legend Builder: creates and updates legends of types, MEP systems, line styles, filled regions and materials from vector elements only, for the whole model, one view or each sheet',
+ 'Linked Callouts: draws the detail callouts, section marks and elevation marks of a linked Revit model in the host plans, with the detail and sheet numbers of the linked model',
+ 'Group Membership: writes the name of each element\'s group, nested groups included, into a shared parameter and adds a view filter, so elements inside and outside groups can be filtered, scheduled and edited in bulk',
+ 'Handover Cleanup: makes a clean copy of a model for handover from a reusable profile, removing working views, sheets and schedules that are not delivered, detaching links and imports, purging unused content and writing an HTML and Excel report; the original model is never changed',
+ 'WIP to Shared: a web app that copies published Revit cloud models from the WIP folders to the Shared folders of an Autodesk Docs project per discipline, optionally publishing them without links first; it never deletes, renames or moves files'],
 'curtain-panels': [
  'Panel Generator: creates and edits curtain panels across the whole facade',
  'Panel Scheduler: builds and exports panel schedules',
@@ -368,6 +389,12 @@ GLOSSARY = [
  ("Schedule", r"\b(panel|Revit) schedules?\b|\bschedules keep\b", "A table in Revit that lists elements and their data, for example every door with its size."),
  ("Curtain wall", r"\bcurtain (wall|panel)s?\b", "A building facade made of glass and frame panels hung on the structure, as on most office towers."),
  ("Clash", r"\bclash(es)?\b", "A place where two parts of a building model collide, for example a pipe running through a beam."),
+ ("MEP", r"\bMEP\b", "Mechanical, electrical and plumbing: the building services, such as pipes, ducts and cable trays."),
+ ("Routing preferences", r"\brouting preferences\b", "The settings of a pipe or duct type that decide which fittings Revit uses at bends, junctions and changes of size."),
+ ("Legend", r"\blegends?\b", "A Revit view that explains the symbols, line styles and materials used in a set of drawings."),
+ ("Callout", r"\bcallouts?\b", "A marked area on a plan that refers to a more detailed drawing of that area, labelled with the detail and sheet number."),
+ ("U-value", r"\bU-value\b", "A measure of how much heat passes through a wall, floor or roof. A lower value means better insulation."),
+ ("Autodesk Docs", r"\bAutodesk Docs\b", "The document management part of Autodesk Construction Cloud, where models are kept in folders such as Work in Progress (WIP) and Shared."),
  ("ACC / BIM 360", r"\b(ACC|BIM 360|Autodesk Construction Cloud)\b", "Autodesk Construction Cloud, an online platform where project teams store and share models and documents. BIM 360 is the older version."),
  ("IFC", r"\bIFC\b", "An open file format for building models that any BIM software can read. It is maintained by buildingSMART."),
  ("NWC", r"\bNWC\b", "The file format Navisworks uses to bring in Revit models."),
@@ -676,7 +703,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-betw
 .crumb{display:inline-block;font-size:14px;font-weight:500;margin:36px 0 0;color:var(--fg-soft)}
 .crumb:hover{color:var(--accent)}
 .phead{padding:22px 0 36px}
-.phead h1{margin-bottom:12px}
+.phead h1{margin-bottom:12px;text-wrap:balance}
 .phead .subtitle{font-size:clamp(19px,2.6vw,22px);line-height:1.45;color:var(--fg);margin:0 0 24px;font-weight:500;letter-spacing:-.015em}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .chips li{font-size:13px;font-weight:500;color:var(--fg-soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
@@ -875,6 +902,8 @@ def contact(root):
 </div></footer>"""
 
 def thumb_for(p):
+    if p.get('tiles') and os.path.exists(os.path.join(SITE, p['tiles'])):
+        return f'<img src="{p["tiles"]}" alt="" loading="lazy">'
     for kind, src, *_ in p['media']:
         if kind in ('img', 'imgn'):
             return f'<img src="{src}" alt="" loading="lazy">'
@@ -959,7 +988,7 @@ def build_index():
   <img class="photo" src="img/headshot.jpg" alt="Portrait of {NAME}" width="200" height="200">
 </div>
   <div class="stats">
-    <div class="stat"><b>~20</b><span>tools delivered</span></div>
+    <div class="stat"><b>~30</b><span>tools built</span></div>
     <div class="stat"><b>6</b><span>years in AEC</span></div>
     <div class="stat"><b>6</b><span>organisations</span></div>
     <div class="stat"><b>3</b><span>countries</span></div>
@@ -1026,6 +1055,42 @@ def build_index():
 <script>{JS_THEME}
 {JS_FILTER}</script>
 </body></html>"""
+
+# ---------------------------------------------------------------- card picture for a collection
+# A project without screenshots (key `tiles`) gets a 1280 x 720 card picture of its tools as named
+# tiles, taken from the feature list ("Name: what it does"), so a renamed tool updates the picture
+# on the next build. Needs Pillow and the macOS system font; without them the card shows its title.
+def build_tiles(p):
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        def sf(n, weight):
+            f = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", n)
+            f.set_variation_by_axes([100, min(96, max(17, n)), 400, weight])  # width, optical size, grade, weight
+            return f
+        sf(10, 400)
+    except Exception:
+        return False
+    names = [f.split(":")[0] for f in p['features']]
+    S = 2  # drawn at twice the size, then reduced, for smooth edges
+    W, H, PAD, GAP, COLS = 1280 * S, 720 * S, 56 * S, 18 * S, 2
+    rows = -(-len(names) // COLS)
+    tw, th = (W - 2 * PAD - (COLS - 1) * GAP) // COLS, (H - 2 * PAD - (rows - 1) * GAP) // rows
+    im = Image.new("RGB", (W, H), (250, 250, 250))
+    d = ImageDraw.Draw(im)
+    name_f, init_f = sf(44 * S, 590), sf(26 * S, 640)
+    icon = th - 2 * 20 * S
+    for i, name in enumerate(names):
+        x, y = PAD + (i % COLS) * (tw + GAP), PAD + (i // COLS) * (th + GAP)
+        d.rounded_rectangle([x, y + 2 * S, x + tw, y + th + 2 * S], 16 * S, fill=(240, 240, 241))  # soft drop
+        d.rounded_rectangle([x, y, x + tw, y + th], 16 * S, fill=(255, 255, 255), outline=(228, 228, 231), width=2 * S)
+        ix, iy = x + 20 * S, y + (th - icon) // 2
+        d.rounded_rectangle([ix, iy, ix + icon, iy + icon], 14 * S, fill=(24, 24, 27))
+        initials = "".join(w[0] for w in name.split() if w[0].isupper())[:2]
+        d.text((ix + icon / 2, iy + icon / 2), initials, font=init_f, fill=(250, 250, 250), anchor="mm")
+        d.text((ix + icon + 24 * S, y + th / 2), name, font=name_f, fill=(24, 24, 27), anchor="lm")
+    im = im.resize((W // S, H // S), Image.LANCZOS)
+    im.save(os.path.join(SITE, p['tiles']), optimize=True)
+    return True
 
 # ---------------------------------------------------------------- link preview images
 # One 1200 x 630 card per project page, so a shared link (LinkedIn, Teams, Slack) shows the project
@@ -1115,7 +1180,11 @@ def build_project(i, p):
     # Everyday words (add-in, family, sheet...) match in any case; acronyms and names only as written.
     terms = [(t, d) for t, rx, d in GLOSSARY if re.search(rx, text, 0 if t.isupper() or " " in t or t in ("Revit", "Navisworks", "Speckle") else re.I)]
     gloss = ('<h2>Glossary</h2><dl class="gloss">' + "".join(f"<div><dt>{t}</dt><dd>{d}</dd></div>" for t, d in terms) + '</dl>') if terms else ""
-    feats = ('<h2>Features</h2><ul class="features">' + "".join(f"<li>{html.escape(f, quote=False)}</li>" for f in p['features']) + '</ul>') if p.get('features') else ""
+    # On a collection page (key `tiles`) each entry is "Tool name: what it does", shown as a tool list with the name in bold.
+    def feat(f):
+        name, sep, rest = f.partition(": ") if p.get('tiles') else ("", "", f)
+        return f"<strong>{html.escape(name, quote=False)}</strong>: {html.escape(rest, quote=False)}" if sep else html.escape(f, quote=False)
+    feats = (f'<h2>{"Tools" if p.get("tiles") else "Features"}</h2><ul class="features">' + "".join(f"<li>{feat(f)}</li>" for f in p['features']) + '</ul>') if p.get('features') else ""
     res = f'<div class="result"><span>Result</span>{p["result"]}</div>' if p['result'] else ""
     pnote = f'<p class="pnote">{p["note"]}</p>' if p.get('note') else ""
     chips = "".join(f"<li>{s}</li>" for s in p['stack'])
@@ -1230,6 +1299,9 @@ os.makedirs(OUT_PROJ, exist_ok=True)
 open(os.path.join(SITE, "CNAME"), "w").write(DOMAIN + "\n")
 CSS_VER = hashlib.sha1(CSS.encode()).hexdigest()[:8]
 open(os.path.join(SITE, 'style.css'), 'w').write(CSS)
+for p in P:
+    if p.get('tiles'):
+        build_tiles(p)
 open(os.path.join(SITE, 'index.html'), 'w').write(build_index())
 og_made = [build_og(p) for p in P]
 if PUBLISH_NOTES:

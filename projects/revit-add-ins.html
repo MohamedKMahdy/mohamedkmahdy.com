@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revit Productivity Add-ins | Mohamed K. Mahdy</title>
+<meta name="description" content="Nine Revit add-ins and one web app for Autodesk Docs: clash bypasses, pipe and duct connections, parameter values, component catalogs, legends, linked callouts and model handover.">
+<link rel="canonical" href="https://mohamedkmahdy.com/projects/revit-add-ins">
+<meta property="og:title" content="Revit Productivity Add-ins | Mohamed K. Mahdy">
+<meta property="og:description" content="Nine Revit add-ins and one web app for Autodesk Docs: clash bypasses, pipe and duct connections, parameter values, component catalogs, legends, linked callouts and model handover.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedkmahdy.com/projects/revit-add-ins">
+<meta property="og:site_name" content="Mohamed K. Mahdy">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/revit-add-ins.png?v=8b7993d4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/revit-add-ins.png?v=8b7993d4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%2309090b'/><text x='50' y='66' text-anchor='middle' font-size='44' font-weight='700' font-family='Inter,Arial,sans-serif' fill='%23fafafa'>MK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=75ac88f7">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><i aria-hidden="true">MK</i><span>Mohamed K. Mahdy</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a class="hide-sm" href="../index.html#experience">Experience</a>
+    <a href="../index.html#about">About</a>
+    <a class="cta" href="../index.html#contact">Contact</a>
+  </nav>
+  <button id="tt" type="button" aria-label="Switch between light and dark theme">◐</button>
+</div></header>
+
+<main id="main">
+<div class="band"><div class="wrap read">
+  <a class="crumb" href="../index.html#work">← All projects</a>
+  <div class="phead">
+    <span class="tag">Revit 2023 to 2027 · 10 tools</span>
+    <h1>Revit Productivity Add-ins</h1>
+    <p class="subtitle">Nine Revit add-ins and one web app for Autodesk Docs.</p>
+    <ul class="chips" aria-label="Built with"><li>C#</li><li>.NET Framework 4.8 / .NET 8 / .NET 10</li><li>Revit API</li><li>WPF</li><li>ASP.NET Core</li><li>Autodesk Platform Services</li></ul>
+  </div>
+</div></div>
+<section><div class="wrap read pbody">
+  <h2>Overview</h2>
+  <p>Ten tools developed in 2026: nine add-ins for Revit 2023 to 2027 and one web app for Autodesk Docs. Most of the add-ins open a docked panel in German or English, show a preview before anything changes, and apply their changes in one step that Undo reverses. Linked models are only read.</p><p>Each add-in has builds for .NET Framework 4.8 (Revit 2023 and 2024), .NET 8 (Revit 2025 and 2026) and .NET 10 (Revit 2027), unit tests that run without Revit, and a per-user installer that needs no administrator rights.</p>
+  
+  <h2>Tools</h2><ul class="features"><li><strong>Clash Assist</strong>: finds where pipes and ducts clash with structure and other MEP elements, also in linked models, and proposes a bypass for each clash with 45 or 90 degree fittings from the routing preferences, applied one clash at a time</li><li><strong>MEP Connect</strong>: connects two open pipe or duct ends with straight pieces and the fittings from the routing preferences, in line, with an offset, with a size change or to another level</li><li><strong>Value Harmonizer</strong>: compares parameter values with a reference list of allowed values and synonyms from Excel or CSV, proposes the allowed spelling with a confidence and a reason, and replaces the approved values; numbers must stay equal, so F30 never becomes F60</li><li><strong>Parameter Transfer</strong>: copies values to related elements by rules, such as the number and name of the room, space or area an element lies in, including rooms in linked models</li><li><strong>Component Catalog</strong>: groups walls, floors, ceilings, roofs, doors and windows by their attributes (layer build-up, thickness, fire rating, U-value), gives each combination a stable catalog code, writes it into the elements and exports the catalog to Excel and PDF</li><li><strong>Legend Builder</strong>: creates and updates legends of types, MEP systems, line styles, filled regions and materials from vector elements only, for the whole model, one view or each sheet</li><li><strong>Linked Callouts</strong>: draws the detail callouts, section marks and elevation marks of a linked Revit model in the host plans, with the detail and sheet numbers of the linked model</li><li><strong>Group Membership</strong>: writes the name of each element's group, nested groups included, into a shared parameter and adds a view filter, so elements inside and outside groups can be filtered, scheduled and edited in bulk</li><li><strong>Handover Cleanup</strong>: makes a clean copy of a model for handover from a reusable profile, removing working views, sheets and schedules that are not delivered, detaching links and imports, purging unused content and writing an HTML and Excel report; the original model is never changed</li><li><strong>WIP to Shared</strong>: a web app that copies published Revit cloud models from the WIP folders to the Shared folders of an Autodesk Docs project per discipline, optionally publishing them without links first; it never deletes, renames or moves files</li></ul>
+  <h2>Glossary</h2><dl class="gloss"><div><dt>Revit</dt><dd>Autodesk's main software for designing buildings as BIM models. It is widely used by architects and engineers.</dd></div><div><dt>Add-in</dt><dd>A small program that runs inside another program, here inside Revit or Navisworks, and adds new buttons and features to it.</dd></div><div><dt>Sheet</dt><dd>A drawing page in Revit, ready to print or send out.</dd></div><div><dt>Linked model</dt><dd>A model from another file, often from another team, shown inside the current model for reference but kept separate from it.</dd></div><div><dt>Clash</dt><dd>A place where two parts of a building model collide, for example a pipe running through a beam.</dd></div><div><dt>MEP</dt><dd>Mechanical, electrical and plumbing: the building services, such as pipes, ducts and cable trays.</dd></div><div><dt>Routing preferences</dt><dd>The settings of a pipe or duct type that decide which fittings Revit uses at bends, junctions and changes of size.</dd></div><div><dt>Legend</dt><dd>A Revit view that explains the symbols, line styles and materials used in a set of drawings.</dd></div><div><dt>Callout</dt><dd>A marked area on a plan that refers to a more detailed drawing of that area, labelled with the detail and sheet number.</dd></div><div><dt>U-value</dt><dd>A measure of how much heat passes through a wall, floor or roof. A lower value means better insulation.</dd></div><div><dt>Autodesk Docs</dt><dd>The document management part of Autodesk Construction Cloud, where models are kept in folders such as Work in Progress (WIP) and Shared.</dd></div></dl>
+  
+</div></section>
+
+<section><div class="wrap"><div class="pn">
+  <a href="interior-finishes.html"><small>← Previous project</small><b>Interior Finishes</b></a>
+  <a class="next" href="acc-integrations.html"><small>Next project →</small><b>ACC Backup</b></a>
+</div></div></section>
+</main>
+
+<section id="contact"><div class="wrap"><div class="contact">
+  <h2>Contact</h2>
+  <div class="links">
+    <a class="btn primary" href="mailto:mohamedkmahdy@outlook.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/mohamedkmahdy/" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/MohamedKMahdy" rel="noopener">GitHub</a>
+  </div>
+</div></div></section>
+<footer><div class="wrap">
+  <span>© 2026 Mohamed K. Mahdy · Munich, Germany</span>
+  <span>No trackers, no cookies.</span>
+</div></footer>
+<script>(function(){var r=document.documentElement,t=document.getElementById('tt'),s=null;
+try{s=localStorage.getItem('theme')}catch(e){}
+if(s)r.setAttribute('data-theme',s);
+t.addEventListener('click',function(){var c=r.getAttribute('data-theme');
+if(!c)c='light';
+var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('theme',n)}catch(e){}});})();</script>
+</body></html>

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../style.css?v=de6d1d4b">
+<link rel="stylesheet" href="../style.css?v=75ac88f7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,14 +42,14 @@
     <span class="tag">Revit · interior finishes</span>
     <h1>Interior Finishes</h1>
     <p class="subtitle">Wall, floor, skirting and ceiling finishes modelled per room in Revit.</p>
-    <ul class="chips" aria-label="Built with"><li>C#</li><li>Revit API 2024 to 2027</li><li>.NET Framework 4.8 / .NET 8 / .NET 10</li><li>WPF</li><li>extensible storage</li><li>no third-party libraries</li></ul>
+    <ul class="chips" aria-label="Built with"><li>C#</li><li>Revit API 2023 to 2027</li><li>.NET Framework 4.8 / .NET 8 / .NET 10</li><li>WPF</li><li>extensible storage</li><li>no third-party libraries</li></ul>
   </div>
 </div></div>
 <section><div class="wrap read pbody">
   <h2>Overview</h2>
   <p><strong>Interior Finishes</strong> is a Revit add-in that models the wall, floor, skirting and ceiling finishes of rooms. A finish is selected for each room, individually or for many rooms at once, in the current model or in a linked architect's model. The add-in creates a finish wall along each side of the room, a floor with cut-outs for columns and shafts, skirting that stops at doors, and a ceiling at room height. Door and window openings in the walls behind are cut through the finish walls. Lengths are displayed and entered in the project's own units.</p><p>Every change is shown before anything is modelled. On a repeat run, existing finishes are updated and no duplicates are created, so tags and schedules remain valid: a new code changes the type, a room that has changed shape is remodelled, openings follow relocated doors, and a wall moved by up to 500 mm keeps its finish. A type that was changed manually is retained. The linked model is never modified.</p><p>Finish types and materials are edited in a table or in Excel, where a new row creates a new type, with an optional naming convention. A single settings file holds the company standard.</p>
-  <div class="result"><span>Result</span>Tested end to end inside Revit, with 57 checks in Revit 2026: modelling, remodelling, manual edits, door openings, a moved and rotated linked model, and an Excel round trip. <strong>One codebase for Revit 2024 to 2027</strong>, with no third-party libraries.</div>
-  <h2>Features</h2><ul class="features"><li>Choose wall, floor, skirting and ceiling finishes per room, in this model or a linked model</li><li>Set finishes for many rooms at once; filter by floor, by search or by any room property; group rooms by name</li><li>Draws finish walls along the room edges, a floor per room with cut-outs, skirting that stops at doors, and a ceiling at the room height</li><li>Cuts door and window openings through the finish walls from the walls behind, linked or not</li><li>Plan, preview, apply: every change is shown before anything is drawn</li><li>A repeat run updates existing finishes in place, keeps manual edits, and does not restore skirting that was deleted</li><li>A wall moved by up to 500 mm takes its finish wall with it, keeping the same element and its tags; walls are matched by the side that faces the room, so opposite walls of a narrow room are never mixed up</li><li>Revit warnings during updates are handled and logged instead of popping up</li><li>Height and floor offset can be set per room; lengths in the project's units</li><li>Remove drawn finishes per room and surface; a count of what was drawn in each room</li><li>Finish types and materials in a table or in Excel; new rows create new types</li><li>Optional naming convention assembled from selectable parts</li><li>One settings file holds the company standard and can be shared from a server; any template works</li><li>No extra project parameters and no third-party libraries; Revit 2024 to 2027 from one codebase</li></ul>
+  <div class="result"><span>Result</span>Tested end to end inside Revit, with 57 checks in Revit 2026: modelling, remodelling, manual edits, door openings, a moved and rotated linked model, and an Excel round trip. <strong>One codebase for Revit 2023 to 2027</strong>, with no third-party libraries.</div>
+  <h2>Features</h2><ul class="features"><li>Choose wall, floor, skirting and ceiling finishes per room, in this model or a linked model</li><li>Set finishes for many rooms at once; filter by floor, by search or by any room property; group rooms by name</li><li>Draws finish walls along the room edges, a floor per room with cut-outs, skirting that stops at doors, and a ceiling at the room height</li><li>Cuts door and window openings through the finish walls from the walls behind, linked or not</li><li>Plan, preview, apply: every change is shown before anything is drawn</li><li>A repeat run updates existing finishes in place, keeps manual edits, and does not restore skirting that was deleted</li><li>A wall moved by up to 500 mm takes its finish wall with it, keeping the same element and its tags; walls are matched by the side that faces the room, so opposite walls of a narrow room are never mixed up</li><li>Revit warnings during updates are handled and logged instead of popping up</li><li>Height and floor offset can be set per room; lengths in the project's units</li><li>Remove drawn finishes per room and surface; a count of what was drawn in each room</li><li>Finish types and materials in a table or in Excel; new rows create new types</li><li>Optional naming convention assembled from selectable parts</li><li>One settings file holds the company standard and can be shared from a server; any template works</li><li>No extra project parameters and no third-party libraries; Revit 2023 to 2027 from one codebase</li></ul>
   <h2>Glossary</h2><dl class="gloss"><div><dt>Revit</dt><dd>Autodesk's main software for designing buildings as BIM models. It is widely used by architects and engineers.</dd></div><div><dt>Add-in</dt><dd>A small program that runs inside another program, here inside Revit or Navisworks, and adds new buttons and features to it.</dd></div><div><dt>Linked model</dt><dd>A model from another file, often from another team, shown inside the current model for reference but kept separate from it.</dd></div></dl>
   
 </div></section>
@@ -59,7 +59,7 @@
 </div></section>
 <section><div class="wrap"><div class="pn">
   <a href="boq-builder.html"><small>← Previous project</small><b>BOQ Builder</b></a>
-  <a class="next" href="acc-integrations.html"><small>Next project →</small><b>ACC Backup</b></a>
+  <a class="next" href="revit-add-ins.html"><small>Next project →</small><b>Revit Productivity Add-ins</b></a>
 </div></div></section>
 </main>
 
