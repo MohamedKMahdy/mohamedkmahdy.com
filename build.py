@@ -15,11 +15,18 @@ EMAIL = "mohamedkmahdy@outlook.com"
 LINKEDIN = "https://www.linkedin.com/in/mohamedkmahdy/"
 GITHUB = "https://github.com/MohamedKMahdy"
 
-# Filter chips on the index; each project lists the keys it belongs to in `cats`.
-CATS = [("revit","Revit"), ("clash","Navisworks &amp; clashes"), ("cloud","Cloud &amp; web"),
-        ("data","Data &amp; dashboards"), ("ai","AI")]
-# Shown large under "Selected work", one per area of expertise; the rest go in the "More projects" grid.
+# Shown large under "Selected work", one per area of expertise.
 FEATURED = ["bim-batch", "speckle-llm", "aps-raumbuch"]
+# Every other project appears once on the home page, under one of these headings: (anchor, heading, slugs in order).
+# This order is also the order of the project pages (previous and next links) and of the sitemap.
+AREAS = [
+ ("modelling", "Modelling", ["interior-finishes", "mep-connect", "panel-generator", "auto-joiner", "worksets-manager"]),
+ ("model-data", "Model data and quantities", ["boq-builder", "component-catalog", "value-harmonizer", "parameter-transfer", "group-membership"]),
+ ("drawings", "Drawings and documentation", ["legend-builder", "linked-callouts", "cloud-revisions", "panel-drawings", "panel-scheduler", "panel-tagger"]),
+ ("clashes", "Clash detection and coordination", ["clash-management", "clash-matrix", "clash-assist"]),
+ ("delivery", "Content and model delivery", ["family-validation", "transfer-types", "handover-cleanup", "revit-transmitter"]),
+ ("cloud", "Cloud and dashboards", ["acc-integrations", "wip-to-shared", "bim-analytics"]),
+]
 
 # ---------------------------------------------------------------- projects
 P = [
@@ -116,15 +123,116 @@ dict(slug="interior-finishes", title="Interior Finishes", tag="Revit · interior
          ("video","video/finishes-manager.mp4","An earlier version: finish types","Finish types exported, edited in Excel and written back to the model."),
          ("video","video/materials-manager.mp4","An earlier version: finish materials","The same round trip for finish materials.")]),
 
-dict(slug="revit-add-ins", title="Revit Productivity Add-ins", tag="Revit 2023 to 2027 · 10 tools", cats="revit cloud",
-  card="Nine Revit add-ins and one web app for Autodesk Docs: clash bypasses, pipe and duct connections, parameter values, component catalogs, legends, linked callouts and model handover.",
-  head="Nine Revit add-ins and one web app for Autodesk Docs.",
-  stack=["C#", ".NET Framework 4.8 / .NET 8 / .NET 10", "Revit API", "WPF", "ASP.NET Core", "Autodesk Platform Services"],
-  body=["Ten tools developed in 2026: nine add-ins for Revit 2023 to 2027 and one web app for Autodesk Docs. Most of the add-ins open a docked panel in German or English, show a preview before anything changes, and apply their changes in one step that Undo reverses. Linked models are only read.",
-        "Each add-in has builds for .NET Framework 4.8 (Revit 2023 and 2024), .NET 8 (Revit 2025 and 2026) and .NET 10 (Revit 2027), unit tests that run without Revit, and a per-user installer that needs no administrator rights."],
+# `thumb` is the card picture on the home page and in link previews: the tool's own window or panel,
+# 1200 x 675 on a light background. The panel pictures are cut below the panel header.
+dict(slug="clash-assist", title="Clash Assist", tag="Revit · MEP clashes", cats="revit clash",
+  card="Finds where pipes and ducts clash with structure and other MEP elements, also in linked models, and proposes a tested bypass for each clash.",
+  head="A Revit add-in that proposes bypasses for pipe and duct clashes.",
+  stack=["C#", "Revit API 2023 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF", "Navisworks XML", "no third-party libraries"],
+  body=["<strong>Clash Assist</strong> is a Revit add-in for building services (MEP) engineers. It finds where pipes and ducts clash with structure, with each other and with other MEP elements, in the open model and in linked models, and proposes a tested bypass for each clash: an offset up, down or sideways with 45 or 90 degree fittings from the routing preferences, keeping a set clearance.",
+        "The search covers the active view, the selected pipes and ducts, or the pipes and ducts named in a Navisworks XML clash report. Each row of the result is one clash, or several clashes along one pipe or duct that a single bypass clears, with the proposal or the reason why there is none. Selecting a row selects the elements in Revit, zooms to the overlap and draws the bypass in the panel.",
+        "A proposal is applied one clash at a time, or the ticked proposals one after the other, and each bypass is one step that Undo reverses. A failed fitting or a new clash rolls the bypass back. Whole systems are never rerouted, structure and linked models are never changed, and a clash without a clean bypass is listed with its reason and left as it is."],
   result="",
-  tiles="img/revit-add-ins.png",
-  media=[]),
+  thumb="img/clash-assist.png",
+  media=[("img","img/clash-assist.png","The result list and a selected clash","Proposals and reasons per clash, and the bypass drawn for the selected one. Rendered outside Revit with sample data.")]),
+
+dict(slug="mep-connect", title="MEP Connect", tag="Revit · MEP", cats="revit",
+  card="Connects two open pipe or duct ends with straight pieces and the fittings from the routing preferences, after a plan and elevation preview.",
+  head="A Revit add-in that connects open pipe and duct ends.",
+  stack=["C#", "Revit API 2023 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF", "no third-party libraries"],
+  body=["<strong>MEP Connect</strong> is a Revit add-in that connects two open ends of pipes or ducts with straight pieces and the fittings defined in the routing preferences of the pipe or duct type: in line, with an offset, at a corner, up or down to another level, and with a change of size.",
+        "The two ends are picked in the model or taken from the selection. The panel draws the route as a plan view and an elevation, with its dimensions and a list of checks. Optionally, Revit builds the pieces as a trial and removes them at once, and the preview then lists the fittings that Revit actually placed.",
+        "One button builds the pieces and fittings in one step that Undo reverses. The two ends stay where they are and no other element is changed. A case that cannot be solved cleanly is refused with the reason, and nothing is changed."],
+  result="",
+  thumb="img/mep-connect.png",
+  media=[("img","img/mep-connect.png","Two previews: an offset and a rise to another level","Plan view, elevation and checks for each connection. Rendered outside Revit with sample data.")]),
+
+dict(slug="value-harmonizer", title="Value Harmonizer", tag="Revit · parameter values", cats="revit data",
+  card="Compares parameter values with a list of allowed values and synonyms, proposes the allowed spelling for each variant and replaces the approved values in one step.",
+  head="A Revit add-in that unifies the spelling of parameter values.",
+  stack=["C#", "Revit API 2023 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF", "no third-party libraries"],
+  body=["<strong>Value Harmonizer</strong> is a Revit add-in that compares the values of a text parameter with a reference list of allowed values and synonyms. For every value that has the same meaning but a different spelling, it proposes the allowed spelling with a confidence and a reason, and it replaces the approved values in one step that Undo reverses. Approved mappings that were not obvious are added to the list as synonyms, so that the next run finds them.",
+        "The list is read from Excel, CSV or the add-in's own JSON format, in any of three layouts, and the Excel file itself is never changed. Where no list exists, the add-in groups the spellings found in the model, and the correct spelling chosen for each group becomes the list.",
+        "Numbers must stay equal, so F30 never becomes F60. Read-only and formula-driven parameters are never written, type names, view names and sheet numbers are never offered, and linked models and family files are never changed."],
+  result="",
+  thumb="img/value-harmonizer.png",
+  media=[("img","img/value-harmonizer.png","A list built from the model, and the proposals","Spellings grouped into a value list, and each proposal with its confidence and reason. Rendered outside Revit with sample data.")]),
+
+dict(slug="parameter-transfer", title="Parameter Transfer", tag="Revit · parameters", cats="revit data",
+  card="Copies parameter values to related elements by rules, such as the number and name of the room an element lies in, also from linked models.",
+  head="A Revit add-in that copies parameter values between related elements by rules.",
+  stack=["C#", "Revit API 2023 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF"],
+  body=["<strong>Parameter Transfer</strong> is a Revit add-in that copies parameter values from one element to related elements by rules. The most common case is the number and name of the room an element lies in, copied into the floor, the ceiling, the wall, the door or the equipment itself. Values can also come from MEP spaces, from the areas of an area scheme, from the element's level or host, or from the element itself or its type.",
+        "Rule sets are chosen from presets or defined by the user. A preview lists the values to be written and the elements that cannot be resolved, for example an element under several rooms. The transfer is one step that Undo reverses, and the report can be saved as an Excel file.",
+        "Rooms, spaces and areas are also read from linked models, but elements in links are never written. Groups are never dissolved, and only project and shared parameters are written."],
+  result="",
+  thumb="img/parameter-transfer.png",
+  media=[("img","img/parameter-transfer.png","Rules and preview","The rules of a room book preset, and the preview of a transfer with the elements that are skipped. Rendered outside Revit with sample data.")]),
+
+dict(slug="component-catalog", title="Component Catalog", tag="Revit · component catalogs", cats="revit data",
+  card="Groups walls, floors, ceilings, roofs, doors and windows by their attributes, gives every combination a stable catalog code and exports the catalog to Excel and PDF.",
+  head="A Revit add-in that builds a component catalog from the model.",
+  stack=["C#", "Revit API 2023 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF", "extensible storage", "no third-party libraries"],
+  body=["<strong>Component Catalog</strong> is a Revit add-in for component catalogs. It reads defined attributes of the elements, builds the matrix of the distinct combinations with their counts, and gives every combination a catalog code such as AW-01, IW-01, T-01, F-01 or D-01. The codes are written into the elements in one step that Undo reverses, and the catalog is exported to Excel and PDF.",
+        "The attributes are layer build-up, thickness, fire rating, load-bearing function and U-value for walls, floors, ceilings and roofs; size, fire rating, and the thickness and function of the host wall for doors; and size and host wall thickness for windows.",
+        "Codes remain stable when the model changes. The register is stored in the model, known combinations keep their code, and new combinations receive the next free number. Codes can also be renamed, merged and split by hand."],
+  result="",
+  thumb="img/component-catalog.png",
+  media=[("img","img/component-catalog.png","Defining the catalog and building the matrix","The attributes of the wall catalog, and four catalog types with their codes and counts. Rendered outside Revit with sample data.")]),
+
+dict(slug="legend-builder", title="Legend Builder", tag="Revit · legends", cats="revit",
+  card="Creates and updates Revit legends of types, MEP systems, line styles, filled regions and materials, from vector elements only.",
+  head="A Revit add-in that creates and updates legends.",
+  stack=["C#", "Revit API 2023 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF"],
+  body=["<strong>Legend Builder</strong> is a Revit add-in that creates and updates legends from vector elements only: legend components, 2D family instances, detail lines, filled regions and text. It never places images.",
+        "It makes legends of family and system types from one or several categories, of MEP systems as lines in their colours, and of line styles, filled regions, 2D symbols and materials. A legend covers the whole model, one view, or one sheet, on which it is then placed.",
+        "Every run is one undo step after a preview, and a legend made by the add-in is updated in place. Layout profiles decide which fields a row holds and how the legend is laid out, and they are edited in a profile editor."],
+  result="",
+  thumb="img/legend-builder.png",
+  media=[("img","img/legend-builder.png","Categories and preview","The categories of a type legend, and the preview of an update with new, changed, removed and kept rows. Rendered outside Revit with sample data.")]),
+
+dict(slug="linked-callouts", title="Linked Callouts", tag="Revit · linked models", cats="revit",
+  card="Draws the detail callouts of a linked Revit model in the host plans, with the detail and sheet numbers of the linked model.",
+  head="A Revit add-in that shows the callouts of a linked model in the host plans.",
+  stack=["C#", "Revit API 2023 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF"],
+  body=["<strong>Linked Callouts</strong> is a Revit add-in that shows the detail callouts of a linked Revit model in the host model's own plans, with the detail number and sheet number of the linked model. Revit can show a linked view's text, tags and dimensions, but not its references, because they point to views and sheets that do not exist in the host model.",
+        "The add-in reads the callouts of the linked plans and draws them in the host plans: the outline, a leader and a bubble with the detail number above and the sheet number below. Each host plan takes the references of one linked plan, proposed by level and name. Section marks, elevation marks, and callouts in sections and elevations are optional.",
+        "One click updates everything after the link has changed, and one Undo reverses a run. Applying carries out exactly the preview: if the model has changed since, nothing is done and a new preview is shown. The linked model is only read."],
+  result="",
+  thumb="img/linked-callouts.png",
+  media=[("img","img/linked-callouts.png","Preview and options","The preview for three plans, the chosen link and plans, and the options. Rendered outside Revit with sample data.")]),
+
+dict(slug="group-membership", title="Group Membership", tag="Revit · groups", cats="revit data",
+  card="Writes the name of each element's group into a shared parameter, so that elements inside and outside groups can be filtered, scheduled and edited in bulk.",
+  head="A Revit add-in that marks which elements belong to groups.",
+  stack=["C#", "Revit API 2023 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF"],
+  body=["<strong>Group Membership</strong> is a Revit add-in that marks which elements are in groups. It writes the group name into a shared parameter: nested groups appear with the outer and the inner name, and elements outside groups carry no value. Elements outside groups can then be filtered, scheduled and edited in bulk.",
+        "A preview shows how many values will be set, changed and removed before anything is written. On request, the add-in adds a view filter for the elements in groups. It also selects the elements outside groups, the members of selected groups with their nested groups, or the topmost groups, and lists the group types with their instance counts."],
+  result="",
+  thumb="img/group-membership.png",
+  media=[("img","img/group-membership.png","Group types and preview","The group types with their instance counts, and the preview of a marking. Rendered outside Revit with sample data.")]),
+
+dict(slug="handover-cleanup", title="Handover Cleanup", tag="Revit · model handover", cats="revit",
+  card="Makes a clean copy of a Revit model for handover from a reusable profile, and reports what was removed, what was kept and why.",
+  head="A Revit add-in that prepares clean copies of models for handover.",
+  stack=["C#", "Revit API 2023 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "WPF", "no third-party libraries"],
+  body=["<strong>Handover Cleanup</strong> is a Revit add-in that makes a clean copy of a model for handover to the client. Driven by a reusable profile, it removes working views by view group and the sheets and schedules that are not delivered, detaches references (Revit links, CAD files, images and point clouds) and purges unused content.",
+        "A preview with counts comes first, and the original model is never changed. A report in HTML and Excel records what was removed, what was kept and why.",
+        "Several closed models can be cleaned in one run, after a dry run that writes a preview of each."],
+  result="",
+  thumb="img/handover-cleanup.png",
+  media=[("img","img/handover-cleanup.png","Preview and several models","The preview of a cleanup with protected views, and a dry run over five models. Rendered outside Revit with sample data.")]),
+
+dict(slug="wip-to-shared", title="WIP to Shared", tag="Autodesk Docs · web app", cats="cloud",
+  card="A web app that copies published Revit cloud models from the WIP folders to the Shared folders of an Autodesk Docs project, per discipline.",
+  head="A web app that copies published models from WIP to Shared in Autodesk Docs.",
+  stack=["C#", "ASP.NET Core 8", "Autodesk Platform Services", "Data Management API", "OpenID Connect", "Docker"],
+  body=["<strong>WIP to Shared</strong> is a web app that copies published Revit cloud models from the Work in Progress (WIP) folders to the Shared folders of an Autodesk Docs project, per discipline, so that nobody has to copy them by hand. Optionally, it first publishes the models without links.",
+        "A preview lists the models with their versions and states before anything is copied. Copying runs on demand or on a schedule, weekly or every few hours, on the server, even when nobody is signed in.",
+        "The app never deletes, renames or moves anything. It writes only into Shared folders that a person has confirmed once, and the stored Autodesk tokens are encrypted with AES-256."],
+  result="",
+  thumb="img/wip-to-shared.png",
+  media=[("img","img/wip-to-shared.png","Folder mappings","WIP folders mapped to Shared folders, with a proposal from the folder standard. Rendered with sample data.")]),
 
 dict(slug="acc-integrations", title="ACC Backup", tag="ACC · backups", cats="cloud",
   card="Copies Autodesk Construction Cloud projects to a local drive every week, downloading only what has changed.",
@@ -159,18 +267,46 @@ dict(slug="cloud-revisions", title="Cloud Revisions", tag="Revit add-in", cats="
   media=[("img","img/cloud-revisions-dashboard.jpg","The revision cloud dashboard","Filters by revision, view type, issue status and sheet, with linked charts. Rendered from the real template with sample data."),
          ("img","img/cloud-revisions-logo.png","The Cloud Revisions mark","")]),
 
-dict(slug="revit-automation", title="Revit Automation Suite", tag="4 tools · video", cats="revit",
-  card="Four Revit tools that automate repetitive model tasks: preparing files for issue, organising worksets, joining elements and copying types between projects.",
-  head="Four Revit add-ins for routine model tasks.",
-  stack=["C#", "Revit API", "WPF", "Excel interop"],
-  body=["Four C# add-ins on the Revit API, each automating a routine model task: preparing models for issue, setting up worksets, joining elements and copying types between projects.",
-        "The quantity and finishes tools from the same period have since developed into separate products, <a href=\"boq-builder.html\">BOQ Builder</a> and <a href=\"interior-finishes.html\">Interior Finishes</a>, and are presented on their own pages. All demonstrations below use a generic sample model."],
+dict(slug="revit-transmitter", title="Revit-Transmitter", tag="Revit · model issue", cats="revit",
+  card="Prepares Revit models for issue: detaches them with worksets kept or removed, purges unused elements and saves clean copies.",
+  head="A Revit add-in that prepares models for issue.",
+  stack=["C#", "Revit API", "WPF"],
+  body=["<strong>Revit-Transmitter</strong> is a Revit add-in that prepares models for issue. It detaches a model with its worksets kept or removed, purges unused elements and saves a clean copy to a chosen folder. Linked Revit models can be selected and are transmitted together with the model.",
+        "The views and sheets to keep are chosen in the same window: all views, only the views placed on sheets, or the views on sheets together with selected views. Alternatively, all sheets are removed and only chosen views are kept."],
   result="",
-  media=[("video","video/revit-transmitter.mp4","Revit-Transmitter","Detaches models with worksets kept or removed, purges unused elements and prepares files ready for issue."),
-         ("video","video/worksets-manager.mp4","Worksets Manager","Creates standard worksets from Excel or by UniFormat code, then puts every element in the right one."),
-         ("video","video/auto-joiner.mp4","Auto Joiner","Joins and unjoins every overlapping element of the chosen categories in one pass."),
-         ("video","video/transfer-types.mp4","Transfer Types","Choose Revit projects from a folder tree and copy types and families between them in bulk."),
-         ("img","img/image54.png","Auto Joiner: interface","")]),
+  thumb="img/revit-transmitter.png",
+  media=[("video","video/revit-transmitter.mp4","A model prepared for issue","Demonstrated on a generic sample model.")]),
+
+dict(slug="worksets-manager", title="Worksets Manager", tag="Revit · worksets", cats="revit",
+  card="Creates standard worksets from Excel or by UniFormat code, then assigns every element to the right one.",
+  head="A Revit add-in that creates worksets and assigns elements to them.",
+  stack=["C#", "Revit API", "WPF", "Excel interop"],
+  body=["<strong>Worksets Manager</strong> is a Revit add-in that sets up the worksets of a model and assigns every element to the right one. Standard worksets are created from an Excel list, with their descriptions, or by UniFormat code.",
+        "A second window lists the element types of the model by category, each with a choice of workset, and assigns them in one step, either per type or for whole categories."],
+  result="",
+  thumb="img/worksets-manager.png",
+  media=[("video","video/worksets-manager.mp4","Worksets created and assigned","Demonstrated on a generic sample model.")]),
+
+dict(slug="auto-joiner", title="Auto Joiner", tag="Revit · geometry", cats="revit",
+  card="Joins or unjoins every overlapping element of the chosen categories in one pass, so that walls, floors and beams meet cleanly.",
+  head="A Revit add-in that joins and unjoins overlapping elements in bulk.",
+  stack=["C#", "Revit API", "WPF"],
+  body=["<strong>Auto Joiner</strong> is a Revit add-in that joins the geometry of every overlapping pair of elements from two chosen categories in one pass, for example walls with floors or beams with columns, so that they meet cleanly.",
+        "The elements can be limited to chosen levels and types. The same window removes the joins again, or switches the join order, which decides which of the two elements cuts the other."],
+  result="",
+  thumb="img/auto-joiner.png",
+  media=[("video","video/auto-joiner.mp4","Elements joined in bulk","Demonstrated on a generic sample model."),
+         ("imgn","img/image54.png","The Auto Joiner window","Two categories, levels and types, and the Join, Unjoin and Switch Join commands.")]),
+
+dict(slug="transfer-types", title="Transfer Types", tag="Revit · types and families", cats="revit",
+  card="Copies types and families from the open model into other Revit projects in bulk, with the projects chosen from a folder.",
+  head="A Revit add-in that copies types and families between projects.",
+  stack=["C#", "Revit API", "WPF"],
+  body=["<strong>Transfer Types</strong> is a Revit add-in that copies types and families from the open model into other Revit projects in bulk. The projects are chosen from a folder, and the types are ticked in a tree of all categories and families, as whole categories or one by one.",
+        "One command then copies the ticked types into every chosen project."],
+  result="",
+  thumb="img/transfer-types.png",
+  media=[("video","video/transfer-types.mp4","Types copied between projects","Demonstrated on a generic sample model.")]),
 
 dict(slug="bim-analytics", title="BIM Analytics", tag="Power BI · 9 dashboards", cats="data",
   card="Power BI dashboards on model health, open clashes, issues and team workload, refreshed on a schedule.",
@@ -197,17 +333,45 @@ dict(slug="bim-analytics", title="BIM Analytics", tag="Power BI · 9 dashboards"
          ("img","img/image23.png","Team assessment: breakdown",""),
          ("img","img/image24.png","Team assessment: detail","")]),
 
-dict(slug="curtain-panels", title="Curtain Panel Suite", tag="Revit · facades · 4 tools", cats="revit",
-  card="Four Revit tools that take a glass facade from design to finished drawings: creating the panels, scheduling them, producing a drawing of each type and annotating the set.",
-  head="Four Revit tools for curtain wall panels, schedules and drawings.",
+dict(slug="panel-generator", title="Panel Generator", tag="Revit · curtain walls", cats="revit",
+  card="Creates and edits the panels of a curtain wall facade, with a 3D preview of each new panel type.",
+  head="A Revit add-in that creates and edits curtain wall panels.",
   stack=["C#", "Revit API", "adaptive families"],
-  body=["Four Revit tools that take a curtain wall facade (a facade of glass and frame panels) from a design rule to fully annotated drawings.",
-        "<strong>Panel Generator</strong> creates and edits curtain panels across the facade. <strong>Panel Scheduler</strong> builds and exports panel schedules. <strong>Panel Drawings</strong> creates a separate view for every panel type. <strong>Panel Tagger</strong> tags and dimensions the whole set automatically."],
+  body=["<strong>Panel Generator</strong> is a Revit add-in that creates and edits the panels of a curtain wall facade. A new panel type is based on an existing type, previewed in 3D in the add-in window and named before it is created.",
+        "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-scheduler.html\">Panel Scheduler</a>, <a href=\"panel-drawings.html\">Panel Drawings</a> and <a href=\"panel-tagger.html\">Panel Tagger</a>."],
   result="",
-  media=[("img","img/image55.jpeg","Panel Generator",""),
-         ("img","img/image56.jpeg","Panel Scheduler",""),
-         ("img","img/image57.jpeg","Panel Drawings",""),
-         ("img","img/image58.jpeg","Panel Tagger","")]),
+  thumb="img/panel-generator.png",
+  media=[("img","img/image55.jpeg","The Panel Generator window","A base type, the 3D preview and the name of the new type.")]),
+
+dict(slug="panel-scheduler", title="Panel Scheduler", tag="Revit · curtain walls", cats="revit",
+  card="Builds the schedules of curtain wall panels for named groups of panel types, as Revit schedules and Excel files.",
+  head="A Revit add-in that builds and exports curtain panel schedules.",
+  stack=["C#", "Revit API"],
+  body=["<strong>Panel Scheduler</strong> is a Revit add-in that builds the panel schedules of a curtain wall facade. Panel types are collected into named groups, and each group is generated as a Revit schedule, an Excel file, or both.",
+        "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-generator.html\">Panel Generator</a>, <a href=\"panel-drawings.html\">Panel Drawings</a> and <a href=\"panel-tagger.html\">Panel Tagger</a>."],
+  result="",
+  thumb="img/panel-scheduler.png",
+  media=[("imgn","img/image56.jpeg","The Panel Scheduler window","Panel types in a named group, with the Excel export and the Revit schedule switched on.")]),
+
+dict(slug="panel-drawings", title="Panel Drawings", tag="Revit · curtain walls", cats="revit",
+  card="Creates a separate view for every curtain wall panel type, with tags and dimensions.",
+  head="A Revit add-in that creates a view of every curtain panel type.",
+  stack=["C#", "Revit API"],
+  body=["<strong>Panel Drawings</strong> is a Revit add-in that creates a separate view for every panel type of a curtain wall facade. The part of the facade is set by two horizontal and two vertical grid lines and by the levels to include, and the views can receive tags of a chosen type and dimensions.",
+        "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-generator.html\">Panel Generator</a>, <a href=\"panel-scheduler.html\">Panel Scheduler</a> and <a href=\"panel-tagger.html\">Panel Tagger</a>."],
+  result="",
+  thumb="img/panel-drawings.png",
+  media=[("imgn","img/image57.jpeg","The Panel Drawings window","Grid lines, levels, the tag type and the dimension option.")]),
+
+dict(slug="panel-tagger", title="Panel Tagger", tag="Revit · curtain walls", cats="revit",
+  card="Tags and dimensions the curtain wall panels of a chosen level in one step.",
+  head="A Revit add-in that tags and dimensions curtain wall panels.",
+  stack=["C#", "Revit API"],
+  body=["<strong>Panel Tagger</strong> is a Revit add-in that tags and dimensions the panels of a curtain wall facade automatically. A level is chosen, and the panels on it are tagged and dimensioned in one step.",
+        "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-generator.html\">Panel Generator</a>, <a href=\"panel-scheduler.html\">Panel Scheduler</a> and <a href=\"panel-drawings.html\">Panel Drawings</a>."],
+  result="",
+  thumb="img/panel-tagger.png",
+  media=[("img","img/image58.jpeg","Tagged and dimensioned panels","Panel tags and dimensions on a plan, with the Panel Tagger window.")]),
 ]
 
 
@@ -345,11 +509,23 @@ FEATURES = {
  'Neither export needs Excel, online resources or internet access',
  'One panel on its own Revit tab, in German or English, with an explanation for every option',
  'Revit 2023 to 2027, no extra software needed'],
-'revit-automation': [
- 'Revit-Transmitter: prepares models for issue by detaching them with worksets kept or removed, purging unused elements and saving clean copies',
- 'Worksets Manager: creates standard worksets from Excel or by classification, and puts every element in the right one',
- 'Auto Joiner: joins or unjoins every overlapping element of the chosen categories in one go, so walls, floors and beams meet cleanly',
- 'Transfer Types: copies types and families between many projects chosen from a folder tree'],
+'revit-transmitter': [
+ 'Detaches the model with its worksets kept or removed',
+ 'Purges unused elements and saves a clean copy to a chosen folder',
+ 'Transmits selected linked Revit models together with the model',
+ 'Keeps all views, only the views on sheets, or the views on sheets with selected views; or removes all sheets and keeps chosen views'],
+'worksets-manager': [
+ 'Standard worksets with their descriptions created from an Excel list',
+ 'Element types listed by category, each with a choice of workset',
+ 'Assignment per type or for whole categories, in one step'],
+'auto-joiner': [
+ 'Joins every overlapping pair of elements from two chosen categories',
+ 'Limits the elements to chosen levels and types',
+ 'Removes joins, or switches the join order, in the same way'],
+'transfer-types': [
+ 'Tree of every category, family and type in the open model, ticked as whole categories or one by one',
+ 'Target projects chosen from a folder',
+ 'The ticked types copied into every chosen project in one run'],
 'bim-analytics': [
  'Model health dashboards from Autodesk Model Checker results across every project',
  'Clash detection dashboards: the trend per report date, a matrix of discipline pairs, and the clash tests',
@@ -358,22 +534,118 @@ FEATURES = {
  'Resourcing and team assessment dashboards',
  'Project information hubs on SharePoint with scheduled refresh',
  'Offline rebuild, BIM Project Health: 52 Power BI files decoded into one self-contained HTML page with a project picker on every tab, no Power BI needed, and no personal data'],
-'revit-add-ins': [
- 'Clash Assist: finds where pipes and ducts clash with structure and other MEP elements, also in linked models, and proposes a bypass for each clash with 45 or 90 degree fittings from the routing preferences, applied one clash at a time',
- 'MEP Connect: connects two open pipe or duct ends with straight pieces and the fittings from the routing preferences, in line, with an offset, with a size change or to another level',
- 'Value Harmonizer: compares parameter values with a reference list of allowed values and synonyms from Excel or CSV, proposes the allowed spelling with a confidence and a reason, and replaces the approved values; numbers must stay equal, so F30 never becomes F60',
- 'Parameter Transfer: copies values to related elements by rules, such as the number and name of the room, space or area an element lies in, including rooms in linked models',
- 'Component Catalog: groups walls, floors, ceilings, roofs, doors and windows by their attributes (layer build-up, thickness, fire rating, U-value), gives each combination a stable catalog code, writes it into the elements and exports the catalog to Excel and PDF',
- 'Legend Builder: creates and updates legends of types, MEP systems, line styles, filled regions and materials from vector elements only, for the whole model, one view or each sheet',
- 'Linked Callouts: draws the detail callouts, section marks and elevation marks of a linked Revit model in the host plans, with the detail and sheet numbers of the linked model',
- 'Group Membership: writes the name of each element\'s group, nested groups included, into a shared parameter and adds a view filter, so elements inside and outside groups can be filtered, scheduled and edited in bulk',
- 'Handover Cleanup: makes a clean copy of a model for handover from a reusable profile, removing working views, sheets and schedules that are not delivered, detaching links and imports, purging unused content and writing an HTML and Excel report; the original model is never changed',
- 'WIP to Shared: a web app that copies published Revit cloud models from the WIP folders to the Shared folders of an Autodesk Docs project per discipline, optionally publishing them without links first; it never deletes, renames or moves files'],
-'curtain-panels': [
- 'Panel Generator: creates and edits curtain panels across the whole facade',
- 'Panel Scheduler: builds and exports panel schedules',
- 'Panel Drawings: creates a separate view for every panel type',
- 'Panel Tagger: labels and dimensions the whole set automatically']}
+'clash-assist': [
+ 'Obstacles: beams, columns, floors, walls, other pipes and ducts, fittings and equipment, and optionally further structural and MEP categories, in the open model and in loaded links',
+ 'A clearance around every obstacle, 50 mm by default',
+ 'Scope: the active view, the selected pipes and ducts, or the elements named in a Navisworks XML clash report',
+ 'Bypass up, down or sideways with 45 or 90 degree fittings from the routing preferences; sloped lines move only sideways by default',
+ 'Several clashes along one pipe or duct that a single bypass clears are shown as one row',
+ 'Selecting a row selects the elements, also in a link, zooms to the overlap and draws the bypass in the panel',
+ 'Each bypass is built as a trial and checked; a failed fitting or a new clash rolls it back',
+ 'Pipes and ducts that pass through a wall or slab are reported as needing an opening',
+ 'Pinned elements, elements in groups and elements owned by other users are never changed',
+ 'Clash list saved as an Excel file',
+ 'Docked panel in German and English'],
+'mep-connect': [
+ 'Connections in line, with an offset, at a corner, up or down to another level, and with a change of size',
+ 'Fittings from the routing preferences of the pipe or duct type',
+ 'Ends picked close to the open end, or taken from two selected elements',
+ 'Plan view and elevation of the route with lengths and a list of checks',
+ 'Optional trial build by Revit that lists the fittings actually placed',
+ 'One step that Undo reverses; the two ends and all other elements stay unchanged',
+ 'A refused case names its reason, for example a sideways miss of a few millimetres',
+ 'Docked panel in German and English'],
+'value-harmonizer': [
+ 'Reference lists from Excel, CSV or JSON in three layouts: one row per allowed value with its synonyms, one column per list, or a table of old and new values',
+ 'A list built from the model: the spellings of a parameter are grouped, and the correct spelling is chosen for each group',
+ 'One parameter with one list, or every list of a file with the parameters it names, in one run',
+ 'Scope: the whole model, the active view, the selection or one workset, optionally limited to categories',
+ 'Matching rules from the surest: equal apart from case, spaces and umlaut spellings (99 %), a synonym (98 %), other separators (96 %), the same number with or without its unit (96 %), another word order (90 %) and similar spellings',
+ 'Approval per value, per element or in bulk, with a choice by hand where the list has no clear answer',
+ 'Workshared elements are borrowed before writing; elements of other users are reported',
+ 'One undo step and an Excel log of every change',
+ 'Docked panel in German and English'],
+'parameter-transfer': [
+ 'Sources: the room, MEP space or area an element lies in, in the open model or in a link; its level; its host; the element itself or its type',
+ 'Targets: floors, ceilings, walls, doors and windows, furniture and equipment, ducts, pipes, cable trays, conduits, rooms and MEP spaces',
+ "Presets, and the user's own rule sets, which can be copied, imported and exported",
+ 'Preview with the number of values to write and the elements that are skipped, with the reason',
+ 'Options per rule, for example which room a floor takes, how an element under several rooms is handled, and which room a door takes',
+ 'One step that Undo reverses; the report can be saved as Excel',
+ 'Never writes into links and never dissolves groups; writes only project and shared parameters',
+ 'Docked panel in German and English'],
+'component-catalog': [
+ 'Four steps in one docked panel: define the catalog, build the matrix, write the codes and export',
+ 'Attributes, code pattern and code parameter defined per category',
+ 'Matrix of the distinct combinations with their counts; each catalog type can be selected in Revit',
+ 'Stable codes: the register is kept in the model, and new combinations take the next free number',
+ 'Codes renamed, merged and split by hand',
+ 'Codes written into the elements in one step that Undo reverses',
+ 'Excel and PDF export of every category, written by the add-in itself without third-party libraries',
+ 'Curtain walls, stacked walls and in-place families without layers are listed as notes',
+ 'German and English'],
+'legend-builder': [
+ 'Vector elements only: legend components, 2D family instances, detail lines, filled regions and text',
+ 'Legends of family and system types, MEP systems in their colours, line styles, filled regions, 2D symbols and materials',
+ 'For the whole model, for one view, or one legend per sheet, placed on the sheet',
+ 'Preview first; rows that Revit refuses are listed with the reason',
+ 'Legends made by the add-in are updated in place, with new, changed, removed and kept rows',
+ 'Layout profiles with a profile editor',
+ 'One undo step per run; docked panel in German and English'],
+'linked-callouts': [
+ 'Callout views and reference callouts of linked floor, ceiling, structural and area plans',
+ 'Each host plan mapped to one linked plan, proposed by level and name',
+ 'Only references whose linked view is on a sheet, unless references to views on no sheet are included',
+ 'Optional section marks, elevation marks, and callouts in sections and elevations',
+ "Optional switch of the link display to By Linked View (Revit 2024 and later), so that Revit also shows the linked plan's text, tags and dimensions",
+ "Drawn with the add-in's own line style, text type and selection filter, so that the drawing can be styled or hidden as a whole",
+ 'Updates move, renumber, add and remove the drawn references in place',
+ 'The linked model is only read; one undo step per run'],
+'group-membership': [
+ 'Group name written into a shared parameter; nested groups with the outer and the inner name',
+ 'No value on elements outside groups',
+ 'Scope: the whole model or the current view',
+ 'Preview with the number of values to set, change and remove',
+ 'Elements owned by other users in a workshared model are skipped and listed',
+ 'Optional view filter that colours the elements in groups',
+ 'Selection of the elements outside groups, of the members of selected groups, or of the topmost groups',
+ 'List of the group types with their instance counts',
+ 'Docked panel in German and English'],
+'handover-cleanup': [
+ 'Reusable profiles that decide what is removed and what is kept',
+ 'Working views removed by view group; views placed on kept sheets are protected',
+ 'Sheets and schedules that are not delivered are removed',
+ 'Revit links, CAD files, images and point clouds detached',
+ 'Unused content purged',
+ 'Preview with counts before anything changes',
+ 'The original model is never changed; the clean copy is saved separately',
+ 'HTML and Excel report of what was removed, what was kept and why',
+ 'Several closed models in one run, after a dry run that previews each',
+ 'Docked panel in German and English'],
+'wip-to-shared': [
+ 'Mappings from WIP folders to Shared folders with a file pattern, also proposed from the folder standard',
+ 'Preview of each model: new version, copy, waiting, skipped or up to date',
+ 'Optional publishing without links before copying',
+ 'Runs on demand, weekly on chosen days, or every few hours',
+ 'Pickers for the Autodesk Docs project and its folders',
+ 'Never deletes, renames or moves files; writes only into folders a person has confirmed once',
+ 'Run history with a report for each run',
+ 'Autodesk tokens stored encrypted with AES-256',
+ 'Interface in German and English'],
+'panel-generator': [
+ 'New panel types based on an existing type',
+ '3D preview of the panel in the add-in window',
+ 'Creates and edits the panels across the facade'],
+'panel-scheduler': [
+ 'Panel types collected into named groups',
+ 'A Revit schedule and an Excel file per group, each optional'],
+'panel-drawings': [
+ 'One view per panel type',
+ 'The part of the facade set by two horizontal and two vertical grid lines and the chosen levels',
+ 'Optional tags of a chosen type, and dimensions'],
+'panel-tagger': [
+ 'Tags every panel on the chosen level',
+ 'Adds the dimensions in the same step']}
 
 # Plain explanations of the technical words used on the project pages. A page lists only the
 # terms that appear in its own text, in this order.
@@ -383,17 +655,27 @@ GLOSSARY = [
  ("Navisworks", r"\bNavisworks\b", "Autodesk software that combines the models of all disciplines into one and checks them for clashes."),
  ("Add-in", r"\badd-ins?\b", "A small program that runs inside another program, here inside Revit or Navisworks, and adds new buttons and features to it."),
  ("Family", r"\bfamil(y|ies)\b", "A reusable Revit component, such as a door, a window, a chair or a light fitting."),
+ ("Group", r"\b(in|outside|selected|nested|dissolves) groups\b|\bgroups are never dissolved\b", "A set of Revit elements that is placed and edited as one unit, such as a typical flat or bathroom."),
+ ("Shared parameter", r"\bshared parameters?\b", "A parameter defined in a shared file, so that the same parameter can be used in many projects and families and appears in schedules and tags."),
  ("Sheet", r"\bsheets?\b", "A drawing page in Revit, ready to print or send out."),
  ("Workset", r"\bworksets?\b", "A part of a shared Revit model that one team member can edit while others work on the rest."),
- ("Linked model", r"\blinked (architect's )?models?\b", "A model from another file, often from another team, shown inside the current model for reference but kept separate from it."),
- ("Schedule", r"\b(panel|Revit) schedules?\b|\bschedules keep\b", "A table in Revit that lists elements and their data, for example every door with its size."),
+ ("Workshared model", r"\b[Ww]orkshared\b", "A Revit model that several people edit at the same time, each saving their changes to a central copy."),
+ ("Linked model", r"\b[Ll]inked (architect's |Revit )?models?\b", "A model from another file, often from another team, shown inside the current model for reference but kept separate from it."),
+ ("Host", r"\bhost(s|ed)?\b", "The element or model that another one belongs to, such as the wall that holds a door, or the model in which a linked model is shown."),
+ ("Schedule", r"\b(panel|Revit) schedules?\b|\bschedules keep\b|\band schedules\b", "A table in Revit that lists elements and their data, for example every door with its size."),
+ ("View filter", r"\bview filters?\b", "A rule in a Revit view that hides or colours the elements that meet a condition."),
  ("Curtain wall", r"\bcurtain (wall|panel)s?\b", "A building facade made of glass and frame panels hung on the structure, as on most office towers."),
  ("Clash", r"\bclash(es)?\b", "A place where two parts of a building model collide, for example a pipe running through a beam."),
  ("MEP", r"\bMEP\b", "Mechanical, electrical and plumbing: the building services, such as pipes, ducts and cable trays."),
  ("Routing preferences", r"\brouting preferences\b", "The settings of a pipe or duct type that decide which fittings Revit uses at bends, junctions and changes of size."),
+ ("Fitting", r"\bfittings?\b", "A part that joins pipes or ducts, such as an elbow, a tee or a reducer."),
  ("Legend", r"\blegends?\b", "A Revit view that explains the symbols, line styles and materials used in a set of drawings."),
  ("Callout", r"\bcallouts?\b", "A marked area on a plan that refers to a more detailed drawing of that area, labelled with the detail and sheet number."),
+ ("Section and elevation marks", r"\b([Ss]ection|[Ee]levation) marks?\b", "Symbols on a plan that show where a section is cut or from where an elevation is seen, labelled with the view and sheet number."),
+ ("By Linked View", r"By Linked View", "A Revit setting that shows a linked model as it appears in one of its own views, with that view's text, tags and dimensions."),
  ("U-value", r"\bU-value\b", "A measure of how much heat passes through a wall, floor or roof. A lower value means better insulation."),
+ ("Purge", r"\bpurg(e|es|ed|ing)\b", "The Revit command that deletes unused families, types and materials from a model."),
+ ("Point cloud", r"\bpoint clouds?\b", "A 3D scan of an existing building, made of millions of measured points."),
  ("Autodesk Docs", r"\bAutodesk Docs\b", "The document management part of Autodesk Construction Cloud, where models are kept in folders such as Work in Progress (WIP) and Shared."),
  ("ACC / BIM 360", r"\b(ACC|BIM 360|Autodesk Construction Cloud)\b", "Autodesk Construction Cloud, an online platform where project teams store and share models and documents. BIM 360 is the older version."),
  ("IFC", r"\bIFC\b", "An open file format for building models that any BIM software can read. It is maintained by buildingSMART."),
@@ -414,6 +696,9 @@ for _p in P:
     if _p['slug'] in MEDIA: _p['media'] = MEDIA[_p['slug']]
     if _p['slug'] == 'bim-analytics': _p['media'] = [('img', 'img/bimperf-overview.jpg', 'Offline rebuild: overview', 'Client project names are blurred.'), ('img', 'img/bimperf-model-health-summary.jpg', 'Offline rebuild: model health', ''), ('img', 'img/bimperf-clash-detection.jpg', 'Offline rebuild: clash detection', '')] + _p['media']
     _p['features'] = FEATURES.get(_p['slug'], [])
+ORDER = FEATURED + [s for _, _, slugs in AREAS for s in slugs]
+assert sorted(ORDER) == sorted(p['slug'] for p in P), "each project needs exactly one place: FEATURED or one entry in AREAS"
+P.sort(key=lambda p: ORDER.index(p['slug']))
 
 
 # ---------------------------------------------------------------- notes
@@ -617,17 +902,17 @@ section+section{border-top:1px solid var(--line)}
 h2{font-size:clamp(28px,3.6vw,38px);line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:700;color:var(--fg)}
 .sec-head p{color:var(--fg-soft);margin:0 0 10px}
 .hint{font-size:14.5px;color:var(--fg-faint)}
-/* filters + cards */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
-.filters button{font:inherit;font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
-background:var(--card);color:var(--fg-soft);cursor:pointer;transition:border-color .15s,color .15s,background-color .15s}
-.filters button:hover{border-color:var(--line-strong);color:var(--fg)}
-.filters button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
-.filters button small{opacity:.55;margin-left:4px;font-size:12.5px;font-variant-numeric:tabular-nums}
+/* more projects, grouped by area: links to the areas, then one block of cards per area */
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 44px}
+.areas a{font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+background:var(--card);color:var(--fg-soft);transition:border-color .15s,color .15s}
+.areas a:hover{border-color:var(--line-strong);color:var(--fg);text-decoration:none}
+.areas small{opacity:.55;margin-left:4px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.area+.area{margin-top:56px}
+/* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
 background:var(--card);color:var(--fg);transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s;box-shadow:var(--shadow)}
-.card[hidden]{display:none}
 .card:hover{border-color:var(--line-strong);transform:translateY(-4px);text-decoration:none;box-shadow:var(--shadow-hi)}
 .card .thumb{aspect-ratio:16/9;background:var(--bg-alt);overflow:hidden;border-bottom:1px solid var(--line)}
 .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s ease-out}
@@ -821,12 +1106,6 @@ if(!c)c='light';
 var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
 try{localStorage.setItem('theme',n)}catch(e){}});})();"""
 
-JS_FILTER = """(function(){var f=document.querySelector('.filters');if(!f)return;f.hidden=false;
-var bs=f.querySelectorAll('button'),cs=document.querySelectorAll('.cards.compact .card');
-bs.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-f');
-bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-cs.forEach(function(c){c.hidden=k!=='all'&&(' '+c.getAttribute('data-cats')+' ').indexOf(' '+k+' ')<0});});});})();"""
-
 def head(title, desc, root, url, og="og-image.png", index=True, extra=""):
     # Search engines get one address per page: the form Cloudflare Pages serves (no ".html", home page with "/").
     CANON = (f'<link rel="canonical" href="{url + "/" if url == BASE else url}">\n' if index
@@ -901,27 +1180,20 @@ def contact(root):
   <span>No trackers, no cookies.</span>
 </div></footer>"""
 
+# The card picture: the project's `thumb` if it has one, else its first screenshot, else its title.
 def thumb_for(p):
-    if p.get('tiles') and os.path.exists(os.path.join(SITE, p['tiles'])):
-        return f'<img src="{p["tiles"]}" alt="" loading="lazy">'
-    for kind, src, *_ in p['media']:
-        if kind in ('img', 'imgn'):
-            return f'<img src="{src}" alt="" loading="lazy">'
-    return f'<div class="glyph"><b>{p["title"]}</b></div>'
+    src = p.get('thumb') or next((s for kind, s, *_ in p['media'] if kind in ('img', 'imgn')), None)
+    return f'<img src="{src}" alt="" loading="lazy">' if src else f'<div class="glyph"><b>{p["title"]}</b></div>'
 
 # ---------------------------------------------------------------- index
 def build_index():
     feat = [next(p for p in P if p['slug'] == s) for s in FEATURED]
-    rest = [p for p in P if p['slug'] not in FEATURED]
-    counts = {k: sum(k in p['cats'].split() for p in rest) for k, _ in CATS}
-    chips = f'<button type="button" data-f="all" aria-pressed="true">All <small>{len(rest)}</small></button>' + "".join(
-        f'<button type="button" data-f="{k}" aria-pressed="false">{label} <small>{counts[k]}</small></button>'
-        for k, label in CATS if counts[k])
+    by_slug = {p['slug']: p for p in P}
 
     def card(p, cls=""):
         hl = f'<div class="hl">{p["hl"]}</div>' if cls and p.get('hl') else ""
         return f"""
-      <a class="card{cls}" href="projects/{p['slug']}.html" data-cats="{p['cats']}">
+      <a class="card{cls}" href="projects/{p['slug']}.html">
         <div class="thumb">{thumb_for(p)}</div>
         <div class="cbody">
           <span class="tag">{p['tag']}</span>
@@ -931,7 +1203,12 @@ def build_index():
         </div>
       </a>"""
     featured = "".join(card(p, " feat") for p in feat)
-    cards = "".join(card(p) for p in rest)
+    jump = "".join(f'<a href="#{key}">{heading} <small>{len(slugs)}</small></a>' for key, heading, slugs in AREAS)
+    areas = "".join(f"""
+  <div class="area" id="{key}">
+    <div class="sub-head"><h3>{heading}</h3><span class="hint">{len(slugs)} projects</span></div>
+    <div class="cards compact">{"".join(card(by_slug[s]) for s in slugs)}</div>
+  </div>""" for key, heading, slugs in AREAS)
 
     def pillar(i, t, plain, ci, cats):
         tools = [x.strip() for c in ci for x in re.split(r"\s·\s", CAPS[c][2])]
@@ -1000,12 +1277,11 @@ def build_index():
     <p class="eyebrow">Selected work</p>
     <h2>Projects</h2>
     <p>Each project page describes the tool and lists its features, technical stack and screenshots.
-    Technical terms are defined at the end of each page.</p>
+    Technical terms are defined at the end of each page. The source code for most projects is private.</p>
   </div>
   <div class="featured">{featured}</div>
-  <div class="sub-head"><h3>More projects</h3><span class="hint">The source code for most projects is private.</span></div>
-  <div class="filters" role="group" aria-label="Filter projects" hidden>{chips}</div>
-  <div class="cards compact">{cards}</div>
+  <p class="eyebrow">More projects by area</p>
+  <nav class="areas" aria-label="Projects by area">{jump}</nav>{areas}
 </div></section>
 
 {notes_section}<section id="experience"><div class="wrap">
@@ -1052,45 +1328,8 @@ def build_index():
 </div></section>
 </main>
 {contact("")}
-<script>{JS_THEME}
-{JS_FILTER}</script>
+<script>{JS_THEME}</script>
 </body></html>"""
-
-# ---------------------------------------------------------------- card picture for a collection
-# A project without screenshots (key `tiles`) gets a 1280 x 720 card picture of its tools as named
-# tiles, taken from the feature list ("Name: what it does"), so a renamed tool updates the picture
-# on the next build. Needs Pillow and the macOS system font; without them the card shows its title.
-def build_tiles(p):
-    try:
-        from PIL import Image, ImageDraw, ImageFont
-        def sf(n, weight):
-            f = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", n)
-            f.set_variation_by_axes([100, min(96, max(17, n)), 400, weight])  # width, optical size, grade, weight
-            return f
-        sf(10, 400)
-    except Exception:
-        return False
-    names = [f.split(":")[0] for f in p['features']]
-    S = 2  # drawn at twice the size, then reduced, for smooth edges
-    W, H, PAD, GAP, COLS = 1280 * S, 720 * S, 56 * S, 18 * S, 2
-    rows = -(-len(names) // COLS)
-    tw, th = (W - 2 * PAD - (COLS - 1) * GAP) // COLS, (H - 2 * PAD - (rows - 1) * GAP) // rows
-    im = Image.new("RGB", (W, H), (250, 250, 250))
-    d = ImageDraw.Draw(im)
-    name_f, init_f = sf(44 * S, 590), sf(26 * S, 640)
-    icon = th - 2 * 20 * S
-    for i, name in enumerate(names):
-        x, y = PAD + (i % COLS) * (tw + GAP), PAD + (i // COLS) * (th + GAP)
-        d.rounded_rectangle([x, y + 2 * S, x + tw, y + th + 2 * S], 16 * S, fill=(240, 240, 241))  # soft drop
-        d.rounded_rectangle([x, y, x + tw, y + th], 16 * S, fill=(255, 255, 255), outline=(228, 228, 231), width=2 * S)
-        ix, iy = x + 20 * S, y + (th - icon) // 2
-        d.rounded_rectangle([ix, iy, ix + icon, iy + icon], 14 * S, fill=(24, 24, 27))
-        initials = "".join(w[0] for w in name.split() if w[0].isupper())[:2]
-        d.text((ix + icon / 2, iy + icon / 2), initials, font=init_f, fill=(250, 250, 250), anchor="mm")
-        d.text((ix + icon + 24 * S, y + th / 2), name, font=name_f, fill=(24, 24, 27), anchor="lm")
-    im = im.resize((W // S, H // S), Image.LANCZOS)
-    im.save(os.path.join(SITE, p['tiles']), optimize=True)
-    return True
 
 # ---------------------------------------------------------------- link preview images
 # One 1200 x 630 card per project page, so a shared link (LinkedIn, Teams, Slack) shows the project
@@ -1112,14 +1351,14 @@ def build_og(p):
         g.ellipse([W - 260 - r, -140 - r, W - 260 + r, -140 + r], fill=(255, 255, 255, max(0, int(2 * (1 - r / 420) ** 1.5 * 10))))
     im.paste(grid, (0, 0), grid)
     d = ImageDraw.Draw(im)
-    shot = next((src for kind, src, *_ in p['media'] if kind in ('img', 'imgn')), None)
+    shot = p.get('thumb') or next((src for kind, src, *_ in p['media'] if kind in ('img', 'imgn')), None)
     tw = 470 if shot else 1000
 
     def wrap(text, font, width, lines):
         out, cur = [], ""
         for w in text.split():
             t = (cur + " " + w).strip()
-            if d.textlength(t, font=font) <= width: cur = t
+            if d.textlength(t, font=font) <= width or not cur: cur = t  # a word wider than the column gets its own line, not an empty line before it
             else: out.append(cur); cur = w
         out.append(cur)
         if len(out) > lines:
@@ -1131,7 +1370,8 @@ def build_og(p):
     title = html.unescape(p['title'])
     for size in (64, 56, 48):
         tl = wrap(title, bold(size), tw, 3)
-        if len(tl) <= 2 or size == 48: break
+        # smaller type when the title needs three lines or one word (e.g. Revit-Transmitter) is wider than the column
+        if (len(tl) <= 2 and max(d.textlength(l, font=bold(size)) for l in tl) <= tw) or size == 48: break
     for line in tl:
         d.text((x, y), line, font=bold(size), fill="white"); y += int(size * 1.12)
     y += 10
@@ -1143,9 +1383,22 @@ def build_og(p):
     if shot:
         bx, by, bw, bh = 576, 56, 568, 518
         src = Image.open(os.path.join(SITE, shot)).convert("RGB")
-        scale = max(bw / src.width, bh / src.height)
-        src = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
-        src = src.crop((0, 0, bw, bh))
+        if p.get('thumb'):
+            # A card picture is shown whole: trimmed to its windows plus a margin, then centred on its own background.
+            from PIL import ImageChops
+            bg = src.getpixel((2, 2))
+            ink = ImageChops.difference(src, Image.new("RGB", src.size, bg)).convert("L").point(lambda v: 255 if v > 12 else 0)
+            l, t, r, b = ink.getbbox() or (0, 0, src.width, src.height)
+            src = src.crop((max(0, l - 24), max(0, t - 24), min(src.width, r + 24), min(src.height, b + 24)))
+            scale = min(bw / src.width, bh / src.height)
+            src = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
+            box = Image.new("RGB", (bw, bh), bg)
+            box.paste(src, ((bw - src.width) // 2, (bh - src.height) // 2))
+            src = box
+        else:
+            scale = max(bw / src.width, bh / src.height)
+            src = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
+            src = src.crop((0, 0, bw, bh))
         shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(shadow).rounded_rectangle([bx + 6, by + 10, bx + bw + 6, by + bh + 10], 16, fill=(0, 0, 0, 70))
         im.paste(shadow, (0, 0), shadow)
@@ -1180,11 +1433,7 @@ def build_project(i, p):
     # Everyday words (add-in, family, sheet...) match in any case; acronyms and names only as written.
     terms = [(t, d) for t, rx, d in GLOSSARY if re.search(rx, text, 0 if t.isupper() or " " in t or t in ("Revit", "Navisworks", "Speckle") else re.I)]
     gloss = ('<h2>Glossary</h2><dl class="gloss">' + "".join(f"<div><dt>{t}</dt><dd>{d}</dd></div>" for t, d in terms) + '</dl>') if terms else ""
-    # On a collection page (key `tiles`) each entry is "Tool name: what it does", shown as a tool list with the name in bold.
-    def feat(f):
-        name, sep, rest = f.partition(": ") if p.get('tiles') else ("", "", f)
-        return f"<strong>{html.escape(name, quote=False)}</strong>: {html.escape(rest, quote=False)}" if sep else html.escape(f, quote=False)
-    feats = (f'<h2>{"Tools" if p.get("tiles") else "Features"}</h2><ul class="features">' + "".join(f"<li>{feat(f)}</li>" for f in p['features']) + '</ul>') if p.get('features') else ""
+    feats = ('<h2>Features</h2><ul class="features">' + "".join(f"<li>{html.escape(f, quote=False)}</li>" for f in p['features']) + '</ul>') if p.get('features') else ""
     res = f'<div class="result"><span>Result</span>{p["result"]}</div>' if p['result'] else ""
     pnote = f'<p class="pnote">{p["note"]}</p>' if p.get('note') else ""
     chips = "".join(f"<li>{s}</li>" for s in p['stack'])
@@ -1291,19 +1540,22 @@ def build_feed():
 </channel></rss>
 """
 
-# Old page names point to the current ones, so earlier links keep working.
-REDIRECTS = {"genq": "boq-builder", "qubecta": "boq-builder", "rifadex": "interior-finishes", "bimnox": "bim-batch", "batch-tools": "bim-batch", "model-health": "bim-batch", "revit-batch": "bim-batch", "rimacos": "clash-matrix"}
+# Old page names point to the current ones, so earlier links keep working. An empty target is the home page:
+# the three former collection pages, whose tools now have pages of their own.
+REDIRECTS = {"genq": "boq-builder", "qubecta": "boq-builder", "rifadex": "interior-finishes", "bimnox": "bim-batch", "batch-tools": "bim-batch", "model-health": "bim-batch", "revit-batch": "bim-batch", "rimacos": "clash-matrix",
+             "revit-add-ins": "", "revit-automation": "", "curtain-panels": ""}
 
 # ---------------------------------------------------------------- write
 os.makedirs(OUT_PROJ, exist_ok=True)
 open(os.path.join(SITE, "CNAME"), "w").write(DOMAIN + "\n")
 CSS_VER = hashlib.sha1(CSS.encode()).hexdigest()[:8]
 open(os.path.join(SITE, 'style.css'), 'w').write(CSS)
-for p in P:
-    if p.get('tiles'):
-        build_tiles(p)
 open(os.path.join(SITE, 'index.html'), 'w').write(build_index())
 og_made = [build_og(p) for p in P]
+# preview images of pages that no longer exist (renamed or split projects)
+for f in (os.listdir(os.path.join(SITE, 'og')) if os.path.isdir(os.path.join(SITE, 'og')) else []):
+    if f.endswith('.png') and not f.startswith('note-') and f[:-4] not in ORDER:
+        os.remove(os.path.join(SITE, 'og', f))
 if PUBLISH_NOTES:
     for n in NOTES:
         build_og(dict(slug='note-' + n['slug'], title=n['title'], tag='Note · ' + nice_date(n['date']), card=n['lead'], media=[]))
@@ -1324,13 +1576,15 @@ else:
             os.remove(os.path.join(SITE, stale))
 open(os.path.join(SITE, '404.html'), 'w').write(build_404())
 for old, new in REDIRECTS.items():
+    href, canon, label = (f"{new}.html", f"{BASE}/projects/{new}", f"{new}.html") if new else ("../index.html", BASE + "/", "the home page")
     open(os.path.join(OUT_PROJ, old + '.html'), 'w').write(
         f'<!doctype html><meta charset="utf-8"><title>Moved</title>'
-        f'<meta http-equiv="refresh" content="0; url={new}.html"><link rel="canonical" href="{BASE}/projects/{new}">'
-        f'<p>This page moved to <a href="{new}.html">{new}.html</a>.</p>')
+        f'<meta http-equiv="refresh" content="0; url={href}"><link rel="canonical" href="{canon}">'
+        f'<p>This page moved to <a href="{href}">{label}</a>.</p>')
 # Cloudflare Pages answers these with a real 301 before the HTML stubs above are ever served.
+def moved_to(new): return f"/projects/{new}" if new else "/"
 open(os.path.join(SITE, '_redirects'), 'w').write("".join(
-    f"/projects/{old} /projects/{new} 301\n/projects/{old}.html /projects/{new} 301\n" for old, new in REDIRECTS.items())
+    f"/projects/{old} {moved_to(new)} 301\n/projects/{old}.html {moved_to(new)} 301\n" for old, new in REDIRECTS.items())
     # old note addresses go to the home page instead of a not-found page
     + ("" if PUBLISH_NOTES else "/notes/* / 302\n/feed.xml / 302\n"))
 # For search engines: the list of pages, permission to crawl them, and two rules that keep copies out of the index

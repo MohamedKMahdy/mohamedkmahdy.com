@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value Harmonizer | Mohamed K. Mahdy</title>
+<meta name="description" content="Compares parameter values with a list of allowed values and synonyms, proposes the allowed spelling for each variant and replaces the approved values in one step.">
+<link rel="canonical" href="https://mohamedkmahdy.com/projects/value-harmonizer">
+<meta property="og:title" content="Value Harmonizer | Mohamed K. Mahdy">
+<meta property="og:description" content="Compares parameter values with a list of allowed values and synonyms, proposes the allowed spelling for each variant and replaces the approved values in one step.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedkmahdy.com/projects/value-harmonizer">
+<meta property="og:site_name" content="Mohamed K. Mahdy">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/value-harmonizer.png?v=8d3e0853">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/value-harmonizer.png?v=8d3e0853">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%2309090b'/><text x='50' y='66' text-anchor='middle' font-size='44' font-weight='700' font-family='Inter,Arial,sans-serif' fill='%23fafafa'>MK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=485f7c78">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><i aria-hidden="true">MK</i><span>Mohamed K. Mahdy</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a class="hide-sm" href="../index.html#experience">Experience</a>
+    <a href="../index.html#about">About</a>
+    <a class="cta" href="../index.html#contact">Contact</a>
+  </nav>
+  <button id="tt" type="button" aria-label="Switch between light and dark theme">◐</button>
+</div></header>
+
+<main id="main">
+<div class="band"><div class="wrap read">
+  <a class="crumb" href="../index.html#work">← All projects</a>
+  <div class="phead">
+    <span class="tag">Revit · parameter values</span>
+    <h1>Value Harmonizer</h1>
+    <p class="subtitle">A Revit add-in that unifies the spelling of parameter values.</p>
+    <ul class="chips" aria-label="Built with"><li>C#</li><li>Revit API 2023 to 2027</li><li>.NET Framework 4.8 / .NET 8 / .NET 10</li><li>WPF</li><li>no third-party libraries</li></ul>
+  </div>
+</div></div>
+<section><div class="wrap read pbody">
+  <h2>Overview</h2>
+  <p><strong>Value Harmonizer</strong> is a Revit add-in that compares the values of a text parameter with a reference list of allowed values and synonyms. For every value that has the same meaning but a different spelling, it proposes the allowed spelling with a confidence and a reason, and it replaces the approved values in one step that Undo reverses. Approved mappings that were not obvious are added to the list as synonyms, so that the next run finds them.</p><p>The list is read from Excel, CSV or the add-in's own JSON format, in any of three layouts, and the Excel file itself is never changed. Where no list exists, the add-in groups the spellings found in the model, and the correct spelling chosen for each group becomes the list.</p><p>Numbers must stay equal, so F30 never becomes F60. Read-only and formula-driven parameters are never written, type names, view names and sheet numbers are never offered, and linked models and family files are never changed.</p>
+  
+  <h2>Features</h2><ul class="features"><li>Reference lists from Excel, CSV or JSON in three layouts: one row per allowed value with its synonyms, one column per list, or a table of old and new values</li><li>A list built from the model: the spellings of a parameter are grouped, and the correct spelling is chosen for each group</li><li>One parameter with one list, or every list of a file with the parameters it names, in one run</li><li>Scope: the whole model, the active view, the selection or one workset, optionally limited to categories</li><li>Matching rules from the surest: equal apart from case, spaces and umlaut spellings (99 %), a synonym (98 %), other separators (96 %), the same number with or without its unit (96 %), another word order (90 %) and similar spellings</li><li>Approval per value, per element or in bulk, with a choice by hand where the list has no clear answer</li><li>Workshared elements are borrowed before writing; elements of other users are reported</li><li>One undo step and an Excel log of every change</li><li>Docked panel in German and English</li></ul>
+  <h2>Glossary</h2><dl class="gloss"><div><dt>Revit</dt><dd>Autodesk's main software for designing buildings as BIM models. It is widely used by architects and engineers.</dd></div><div><dt>Add-in</dt><dd>A small program that runs inside another program, here inside Revit or Navisworks, and adds new buttons and features to it.</dd></div><div><dt>Family</dt><dd>A reusable Revit component, such as a door, a window, a chair or a light fitting.</dd></div><div><dt>Group</dt><dd>A set of Revit elements that is placed and edited as one unit, such as a typical flat or bathroom.</dd></div><div><dt>Sheet</dt><dd>A drawing page in Revit, ready to print or send out.</dd></div><div><dt>Workset</dt><dd>A part of a shared Revit model that one team member can edit while others work on the rest.</dd></div><div><dt>Workshared model</dt><dd>A Revit model that several people edit at the same time, each saving their changes to a central copy.</dd></div><div><dt>Linked model</dt><dd>A model from another file, often from another team, shown inside the current model for reference but kept separate from it.</dd></div></dl>
+  
+</div></section>
+<section><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demonstrations</h2></div>
+  <div class="gallery"><figure><a href="../img/value-harmonizer.png" target="_blank" rel="noopener"><img src="../img/value-harmonizer.png" alt="A list built from the model, and the proposals" loading="lazy"></a><figcaption><b>A list built from the model, and the proposals</b><span>Spellings grouped into a value list, and each proposal with its confidence and reason. Rendered outside Revit with sample data.</span></figcaption></figure></div>
+</div></section>
+<section><div class="wrap"><div class="pn">
+  <a href="component-catalog.html"><small>← Previous project</small><b>Component Catalog</b></a>
+  <a class="next" href="parameter-transfer.html"><small>Next project →</small><b>Parameter Transfer</b></a>
+</div></div></section>
+</main>
+
+<section id="contact"><div class="wrap"><div class="contact">
+  <h2>Contact</h2>
+  <div class="links">
+    <a class="btn primary" href="mailto:mohamedkmahdy@outlook.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/mohamedkmahdy/" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/MohamedKMahdy" rel="noopener">GitHub</a>
+  </div>
+</div></div></section>
+<footer><div class="wrap">
+  <span>© 2026 Mohamed K. Mahdy · Munich, Germany</span>
+  <span>No trackers, no cookies.</span>
+</div></footer>
+<script>(function(){var r=document.documentElement,t=document.getElementById('tt'),s=null;
+try{s=localStorage.getItem('theme')}catch(e){}
+if(s)r.setAttribute('data-theme',s);
+t.addEventListener('click',function(){var c=r.getAttribute('data-theme');
+if(!c)c='light';
+var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('theme',n)}catch(e){}});})();</script>
+</body></html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked Callouts | Mohamed K. Mahdy</title>
+<meta name="description" content="Draws the detail callouts of a linked Revit model in the host plans, with the detail and sheet numbers of the linked model.">
+<link rel="canonical" href="https://mohamedkmahdy.com/projects/linked-callouts">
+<meta property="og:title" content="Linked Callouts | Mohamed K. Mahdy">
+<meta property="og:description" content="Draws the detail callouts of a linked Revit model in the host plans, with the detail and sheet numbers of the linked model.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedkmahdy.com/projects/linked-callouts">
+<meta property="og:site_name" content="Mohamed K. Mahdy">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/linked-callouts.png?v=704c92ae">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/linked-callouts.png?v=704c92ae">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%2309090b'/><text x='50' y='66' text-anchor='middle' font-size='44' font-weight='700' font-family='Inter,Arial,sans-serif' fill='%23fafafa'>MK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=485f7c78">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><i aria-hidden="true">MK</i><span>Mohamed K. Mahdy</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a class="hide-sm" href="../index.html#experience">Experience</a>
+    <a href="../index.html#about">About</a>
+    <a class="cta" href="../index.html#contact">Contact</a>
+  </nav>
+  <button id="tt" type="button" aria-label="Switch between light and dark theme">◐</button>
+</div></header>
+
+<main id="main">
+<div class="band"><div class="wrap read">
+  <a class="crumb" href="../index.html#work">← All projects</a>
+  <div class="phead">
+    <span class="tag">Revit · linked models</span>
+    <h1>Linked Callouts</h1>
+    <p class="subtitle">A Revit add-in that shows the callouts of a linked model in the host plans.</p>
+    <ul class="chips" aria-label="Built with"><li>C#</li><li>Revit API 2023 to 2027</li><li>.NET Framework 4.8 / .NET 8 / .NET 10</li><li>WPF</li></ul>
+  </div>
+</div></div>
+<section><div class="wrap read pbody">
+  <h2>Overview</h2>
+  <p><strong>Linked Callouts</strong> is a Revit add-in that shows the detail callouts of a linked Revit model in the host model's own plans, with the detail number and sheet number of the linked model. Revit can show a linked view's text, tags and dimensions, but not its references, because they point to views and sheets that do not exist in the host model.</p><p>The add-in reads the callouts of the linked plans and draws them in the host plans: the outline, a leader and a bubble with the detail number above and the sheet number below. Each host plan takes the references of one linked plan, proposed by level and name. Section marks, elevation marks, and callouts in sections and elevations are optional.</p><p>One click updates everything after the link has changed, and one Undo reverses a run. Applying carries out exactly the preview: if the model has changed since, nothing is done and a new preview is shown. The linked model is only read.</p>
+  
+  <h2>Features</h2><ul class="features"><li>Callout views and reference callouts of linked floor, ceiling, structural and area plans</li><li>Each host plan mapped to one linked plan, proposed by level and name</li><li>Only references whose linked view is on a sheet, unless references to views on no sheet are included</li><li>Optional section marks, elevation marks, and callouts in sections and elevations</li><li>Optional switch of the link display to By Linked View (Revit 2024 and later), so that Revit also shows the linked plan's text, tags and dimensions</li><li>Drawn with the add-in's own line style, text type and selection filter, so that the drawing can be styled or hidden as a whole</li><li>Updates move, renumber, add and remove the drawn references in place</li><li>The linked model is only read; one undo step per run</li></ul>
+  <h2>Glossary</h2><dl class="gloss"><div><dt>Revit</dt><dd>Autodesk's main software for designing buildings as BIM models. It is widely used by architects and engineers.</dd></div><div><dt>Add-in</dt><dd>A small program that runs inside another program, here inside Revit or Navisworks, and adds new buttons and features to it.</dd></div><div><dt>Sheet</dt><dd>A drawing page in Revit, ready to print or send out.</dd></div><div><dt>Linked model</dt><dd>A model from another file, often from another team, shown inside the current model for reference but kept separate from it.</dd></div><div><dt>Host</dt><dd>The element or model that another one belongs to, such as the wall that holds a door, or the model in which a linked model is shown.</dd></div><div><dt>Callout</dt><dd>A marked area on a plan that refers to a more detailed drawing of that area, labelled with the detail and sheet number.</dd></div><div><dt>Section and elevation marks</dt><dd>Symbols on a plan that show where a section is cut or from where an elevation is seen, labelled with the view and sheet number.</dd></div><div><dt>By Linked View</dt><dd>A Revit setting that shows a linked model as it appears in one of its own views, with that view's text, tags and dimensions.</dd></div></dl>
+  
+</div></section>
+<section><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demonstrations</h2></div>
+  <div class="gallery"><figure><a href="../img/linked-callouts.png" target="_blank" rel="noopener"><img src="../img/linked-callouts.png" alt="Preview and options" loading="lazy"></a><figcaption><b>Preview and options</b><span>The preview for three plans, the chosen link and plans, and the options. Rendered outside Revit with sample data.</span></figcaption></figure></div>
+</div></section>
+<section><div class="wrap"><div class="pn">
+  <a href="legend-builder.html"><small>← Previous project</small><b>Legend Builder</b></a>
+  <a class="next" href="cloud-revisions.html"><small>Next project →</small><b>Cloud Revisions</b></a>
+</div></div></section>
+</main>
+
+<section id="contact"><div class="wrap"><div class="contact">
+  <h2>Contact</h2>
+  <div class="links">
+    <a class="btn primary" href="mailto:mohamedkmahdy@outlook.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/mohamedkmahdy/" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/MohamedKMahdy" rel="noopener">GitHub</a>
+  </div>
+</div></div></section>
+<footer><div class="wrap">
+  <span>© 2026 Mohamed K. Mahdy · Munich, Germany</span>
+  <span>No trackers, no cookies.</span>
+</div></footer>
+<script>(function(){var r=document.documentElement,t=document.getElementById('tt'),s=null;
+try{s=localStorage.getItem('theme')}catch(e){}
+if(s)r.setAttribute('data-theme',s);
+t.addEventListener('click',function(){var c=r.getAttribute('data-theme');
+if(!c)c='light';
+var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('theme',n)}catch(e){}});})();</script>
+</body></html>

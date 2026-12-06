@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component Catalog | Mohamed K. Mahdy</title>
+<meta name="description" content="Groups walls, floors, ceilings, roofs, doors and windows by their attributes, gives every combination a stable catalog code and exports the catalog to Excel and PDF.">
+<link rel="canonical" href="https://mohamedkmahdy.com/projects/component-catalog">
+<meta property="og:title" content="Component Catalog | Mohamed K. Mahdy">
+<meta property="og:description" content="Groups walls, floors, ceilings, roofs, doors and windows by their attributes, gives every combination a stable catalog code and exports the catalog to Excel and PDF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedkmahdy.com/projects/component-catalog">
+<meta property="og:site_name" content="Mohamed K. Mahdy">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/component-catalog.png?v=f5358292">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/component-catalog.png?v=f5358292">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%2309090b'/><text x='50' y='66' text-anchor='middle' font-size='44' font-weight='700' font-family='Inter,Arial,sans-serif' fill='%23fafafa'>MK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=485f7c78">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><i aria-hidden="true">MK</i><span>Mohamed K. Mahdy</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a class="hide-sm" href="../index.html#experience">Experience</a>
+    <a href="../index.html#about">About</a>
+    <a class="cta" href="../index.html#contact">Contact</a>
+  </nav>
+  <button id="tt" type="button" aria-label="Switch between light and dark theme">◐</button>
+</div></header>
+
+<main id="main">
+<div class="band"><div class="wrap read">
+  <a class="crumb" href="../index.html#work">← All projects</a>
+  <div class="phead">
+    <span class="tag">Revit · component catalogs</span>
+    <h1>Component Catalog</h1>
+    <p class="subtitle">A Revit add-in that builds a component catalog from the model.</p>
+    <ul class="chips" aria-label="Built with"><li>C#</li><li>Revit API 2023 to 2027</li><li>.NET Framework 4.8 / .NET 8 / .NET 10</li><li>WPF</li><li>extensible storage</li><li>no third-party libraries</li></ul>
+  </div>
+</div></div>
+<section><div class="wrap read pbody">
+  <h2>Overview</h2>
+  <p><strong>Component Catalog</strong> is a Revit add-in for component catalogs. It reads defined attributes of the elements, builds the matrix of the distinct combinations with their counts, and gives every combination a catalog code such as AW-01, IW-01, T-01, F-01 or D-01. The codes are written into the elements in one step that Undo reverses, and the catalog is exported to Excel and PDF.</p><p>The attributes are layer build-up, thickness, fire rating, load-bearing function and U-value for walls, floors, ceilings and roofs; size, fire rating, and the thickness and function of the host wall for doors; and size and host wall thickness for windows.</p><p>Codes remain stable when the model changes. The register is stored in the model, known combinations keep their code, and new combinations receive the next free number. Codes can also be renamed, merged and split by hand.</p>
+  
+  <h2>Features</h2><ul class="features"><li>Four steps in one docked panel: define the catalog, build the matrix, write the codes and export</li><li>Attributes, code pattern and code parameter defined per category</li><li>Matrix of the distinct combinations with their counts; each catalog type can be selected in Revit</li><li>Stable codes: the register is kept in the model, and new combinations take the next free number</li><li>Codes renamed, merged and split by hand</li><li>Codes written into the elements in one step that Undo reverses</li><li>Excel and PDF export of every category, written by the add-in itself without third-party libraries</li><li>Curtain walls, stacked walls and in-place families without layers are listed as notes</li><li>German and English</li></ul>
+  <h2>Glossary</h2><dl class="gloss"><div><dt>Revit</dt><dd>Autodesk's main software for designing buildings as BIM models. It is widely used by architects and engineers.</dd></div><div><dt>Add-in</dt><dd>A small program that runs inside another program, here inside Revit or Navisworks, and adds new buttons and features to it.</dd></div><div><dt>Family</dt><dd>A reusable Revit component, such as a door, a window, a chair or a light fitting.</dd></div><div><dt>Host</dt><dd>The element or model that another one belongs to, such as the wall that holds a door, or the model in which a linked model is shown.</dd></div><div><dt>U-value</dt><dd>A measure of how much heat passes through a wall, floor or roof. A lower value means better insulation.</dd></div></dl>
+  
+</div></section>
+<section><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demonstrations</h2></div>
+  <div class="gallery"><figure><a href="../img/component-catalog.png" target="_blank" rel="noopener"><img src="../img/component-catalog.png" alt="Defining the catalog and building the matrix" loading="lazy"></a><figcaption><b>Defining the catalog and building the matrix</b><span>The attributes of the wall catalog, and four catalog types with their codes and counts. Rendered outside Revit with sample data.</span></figcaption></figure></div>
+</div></section>
+<section><div class="wrap"><div class="pn">
+  <a href="boq-builder.html"><small>← Previous project</small><b>BOQ Builder</b></a>
+  <a class="next" href="value-harmonizer.html"><small>Next project →</small><b>Value Harmonizer</b></a>
+</div></div></section>
+</main>
+
+<section id="contact"><div class="wrap"><div class="contact">
+  <h2>Contact</h2>
+  <div class="links">
+    <a class="btn primary" href="mailto:mohamedkmahdy@outlook.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/mohamedkmahdy/" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/MohamedKMahdy" rel="noopener">GitHub</a>
+  </div>
+</div></div></section>
+<footer><div class="wrap">
+  <span>© 2026 Mohamed K. Mahdy · Munich, Germany</span>
+  <span>No trackers, no cookies.</span>
+</div></footer>
+<script>(function(){var r=document.documentElement,t=document.getElementById('tt'),s=null;
+try{s=localStorage.getItem('theme')}catch(e){}
+if(s)r.setAttribute('data-theme',s);
+t.addEventListener('click',function(){var c=r.getAttribute('data-theme');
+if(!c)c='light';
+var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('theme',n)}catch(e){}});})();</script>
+</body></html>

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=75ac88f7">
+<link rel="stylesheet" href="style.css?v=485f7c78">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://mohamedkmahdy.com/#website", "url": "https://mohamedkmahdy.com/", "name": "Mohamed K. Mahdy", "inLanguage": "en"}, {"@type": "ProfilePage", "@id": "https://mohamedkmahdy.com/#profile", "url": "https://mohamedkmahdy.com/", "isPartOf": {"@id": "https://mohamedkmahdy.com/#website"}, "mainEntity": {"@id": "https://mohamedkmahdy.com/#person"}}, {"@type": "Person", "@id": "https://mohamedkmahdy.com/#person", "name": "Mohamed K. Mahdy", "url": "https://mohamedkmahdy.com/", "image": "https://mohamedkmahdy.com/img/headshot.jpg", "jobTitle": "BIM & AI Solutions Architect", "worksFor": {"@type": "Organization", "name": "Sweco"}, "address": {"@type": "PostalAddress", "addressLocality": "Munich", "addressCountry": "DE"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Technical University of Munich"}, {"@type": "CollegeOrUniversity", "name": "Alexandria University"}], "sameAs": ["https://www.linkedin.com/in/mohamedkmahdy/", "https://github.com/MohamedKMahdy"]}]}</script>
 <meta name="google-site-verification" content="Gh_Y4zDJrPsQuyGixeHalLNtRG6ToXv2HcZ_dXotk8M">
 </head>
@@ -67,10 +67,10 @@
     <p class="eyebrow">Selected work</p>
     <h2>Projects</h2>
     <p>Each project page describes the tool and lists its features, technical stack and screenshots.
-    Technical terms are defined at the end of each page.</p>
+    Technical terms are defined at the end of each page. The source code for most projects is private.</p>
   </div>
   <div class="featured">
-      <a class="card feat" href="projects/bim-batch.html" data-cats="revit cloud">
+      <a class="card feat" href="projects/bim-batch.html">
         <div class="thumb"><img src="img/bim-batch-jobs.png" alt="" loading="lazy"></div>
         <div class="cbody">
           <span class="tag">Revit 2023 to 2027 · batch</span>
@@ -79,7 +79,7 @@
           <span class="more">View project →</span>
         </div>
       </a>
-      <a class="card feat" href="projects/speckle-llm.html" data-cats="ai cloud">
+      <a class="card feat" href="projects/speckle-llm.html">
         <div class="thumb"><img src="img/askbim-card.png" alt="" loading="lazy"></div>
         <div class="cbody">
           <span class="tag">Speckle · local AI</span>
@@ -88,7 +88,7 @@
           <span class="more">View project →</span>
         </div>
       </a>
-      <a class="card feat" href="projects/aps-raumbuch.html" data-cats="revit cloud">
+      <a class="card feat" href="projects/aps-raumbuch.html">
         <div class="thumb"><img src="img/raumbuch-dashboard.jpg" alt="" loading="lazy"></div>
         <div class="cbody">
           <span class="tag">Revit + web</span>
@@ -97,37 +97,12 @@
           <span class="more">View project →</span>
         </div>
       </a></div>
-  <div class="sub-head"><h3>More projects</h3><span class="hint">The source code for most projects is private.</span></div>
-  <div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" data-f="all" aria-pressed="true">All <small>11</small></button><button type="button" data-f="revit" aria-pressed="false">Revit <small>7</small></button><button type="button" data-f="clash" aria-pressed="false">Navisworks &amp; clashes <small>2</small></button><button type="button" data-f="cloud" aria-pressed="false">Cloud &amp; web <small>2</small></button><button type="button" data-f="data" aria-pressed="false">Data &amp; dashboards <small>2</small></button></div>
-  <div class="cards compact">
-      <a class="card" href="projects/clash-management.html" data-cats="clash">
-        <div class="thumb"><img src="img/clash-organizer-zones.png" alt="" loading="lazy"></div>
-        <div class="cbody">
-          <span class="tag">Navisworks · clash tools</span>
-          <h3>Clash Organizer</h3>
-          <p>Groups thousands of Navisworks clashes by building zone and preserves their status and comments when a clash test is run again.</p>
-          <span class="more">View project →</span>
-        </div>
-      </a>
-      <a class="card" href="projects/clash-matrix.html" data-cats="clash">
-        <div class="thumb"><img src="img/clash-matrix-editor.jpg" alt="" loading="lazy"></div>
-        <div class="cbody">
-          <span class="tag">openBIM · clash matrices</span>
-          <h3>Clash Matrix</h3>
-          <p>Replaces a large, manually completed clash matrix with a small set of rules, then generates the clash tests for Navisworks and for open-source tools.</p>
-          <span class="more">View project →</span>
-        </div>
-      </a>
-      <a class="card" href="projects/boq-builder.html" data-cats="revit">
-        <div class="thumb"><img src="img/boq-builder-tabs.jpg" alt="" loading="lazy"></div>
-        <div class="cbody">
-          <span class="tag">Revit · cost planning</span>
-          <h3>BOQ Builder</h3>
-          <p>Turns the quantities in a Revit model into a priced bill of quantities and a cost plan, exported to Excel, PDF or the German GAEB tender format.</p>
-          <span class="more">View project →</span>
-        </div>
-      </a>
-      <a class="card" href="projects/interior-finishes.html" data-cats="revit">
+  <p class="eyebrow">More projects by area</p>
+  <nav class="areas" aria-label="Projects by area"><a href="#modelling">Modelling <small>5</small></a><a href="#model-data">Model data and quantities <small>5</small></a><a href="#drawings">Drawings and documentation <small>6</small></a><a href="#clashes">Clash detection and coordination <small>3</small></a><a href="#delivery">Content and model delivery <small>4</small></a><a href="#cloud">Cloud and dashboards <small>3</small></a></nav>
+  <div class="area" id="modelling">
+    <div class="sub-head"><h3>Modelling</h3><span class="hint">5 projects</span></div>
+    <div class="cards compact">
+      <a class="card" href="projects/interior-finishes.html">
         <div class="thumb"><img src="img/interior-finishes-room-finishes.png" alt="" loading="lazy"></div>
         <div class="cbody">
           <span class="tag">Revit · interior finishes</span>
@@ -136,34 +111,114 @@
           <span class="more">View project →</span>
         </div>
       </a>
-      <a class="card" href="projects/revit-add-ins.html" data-cats="revit cloud">
-        <div class="thumb"><img src="img/revit-add-ins.png" alt="" loading="lazy"></div>
+      <a class="card" href="projects/mep-connect.html">
+        <div class="thumb"><img src="img/mep-connect.png" alt="" loading="lazy"></div>
         <div class="cbody">
-          <span class="tag">Revit 2023 to 2027 · 10 tools</span>
-          <h3>Revit Productivity Add-ins</h3>
-          <p>Nine Revit add-ins and one web app for Autodesk Docs: clash bypasses, pipe and duct connections, parameter values, component catalogs, legends, linked callouts and model handover.</p>
+          <span class="tag">Revit · MEP</span>
+          <h3>MEP Connect</h3>
+          <p>Connects two open pipe or duct ends with straight pieces and the fittings from the routing preferences, after a plan and elevation preview.</p>
           <span class="more">View project →</span>
         </div>
       </a>
-      <a class="card" href="projects/acc-integrations.html" data-cats="cloud">
-        <div class="thumb"><img src="img/acc-backup-projects.png" alt="" loading="lazy"></div>
+      <a class="card" href="projects/panel-generator.html">
+        <div class="thumb"><img src="img/panel-generator.png" alt="" loading="lazy"></div>
         <div class="cbody">
-          <span class="tag">ACC · backups</span>
-          <h3>ACC Backup</h3>
-          <p>Copies Autodesk Construction Cloud projects to a local drive every week, downloading only what has changed.</p>
+          <span class="tag">Revit · curtain walls</span>
+          <h3>Panel Generator</h3>
+          <p>Creates and edits the panels of a curtain wall facade, with a 3D preview of each new panel type.</p>
           <span class="more">View project →</span>
         </div>
       </a>
-      <a class="card" href="projects/family-validation.html" data-cats="revit">
-        <div class="thumb"><img src="img/family-validation-logo.png" alt="" loading="lazy"></div>
+      <a class="card" href="projects/auto-joiner.html">
+        <div class="thumb"><img src="img/auto-joiner.png" alt="" loading="lazy"></div>
         <div class="cbody">
-          <span class="tag">Revit · content library</span>
-          <h3>Family Validation</h3>
-          <p>Checks and cleans entire folders of Revit families against a company standard, without anyone opening Revit.</p>
+          <span class="tag">Revit · geometry</span>
+          <h3>Auto Joiner</h3>
+          <p>Joins or unjoins every overlapping element of the chosen categories in one pass, so that walls, floors and beams meet cleanly.</p>
           <span class="more">View project →</span>
         </div>
       </a>
-      <a class="card" href="projects/cloud-revisions.html" data-cats="revit data">
+      <a class="card" href="projects/worksets-manager.html">
+        <div class="thumb"><img src="img/worksets-manager.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · worksets</span>
+          <h3>Worksets Manager</h3>
+          <p>Creates standard worksets from Excel or by UniFormat code, then assigns every element to the right one.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a></div>
+  </div>
+  <div class="area" id="model-data">
+    <div class="sub-head"><h3>Model data and quantities</h3><span class="hint">5 projects</span></div>
+    <div class="cards compact">
+      <a class="card" href="projects/boq-builder.html">
+        <div class="thumb"><img src="img/boq-builder-tabs.jpg" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · cost planning</span>
+          <h3>BOQ Builder</h3>
+          <p>Turns the quantities in a Revit model into a priced bill of quantities and a cost plan, exported to Excel, PDF or the German GAEB tender format.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/component-catalog.html">
+        <div class="thumb"><img src="img/component-catalog.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · component catalogs</span>
+          <h3>Component Catalog</h3>
+          <p>Groups walls, floors, ceilings, roofs, doors and windows by their attributes, gives every combination a stable catalog code and exports the catalog to Excel and PDF.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/value-harmonizer.html">
+        <div class="thumb"><img src="img/value-harmonizer.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · parameter values</span>
+          <h3>Value Harmonizer</h3>
+          <p>Compares parameter values with a list of allowed values and synonyms, proposes the allowed spelling for each variant and replaces the approved values in one step.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/parameter-transfer.html">
+        <div class="thumb"><img src="img/parameter-transfer.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · parameters</span>
+          <h3>Parameter Transfer</h3>
+          <p>Copies parameter values to related elements by rules, such as the number and name of the room an element lies in, also from linked models.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/group-membership.html">
+        <div class="thumb"><img src="img/group-membership.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · groups</span>
+          <h3>Group Membership</h3>
+          <p>Writes the name of each element's group into a shared parameter, so that elements inside and outside groups can be filtered, scheduled and edited in bulk.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a></div>
+  </div>
+  <div class="area" id="drawings">
+    <div class="sub-head"><h3>Drawings and documentation</h3><span class="hint">6 projects</span></div>
+    <div class="cards compact">
+      <a class="card" href="projects/legend-builder.html">
+        <div class="thumb"><img src="img/legend-builder.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · legends</span>
+          <h3>Legend Builder</h3>
+          <p>Creates and updates Revit legends of types, MEP systems, line styles, filled regions and materials, from vector elements only.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/linked-callouts.html">
+        <div class="thumb"><img src="img/linked-callouts.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · linked models</span>
+          <h3>Linked Callouts</h3>
+          <p>Draws the detail callouts of a linked Revit model in the host plans, with the detail and sheet numbers of the linked model.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/cloud-revisions.html">
         <div class="thumb"><img src="img/cloud-revisions-dashboard.jpg" alt="" loading="lazy"></div>
         <div class="cbody">
           <span class="tag">Revit add-in</span>
@@ -172,16 +227,127 @@
           <span class="more">View project →</span>
         </div>
       </a>
-      <a class="card" href="projects/revit-automation.html" data-cats="revit">
-        <div class="thumb"><img src="img/image54.png" alt="" loading="lazy"></div>
+      <a class="card" href="projects/panel-drawings.html">
+        <div class="thumb"><img src="img/panel-drawings.png" alt="" loading="lazy"></div>
         <div class="cbody">
-          <span class="tag">4 tools · video</span>
-          <h3>Revit Automation Suite</h3>
-          <p>Four Revit tools that automate repetitive model tasks: preparing files for issue, organising worksets, joining elements and copying types between projects.</p>
+          <span class="tag">Revit · curtain walls</span>
+          <h3>Panel Drawings</h3>
+          <p>Creates a separate view for every curtain wall panel type, with tags and dimensions.</p>
           <span class="more">View project →</span>
         </div>
       </a>
-      <a class="card" href="projects/bim-analytics.html" data-cats="data">
+      <a class="card" href="projects/panel-scheduler.html">
+        <div class="thumb"><img src="img/panel-scheduler.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · curtain walls</span>
+          <h3>Panel Scheduler</h3>
+          <p>Builds the schedules of curtain wall panels for named groups of panel types, as Revit schedules and Excel files.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/panel-tagger.html">
+        <div class="thumb"><img src="img/panel-tagger.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · curtain walls</span>
+          <h3>Panel Tagger</h3>
+          <p>Tags and dimensions the curtain wall panels of a chosen level in one step.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a></div>
+  </div>
+  <div class="area" id="clashes">
+    <div class="sub-head"><h3>Clash detection and coordination</h3><span class="hint">3 projects</span></div>
+    <div class="cards compact">
+      <a class="card" href="projects/clash-management.html">
+        <div class="thumb"><img src="img/clash-organizer-zones.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Navisworks · clash tools</span>
+          <h3>Clash Organizer</h3>
+          <p>Groups thousands of Navisworks clashes by building zone and preserves their status and comments when a clash test is run again.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/clash-matrix.html">
+        <div class="thumb"><img src="img/clash-matrix-editor.jpg" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">openBIM · clash matrices</span>
+          <h3>Clash Matrix</h3>
+          <p>Replaces a large, manually completed clash matrix with a small set of rules, then generates the clash tests for Navisworks and for open-source tools.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/clash-assist.html">
+        <div class="thumb"><img src="img/clash-assist.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · MEP clashes</span>
+          <h3>Clash Assist</h3>
+          <p>Finds where pipes and ducts clash with structure and other MEP elements, also in linked models, and proposes a tested bypass for each clash.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a></div>
+  </div>
+  <div class="area" id="delivery">
+    <div class="sub-head"><h3>Content and model delivery</h3><span class="hint">4 projects</span></div>
+    <div class="cards compact">
+      <a class="card" href="projects/family-validation.html">
+        <div class="thumb"><img src="img/family-validation-logo.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · content library</span>
+          <h3>Family Validation</h3>
+          <p>Checks and cleans entire folders of Revit families against a company standard, without anyone opening Revit.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/transfer-types.html">
+        <div class="thumb"><img src="img/transfer-types.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · types and families</span>
+          <h3>Transfer Types</h3>
+          <p>Copies types and families from the open model into other Revit projects in bulk, with the projects chosen from a folder.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/handover-cleanup.html">
+        <div class="thumb"><img src="img/handover-cleanup.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · model handover</span>
+          <h3>Handover Cleanup</h3>
+          <p>Makes a clean copy of a Revit model for handover from a reusable profile, and reports what was removed, what was kept and why.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/revit-transmitter.html">
+        <div class="thumb"><img src="img/revit-transmitter.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Revit · model issue</span>
+          <h3>Revit-Transmitter</h3>
+          <p>Prepares Revit models for issue: detaches them with worksets kept or removed, purges unused elements and saves clean copies.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a></div>
+  </div>
+  <div class="area" id="cloud">
+    <div class="sub-head"><h3>Cloud and dashboards</h3><span class="hint">3 projects</span></div>
+    <div class="cards compact">
+      <a class="card" href="projects/acc-integrations.html">
+        <div class="thumb"><img src="img/acc-backup-projects.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">ACC · backups</span>
+          <h3>ACC Backup</h3>
+          <p>Copies Autodesk Construction Cloud projects to a local drive every week, downloading only what has changed.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/wip-to-shared.html">
+        <div class="thumb"><img src="img/wip-to-shared.png" alt="" loading="lazy"></div>
+        <div class="cbody">
+          <span class="tag">Autodesk Docs · web app</span>
+          <h3>WIP to Shared</h3>
+          <p>A web app that copies published Revit cloud models from the WIP folders to the Shared folders of an Autodesk Docs project, per discipline.</p>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="projects/bim-analytics.html">
         <div class="thumb"><img src="img/bimperf-overview.jpg" alt="" loading="lazy"></div>
         <div class="cbody">
           <span class="tag">Power BI · 9 dashboards</span>
@@ -189,16 +355,8 @@
           <p>Power BI dashboards on model health, open clashes, issues and team workload, refreshed on a schedule.</p>
           <span class="more">View project →</span>
         </div>
-      </a>
-      <a class="card" href="projects/curtain-panels.html" data-cats="revit">
-        <div class="thumb"><img src="img/image55.jpeg" alt="" loading="lazy"></div>
-        <div class="cbody">
-          <span class="tag">Revit · facades · 4 tools</span>
-          <h3>Curtain Panel Suite</h3>
-          <p>Four Revit tools that take a glass facade from design to finished drawings: creating the panels, scheduling them, producing a drawing of each type and annotating the set.</p>
-          <span class="more">View project →</span>
-        </div>
       </a></div>
+  </div>
 </div></section>
 
 <section id="experience"><div class="wrap">
@@ -287,10 +445,5 @@ if(s)r.setAttribute('data-theme',s);
 t.addEventListener('click',function(){var c=r.getAttribute('data-theme');
 if(!c)c='light';
 var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
-try{localStorage.setItem('theme',n)}catch(e){}});})();
-(function(){var f=document.querySelector('.filters');if(!f)return;f.hidden=false;
-var bs=f.querySelectorAll('button'),cs=document.querySelectorAll('.cards.compact .card');
-bs.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-f');
-bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-cs.forEach(function(c){c.hidden=k!=='all'&&(' '+c.getAttribute('data-cats')+' ').indexOf(' '+k+' ')<0});});});})();</script>
+try{localStorage.setItem('theme',n)}catch(e){}});})();</script>
 </body></html>

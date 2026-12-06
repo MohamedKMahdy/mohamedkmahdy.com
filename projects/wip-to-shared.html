@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WIP to Shared | Mohamed K. Mahdy</title>
+<meta name="description" content="A web app that copies published Revit cloud models from the WIP folders to the Shared folders of an Autodesk Docs project, per discipline.">
+<link rel="canonical" href="https://mohamedkmahdy.com/projects/wip-to-shared">
+<meta property="og:title" content="WIP to Shared | Mohamed K. Mahdy">
+<meta property="og:description" content="A web app that copies published Revit cloud models from the WIP folders to the Shared folders of an Autodesk Docs project, per discipline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedkmahdy.com/projects/wip-to-shared">
+<meta property="og:site_name" content="Mohamed K. Mahdy">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/wip-to-shared.png?v=84bb0735">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/wip-to-shared.png?v=84bb0735">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%2309090b'/><text x='50' y='66' text-anchor='middle' font-size='44' font-weight='700' font-family='Inter,Arial,sans-serif' fill='%23fafafa'>MK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=485f7c78">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><i aria-hidden="true">MK</i><span>Mohamed K. Mahdy</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a class="hide-sm" href="../index.html#experience">Experience</a>
+    <a href="../index.html#about">About</a>
+    <a class="cta" href="../index.html#contact">Contact</a>
+  </nav>
+  <button id="tt" type="button" aria-label="Switch between light and dark theme">◐</button>
+</div></header>
+
+<main id="main">
+<div class="band"><div class="wrap read">
+  <a class="crumb" href="../index.html#work">← All projects</a>
+  <div class="phead">
+    <span class="tag">Autodesk Docs · web app</span>
+    <h1>WIP to Shared</h1>
+    <p class="subtitle">A web app that copies published models from WIP to Shared in Autodesk Docs.</p>
+    <ul class="chips" aria-label="Built with"><li>C#</li><li>ASP.NET Core 8</li><li>Autodesk Platform Services</li><li>Data Management API</li><li>OpenID Connect</li><li>Docker</li></ul>
+  </div>
+</div></div>
+<section><div class="wrap read pbody">
+  <h2>Overview</h2>
+  <p><strong>WIP to Shared</strong> is a web app that copies published Revit cloud models from the Work in Progress (WIP) folders to the Shared folders of an Autodesk Docs project, per discipline, so that nobody has to copy them by hand. Optionally, it first publishes the models without links.</p><p>A preview lists the models with their versions and states before anything is copied. Copying runs on demand or on a schedule, weekly or every few hours, on the server, even when nobody is signed in.</p><p>The app never deletes, renames or moves anything. It writes only into Shared folders that a person has confirmed once, and the stored Autodesk tokens are encrypted with AES-256.</p>
+  
+  <h2>Features</h2><ul class="features"><li>Mappings from WIP folders to Shared folders with a file pattern, also proposed from the folder standard</li><li>Preview of each model: new version, copy, waiting, skipped or up to date</li><li>Optional publishing without links before copying</li><li>Runs on demand, weekly on chosen days, or every few hours</li><li>Pickers for the Autodesk Docs project and its folders</li><li>Never deletes, renames or moves files; writes only into folders a person has confirmed once</li><li>Run history with a report for each run</li><li>Autodesk tokens stored encrypted with AES-256</li><li>Interface in German and English</li></ul>
+  <h2>Glossary</h2><dl class="gloss"><div><dt>Revit</dt><dd>Autodesk's main software for designing buildings as BIM models. It is widely used by architects and engineers.</dd></div><div><dt>Autodesk Docs</dt><dd>The document management part of Autodesk Construction Cloud, where models are kept in folders such as Work in Progress (WIP) and Shared.</dd></div></dl>
+  
+</div></section>
+<section><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demonstrations</h2></div>
+  <div class="gallery"><figure><a href="../img/wip-to-shared.png" target="_blank" rel="noopener"><img src="../img/wip-to-shared.png" alt="Folder mappings" loading="lazy"></a><figcaption><b>Folder mappings</b><span>WIP folders mapped to Shared folders, with a proposal from the folder standard. Rendered with sample data.</span></figcaption></figure></div>
+</div></section>
+<section><div class="wrap"><div class="pn">
+  <a href="acc-integrations.html"><small>← Previous project</small><b>ACC Backup</b></a>
+  <a class="next" href="bim-analytics.html"><small>Next project →</small><b>BIM Analytics</b></a>
+</div></div></section>
+</main>
+
+<section id="contact"><div class="wrap"><div class="contact">
+  <h2>Contact</h2>
+  <div class="links">
+    <a class="btn primary" href="mailto:mohamedkmahdy@outlook.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/mohamedkmahdy/" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/MohamedKMahdy" rel="noopener">GitHub</a>
+  </div>
+</div></div></section>
+<footer><div class="wrap">
+  <span>© 2026 Mohamed K. Mahdy · Munich, Germany</span>
+  <span>No trackers, no cookies.</span>
+</div></footer>
+<script>(function(){var r=document.documentElement,t=document.getElementById('tt'),s=null;
+try{s=localStorage.getItem('theme')}catch(e){}
+if(s)r.setAttribute('data-theme',s);
+t.addEventListener('click',function(){var c=r.getAttribute('data-theme');
+if(!c)c='light';
+var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('theme',n)}catch(e){}});})();</script>
+</body></html>

@@ -2,17 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mohamedkmahdy.com/</loc></url>
   <url><loc>https://mohamedkmahdy.com/projects/bim-batch</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/speckle-llm</loc></url>
   <url><loc>https://mohamedkmahdy.com/projects/aps-raumbuch</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/interior-finishes</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/mep-connect</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/panel-generator</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/auto-joiner</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/worksets-manager</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/boq-builder</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/component-catalog</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/value-harmonizer</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/parameter-transfer</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/group-membership</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/legend-builder</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/linked-callouts</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/cloud-revisions</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/panel-drawings</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/panel-scheduler</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/panel-tagger</loc></url>
   <url><loc>https://mohamedkmahdy.com/projects/clash-management</loc></url>
   <url><loc>https://mohamedkmahdy.com/projects/clash-matrix</loc></url>
-  <url><loc>https://mohamedkmahdy.com/projects/speckle-llm</loc></url>
-  <url><loc>https://mohamedkmahdy.com/projects/boq-builder</loc></url>
-  <url><loc>https://mohamedkmahdy.com/projects/interior-finishes</loc></url>
-  <url><loc>https://mohamedkmahdy.com/projects/revit-add-ins</loc></url>
-  <url><loc>https://mohamedkmahdy.com/projects/acc-integrations</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/clash-assist</loc></url>
   <url><loc>https://mohamedkmahdy.com/projects/family-validation</loc></url>
-  <url><loc>https://mohamedkmahdy.com/projects/cloud-revisions</loc></url>
-  <url><loc>https://mohamedkmahdy.com/projects/revit-automation</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/transfer-types</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/handover-cleanup</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/revit-transmitter</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/acc-integrations</loc></url>
+  <url><loc>https://mohamedkmahdy.com/projects/wip-to-shared</loc></url>
   <url><loc>https://mohamedkmahdy.com/projects/bim-analytics</loc></url>
-  <url><loc>https://mohamedkmahdy.com/projects/curtain-panels</loc></url>
 </urlset>
