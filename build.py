@@ -19,20 +19,33 @@ GITHUB = "https://github.com/MohamedKMahdy"
 # in the project details. The order here also drives previous and next links.
 PLATFORMS = [
     ("revit", "Revit plugins", [
-        "interior-finishes", "boq-builder", "mep-connect", "clash-assist", "component-catalog",
+        "interior-finishes", "boq-builder", "draftpraxis", "mep-connect", "clash-assist", "component-catalog",
         "panel-generator", "panel-drawings", "panel-scheduler", "panel-tagger", "auto-joiner",
         "worksets-manager", "value-harmonizer", "parameter-transfer", "group-membership",
         "legend-builder", "linked-callouts", "cloud-revisions", "family-validation",
         "transfer-types", "handover-cleanup", "revit-transmitter",
+        "clear-height", "coordinate-check", "opening-requests", "parameter-standard",
+        "schema-link", "view-sheet-standard", "workset-assistant",
     ]),
-    ("desktop", "Desktop apps", ["acc-integrations", "bim-batch"]),
-    ("web", "Web apps", ["aps-raumbuch", "clash-matrix", "wip-to-shared"]),
+    ("desktop", "Desktop apps", ["acc-integrations", "bim-batch", "sheet-bulk-export"]),
+    ("web", "Web apps", ["aps-raumbuch", "clash-matrix", "wip-to-shared", "bimplusai"]),
     ("navisworks", "Navisworks plugins", ["clash-management"]),
-    ("speckle", "Speckle", ["speckle-llm"]),
+    ("speckle", "Speckle", ["speckle-llm", "speckle-viewer"]),
     ("power-bi", "Offline dashboards", ["bim-analytics"]),
 ]
 
 # ---------------------------------------------------------------- projects
+SHEET_EXPORT = [('img',
+  'img/sheet-bulk-export-start.png',
+  'Creating a sheet export job',
+  'Sheet Bulk Export is a separate companion app for PDF and DWG output. The screens show a sample job.'),
+ ('img', 'img/sheet-bulk-export-job.png', 'Source models and job settings', ''),
+ ('img', 'img/sheet-bulk-export-checks.png', 'Checks before export', ''),
+ ('img', 'img/sheet-bulk-export-pdf.png', 'PDF files by sheet or model', ''),
+ ('img', 'img/sheet-bulk-export-dwg.png', 'DWG export settings', ''),
+ ('img', 'img/sheet-bulk-export-layers.png', 'Client layer table', ''),
+ ('img', 'img/sheet-bulk-export-results.png', 'Sheet export results', '')]
+
 P = [
 dict(slug="bim-batch", title="BIM Batch", tag="Revit 2023 to 2027 · batch", cats="revit cloud",
   card="Runs model checks and exports across dozens of Revit models on a schedule, without anyone at the computer.",
@@ -41,7 +54,7 @@ dict(slug="bim-batch", title="BIM Batch", tag="Revit 2023 to 2027 · batch", cat
   body=["<strong>BIM Batch</strong> is a desktop application with a companion add-in that runs inside Revit without a window. It performs seven tasks in a single pass: an Autodesk Model Checker run, IFC and NWC exports, PDF and DWG exports of the sheets, a model health report and a change report. It starts the appropriate installed version of Revit in the background, opens each model once, runs every selected task and closes the model without saving.",
         "Models are taken from four sources: selected models in Autodesk Construction Cloud (ACC), an entire ACC folder, a local or network folder, or a fixed list of files. Folders are read again at every run, so newly added models are included, and the results can be uploaded back to ACC.",
         "A model that has not changed since the last successful run is skipped. All output is written to a single folder, together with a history workbook for Excel and Power BI and an optional Teams message after each run.",
-        "Three single-task editions share the BIM Batch codebase. <strong>Bulk Model Checker</strong> runs model checks, while <strong>IFC Bulk Export</strong> and <strong>NWC Bulk Export</strong> handle exports. <strong>Sheet Bulk Export</strong> is a separate application for exporting sheets to PDF and DWG.",
+        "Three single-task editions share the BIM Batch codebase. <strong>Bulk Model Checker</strong> runs model checks, while <strong>IFC Bulk Export</strong> and <strong>NWC Bulk Export</strong> handle exports. <a href='sheet-bulk-export.html'>Sheet Bulk Export</a> is a separate application for exporting sheets to PDF and DWG.",
         "One codebase covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights."],
   result="",
   hl="<strong>One codebase</strong> covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights.",
@@ -66,7 +79,7 @@ dict(slug="bim-batch", title="BIM Batch", tag="Revit 2023 to 2027 · batch", cat
        'The sample job uses shared coordinates so the exported models line up in Navisworks.'),
       ('img', 'img/nwc-bulk-export-settings.png', 'NWC view selection and element properties',
        'This job exports a 3D view whose name contains “Navisworks”. If no view matches, it exports the whole model. Both include element IDs and properties.'),
-  ])],
+  ]), ('sheet-bulk-export', 'Sheet Bulk Export', SHEET_EXPORT)],
   media=[]),  # screenshots in MEDIA below
 
 dict(slug="aps-raumbuch", title="Raumbuch", tag="Revit + web", cats="revit cloud",
@@ -117,7 +130,7 @@ dict(slug="speckle-llm", title="AskBIM", tag="Speckle · local AI", cats="ai clo
   hl="Runs on a <strong>local Llama model through Ollama</strong>. Reads native IFC files (IFC2X3, IFC4 and IFC4X3) and writes the findings of a check as BCF topics.",
   media=[]),
 
-dict(slug="boq-builder", title="BOQ Builder", tag="Revit · cost planning", cats="revit",
+dict(slug="boq-builder", thumb="img/boq-builder-tabs.jpg", title="BOQ Builder", tag="Revit · cost planning", cats="revit",
   card="Turns the quantities in a Revit model into a priced bill of quantities and a cost plan, exported to Excel, PDF or the German GAEB tender format.",
   head="A priced bill of quantities and a cost plan from a Revit model.",
   stack=["C#", "Revit API 2022 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "ClosedXML", "PDFsharp", "GAEB DA XML 3.3", "xUnit"],
@@ -153,7 +166,7 @@ dict(slug="interior-finishes", title="Interior Finishes", tag="Revit · interior
           'The company standard: finish parameters, types, materials, naming and Excel.')]),
 
 # `thumb` is the card picture on the home page and in link previews: the tool's own window or panel,
-# 1200 x 675 on a light background. The panel pictures are cut below the panel header.
+# on a light background. The panel previews include the header and link to full views.
 dict(slug="clash-assist", title="Clash Assist", tag="Revit · MEP clashes", cats="revit clash",
   card="Finds where pipes and ducts clash with structure and other MEP elements, also in linked models, and proposes a tested bypass for each clash.",
   head="A Revit add-in that proposes bypasses for pipe and duct clashes.",
@@ -163,7 +176,9 @@ dict(slug="clash-assist", title="Clash Assist", tag="Revit · MEP clashes", cats
         "A proposal is applied one clash at a time, or the ticked proposals one after the other, and each bypass is one step that Undo reverses. A failed fitting or a new clash rolls the bypass back. Whole systems are never rerouted, structure and linked models are never changed, and a clash without a clean bypass is listed with its reason and left as it is."],
   result="",
   thumb="img/clash-assist.png",
-  media=[("img","img/clash-assist.png","The result list and a selected clash","Proposals and reasons per clash, and the bypass drawn for the selected one. Rendered outside Revit with sample data.")]),
+  media=[('imgn', 'img/clash-assist-results.png', 'Clashes and possible routes', ''),
+   ('imgn', 'img/clash-assist-bypass.png', 'Side view of a proposed bypass', ''),
+   ('imgn', 'img/clash-assist-applied.png', 'Result after applying a proposal', '')]),
 
 dict(slug="mep-connect", title="MEP Connect", tag="Revit · MEP", cats="revit",
   card="Connects two open pipe or duct ends with straight pieces and the fittings from the routing preferences, after a plan and elevation preview.",
@@ -174,7 +189,9 @@ dict(slug="mep-connect", title="MEP Connect", tag="Revit · MEP", cats="revit",
         "One button builds the pieces and fittings in one step that Undo reverses. The two ends stay where they are and no other element is changed. A case that cannot be solved cleanly is refused with the reason, and nothing is changed."],
   result="",
   thumb="img/mep-connect.png",
-  media=[("img","img/mep-connect.png","Two previews: an offset and a rise to another level","Plan view, elevation and checks for each connection. Rendered outside Revit with sample data.")]),
+  media=[('imgn', 'img/mep-connect-offset.png', 'Offset connection', ''),
+   ('imgn', 'img/mep-connect-riser.png', 'Riser connection', ''),
+   ('imgn', 'img/mep-connect-applied.png', 'Details of the completed connection', '')]),
 
 dict(slug="value-harmonizer", title="Value Harmonizer", tag="Revit · parameter values", cats="revit data",
   card="Compares parameter values with a list of allowed values and synonyms, proposes the allowed spelling for each variant and replaces the approved values in one step.",
@@ -185,7 +202,9 @@ dict(slug="value-harmonizer", title="Value Harmonizer", tag="Revit · parameter 
         "Numbers must stay equal, so F30 never becomes F60. Read-only and formula-driven parameters are never written, type names, view names and sheet numbers are never offered, and linked models and family files are never changed."],
   result="",
   thumb="img/value-harmonizer.png",
-  media=[("img","img/value-harmonizer.png","A list built from the model, and the proposals","Spellings grouped into a value list, and each proposal with its confidence and reason. Rendered outside Revit with sample data.")]),
+  media=[('imgn', 'img/value-harmonizer-lists.png', 'Value lists', ''),
+   ('imgn', 'img/value-harmonizer-clusters.png', 'Similar values grouped for review', ''),
+   ('imgn', 'img/value-harmonizer-review.png', 'Reviewing standard values', '')]),
 
 dict(slug="parameter-transfer", title="Parameter Transfer", tag="Revit · parameters", cats="revit data",
   card="Copies parameter values to related elements by rules, such as the number and name of the room an element lies in, also from linked models.",
@@ -196,7 +215,9 @@ dict(slug="parameter-transfer", title="Parameter Transfer", tag="Revit · parame
         "Rooms, spaces and areas are also read from linked models, but elements in links are never written. Groups are never dissolved, and only project and shared parameters are written."],
   result="",
   thumb="img/parameter-transfer.png",
-  media=[("img","img/parameter-transfer.png","Rules and preview","The rules of a room book preset, and the preview of a transfer with the elements that are skipped. Rendered outside Revit with sample data.")]),
+  media=[('imgn', 'img/parameter-transfer-rules.png', 'Parameter transfer rules', ''),
+   ('imgn', 'img/parameter-transfer-preview.png', 'Preview of matching elements and values', ''),
+   ('imgn', 'img/parameter-transfer-result.png', 'Transfer summary', '')]),
 
 dict(slug="component-catalog", title="Component Catalog", tag="Revit · component catalogs", cats="revit data",
   card="Groups walls, floors, ceilings, roofs, doors and windows by their attributes, gives every combination a stable catalog code and exports the catalog to Excel and PDF.",
@@ -207,7 +228,9 @@ dict(slug="component-catalog", title="Component Catalog", tag="Revit · componen
         "Codes remain stable when the model changes. The register is stored in the model, known combinations keep their code, and new combinations receive the next free number. Codes can also be renamed, merged and split by hand."],
   result="",
   thumb="img/component-catalog.png",
-  media=[("img","img/component-catalog.png","Defining the catalog and building the matrix","The attributes of the wall catalog, and four catalog types with their codes and counts. Rendered outside Revit with sample data.")]),
+  media=[('imgn', 'img/component-catalog-walls.png', 'Wall type matrix', ''),
+   ('imgn', 'img/component-catalog-doors.png', 'Door type matrix', ''),
+   ('imgn', 'img/component-catalog-floors.png', 'Floor type matrix', '')]),
 
 dict(slug="legend-builder", title="Legend Builder", tag="Revit · legends", cats="revit",
   card="Creates and updates Revit legends of types, MEP systems, line styles, filled regions and materials, from vector elements only.",
@@ -218,7 +241,9 @@ dict(slug="legend-builder", title="Legend Builder", tag="Revit · legends", cats
         "Every run is one undo step after a preview, and a legend made by the add-in is updated in place. Layout profiles decide which fields a row holds and how the legend is laid out, and they are edited in a profile editor."],
   result="",
   thumb="img/legend-builder.png",
-  media=[("img","img/legend-builder.png","Categories and preview","The categories of a type legend, and the preview of an update with new, changed, removed and kept rows. Rendered outside Revit with sample data.")]),
+  media=[('imgn', 'img/legend-builder-categories.png', 'Category selection', ''),
+   ('imgn', 'img/legend-builder-preview.png', 'Legend preview', ''),
+   ('imgn', 'img/legend-builder-result.png', 'New legend summary', '')]),
 
 dict(slug="linked-callouts", title="Linked Callouts", tag="Revit · linked models", cats="revit",
   card="Draws the detail callouts of a linked Revit model in the host plans, with the detail and sheet numbers of the linked model.",
@@ -229,7 +254,9 @@ dict(slug="linked-callouts", title="Linked Callouts", tag="Revit · linked model
         "One click updates everything after the link has changed, and one Undo reverses a run. Applying carries out exactly the preview: if the model has changed since, nothing is done and a new preview is shown. The linked model is only read."],
   result="",
   thumb="img/linked-callouts.png",
-  media=[("img","img/linked-callouts.png","Preview and options","The preview for three plans, the chosen link and plans, and the options. Rendered outside Revit with sample data.")]),
+  media=[('imgn', 'img/linked-callouts-sections.png', 'Sections in the linked model', ''),
+   ('imgn', 'img/linked-callouts-preview.png', 'Callout preview', ''),
+   ('imgn', 'img/linked-callouts-result.png', 'Callout creation summary', '')]),
 
 dict(slug="group-membership", title="Group Membership", tag="Revit · groups", cats="revit data",
   card="Writes the name of each element's group into a shared parameter, so that elements inside and outside groups can be filtered, scheduled and edited in bulk.",
@@ -239,7 +266,9 @@ dict(slug="group-membership", title="Group Membership", tag="Revit · groups", c
         "A preview shows how many values will be set, changed and removed before anything is written. On request, the add-in adds a view filter for the elements in groups. It also selects the elements outside groups, the members of selected groups with their nested groups, or the topmost groups, and lists the group types with their instance counts."],
   result="",
   thumb="img/group-membership.png",
-  media=[("img","img/group-membership.png","Group types and preview","The group types with their instance counts, and the preview of a marking. Rendered outside Revit with sample data.")]),
+  media=[('imgn', 'img/group-membership-types.png', 'Group type selection', ''),
+   ('imgn', 'img/group-membership-preview.png', 'Preview of group membership changes', ''),
+   ('imgn', 'img/group-membership-result.png', 'Update summary', '')]),
 
 dict(slug="handover-cleanup", title="Handover Cleanup", tag="Revit · model handover", cats="revit",
   card="Makes a clean copy of a Revit model for handover from a reusable profile, and reports what was removed, what was kept and why.",
@@ -250,7 +279,9 @@ dict(slug="handover-cleanup", title="Handover Cleanup", tag="Revit · model hand
         "Several closed models can be cleaned in one run, after a dry run that writes a preview of each."],
   result="",
   thumb="img/handover-cleanup.png",
-  media=[("img","img/handover-cleanup.png","Preview and several models","The preview of a cleanup with protected views, and a dry run over five models. Rendered outside Revit with sample data.")]),
+  media=[('imgn', 'img/handover-cleanup-preview.png', 'Protected views and proposed removals', ''),
+   ('imgn', 'img/handover-cleanup-batch.png', 'Dry run across several models', ''),
+   ('imgn', 'img/handover-cleanup-result.png', 'Batch cleanup summary', '')]),
 
 dict(slug="wip-to-shared", title="WIP to Shared", tag="Autodesk Docs · web app", cats="cloud",
   card="A web app that copies published Revit cloud models from the WIP folders to the Shared folders of an Autodesk Docs project, per discipline.",
@@ -261,7 +292,13 @@ dict(slug="wip-to-shared", title="WIP to Shared", tag="Autodesk Docs · web app"
         "The app never deletes, renames or moves anything. It writes only into Shared folders that a person has confirmed once, and the stored Autodesk tokens are encrypted with AES-256."],
   result="",
   thumb="img/wip-to-shared.png",
-  media=[("img","img/wip-to-shared.png","Folder mappings","WIP folders mapped to Shared folders, with a proposal from the folder standard. Rendered with sample data.")]),
+  media=[('img', 'img/wip-to-shared-jobs.png', 'Copy jobs in Autodesk Docs', ''),
+   ('img', 'img/wip-to-shared-folders.png', 'Suggested WIP and Shared folder pairs', ''),
+   ('img', 'img/wip-to-shared-preview.png', 'Model versions before copying', ''),
+   ('img', 'img/wip-to-shared-publish.png', 'Publication check', ''),
+   ('img', 'img/wip-to-shared-weekly.png', 'Weekly schedule', ''),
+   ('img', 'img/wip-to-shared-done.png', 'Copy results', ''),
+   ('img', 'img/wip-to-shared-history.png', 'Previous runs', '')]),
 
 dict(slug="acc-integrations", title="ACC Backup", tag="ACC · backups", cats="cloud",
   card="Copies Autodesk Construction Cloud projects to a local drive every week, downloading only what has changed.",
@@ -302,8 +339,10 @@ dict(slug="revit-transmitter", title="Revit-Transmitter", tag="Revit · model is
   body=["<strong>Revit-Transmitter</strong> is a Revit add-in that prepares models for issue. It detaches a model with its worksets kept or removed, purges unused elements and saves a clean copy to a chosen folder. Linked Revit models can be selected and are transmitted together with the model.",
         "The views and sheets to keep are chosen in the same window: all views, only the views placed on sheets, or the views on sheets together with selected views. Alternatively, all sheets are removed and only chosen views are kept."],
   result="",
+  note="The gallery shows the original Revit interface from the project archive.",
   thumb="img/revit-transmitter.png",
-  media=[("video","video/revit-transmitter.mp4","A model prepared for issue","Demonstrated on a generic sample model.")]),
+  media=[("img","img/revit-transmitter.png","View selection and output settings","Still from the documented Revit workflow."),
+         ("video","video/revit-transmitter.mp4","A model prepared for issue","Demonstrated on a generic sample model.")]),
 
 dict(slug="worksets-manager", title="Worksets Manager", tag="Revit · worksets", cats="revit",
   card="Creates standard worksets from Excel or by UniFormat code, then assigns every element to the right one.",
@@ -312,8 +351,10 @@ dict(slug="worksets-manager", title="Worksets Manager", tag="Revit · worksets",
   body=["<strong>Worksets Manager</strong> is a Revit add-in that sets up the worksets of a model and assigns every element to the right one. Standard worksets are created from an Excel list, with their descriptions, or by UniFormat code.",
         "A second window lists the element types of the model by category, each with a choice of workset, and assigns them in one step, either per type or for whole categories."],
   result="",
+  note="The gallery shows the original Revit interface from the project archive.",
   thumb="img/worksets-manager.png",
-  media=[("video","video/worksets-manager.mp4","Worksets created and assigned","Demonstrated on a generic sample model.")]),
+  media=[("img","img/worksets-manager.png","Workset names and assignment rules","Still from the documented Revit workflow."),
+         ("video","video/worksets-manager.mp4","Worksets created and assigned","Demonstrated on a generic sample model.")]),
 
 dict(slug="auto-joiner", title="Auto Joiner", tag="Revit · geometry", cats="revit",
   card="Joins or unjoins every overlapping element of the chosen categories in one pass, so that walls, floors and beams meet cleanly.",
@@ -322,6 +363,7 @@ dict(slug="auto-joiner", title="Auto Joiner", tag="Revit · geometry", cats="rev
   body=["<strong>Auto Joiner</strong> is a Revit add-in that joins the geometry of every overlapping pair of elements from two chosen categories in one pass, for example walls with floors or beams with columns, so that they meet cleanly.",
         "The elements can be limited to chosen levels and types. The same window removes the joins again, or switches the join order, which decides which of the two elements cuts the other."],
   result="",
+  note="The gallery shows the original Revit interface from the project archive.",
   thumb="img/auto-joiner.png",
   media=[("video","video/auto-joiner.mp4","Elements joined in bulk","Demonstrated on a generic sample model."),
          ("imgn","img/image54.png","The Auto Joiner window","Two categories, levels and types, and the Join, Unjoin and Switch Join commands.")]),
@@ -333,8 +375,10 @@ dict(slug="transfer-types", title="Transfer Types", tag="Revit · types and fami
   body=["<strong>Transfer Types</strong> is a Revit add-in that copies types and families from the open model into other Revit projects in bulk. The projects are chosen from a folder, and the types are ticked in a tree of all categories and families, as whole categories or one by one.",
         "One command then copies the ticked types into every chosen project."],
   result="",
+  note="The gallery shows the original Revit interface from the project archive.",
   thumb="img/transfer-types.png",
-  media=[("video","video/transfer-types.mp4","Types copied between projects","Demonstrated on a generic sample model.")]),
+  media=[("img","img/transfer-types.png","Family and type selection","Still from the documented Revit workflow."),
+         ("video","video/transfer-types.mp4","Types copied between projects","Demonstrated on a generic sample model.")]),
 
 dict(slug="bim-analytics", title="BIM Project Health", tag="Offline dashboard · BIM analytics", cats="data",
   card="Review model checks, clashes and issues across projects in one offline dashboard.",
@@ -352,6 +396,7 @@ dict(slug="panel-generator", title="Panel Generator", tag="Revit · curtain wall
   body=["<strong>Panel Generator</strong> is a Revit add-in that creates and edits the panels of a curtain wall facade. A new panel type is based on an existing type, previewed in 3D in the add-in window and named before it is created.",
         "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-scheduler.html\">Panel Scheduler</a>, <a href=\"panel-drawings.html\">Panel Drawings</a> and <a href=\"panel-tagger.html\">Panel Tagger</a>."],
   result="",
+  note="The gallery shows the original Revit interface from the project archive.",
   thumb="img/panel-generator.png",
   media=[("img","img/image55.jpeg","The Panel Generator window","A base type, the 3D preview and the name of the new type.")]),
 
@@ -362,6 +407,7 @@ dict(slug="panel-scheduler", title="Panel Scheduler", tag="Revit · curtain wall
   body=["<strong>Panel Scheduler</strong> is a Revit add-in that builds the panel schedules of a curtain wall facade. Panel types are collected into named groups, and each group is generated as a Revit schedule, an Excel file, or both.",
         "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-generator.html\">Panel Generator</a>, <a href=\"panel-drawings.html\">Panel Drawings</a> and <a href=\"panel-tagger.html\">Panel Tagger</a>."],
   result="",
+  note="The gallery shows the original Revit interface from the project archive.",
   thumb="img/panel-scheduler.png",
   media=[("imgn","img/image56.jpeg","The Panel Scheduler window","Panel types in a named group, with the Excel export and the Revit schedule switched on.")]),
 
@@ -372,6 +418,7 @@ dict(slug="panel-drawings", title="Panel Drawings", tag="Revit · curtain walls"
   body=["<strong>Panel Drawings</strong> is a Revit add-in that creates a separate view for every panel type of a curtain wall facade. The part of the facade is set by two horizontal and two vertical grid lines and by the levels to include, and the views can receive tags of a chosen type and dimensions.",
         "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-generator.html\">Panel Generator</a>, <a href=\"panel-scheduler.html\">Panel Scheduler</a> and <a href=\"panel-tagger.html\">Panel Tagger</a>."],
   result="",
+  note="The gallery shows the original Revit interface from the project archive.",
   thumb="img/panel-drawings.png",
   media=[("imgn","img/image57.jpeg","The Panel Drawings window","Grid lines, levels, the tag type and the dimension option.")]),
 
@@ -382,10 +429,202 @@ dict(slug="panel-tagger", title="Panel Tagger", tag="Revit · curtain walls", ca
   body=["<strong>Panel Tagger</strong> is a Revit add-in that tags and dimensions the panels of a curtain wall facade automatically. A level is chosen, and the panels on it are tagged and dimensioned in one step.",
         "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-generator.html\">Panel Generator</a>, <a href=\"panel-scheduler.html\">Panel Scheduler</a> and <a href=\"panel-drawings.html\">Panel Drawings</a>."],
   result="",
+  note="The gallery shows the original Revit interface from the project archive.",
   thumb="img/panel-tagger.png",
   media=[("img","img/image58.jpeg","Tagged and dimensioned panels","Panel tags and dimensions on a plan, with the Panel Tagger window.")]),
 ]
 
+
+P.extend([
+    {'slug': 'clear-height',
+     'title': 'Clear Height',
+     'tag': 'Revit · room checks',
+     'cats': 'revit',
+     'card': 'Finds rooms where beams, ceilings or services leave less clear height than required.',
+     'head': 'Measure the gap between the floor and the lowest obstruction.',
+     'stack': ['C#', 'Revit API', 'WPF'],
+     'body': ['A room can meet its target at the ceiling and still have a low point under a duct. Clear Height '
+              'checks the structure, suspended ceilings and services in the open model and its loaded links.',
+              'The results separate structural height from usable clearance. Review rooms below their target '
+              'and preview the values before writing them into room parameters.'],
+     'result': '',
+     'media': [('imgn', 'img/clear-height-rooms.png', 'Room selection and height targets', ''),
+               ('imgn', 'img/clear-height-measure.png', 'Clearance below ceilings and services', ''),
+               ('imgn', 'img/clear-height-preview.png', 'Room parameters before the update', '')],
+     'thumb': 'img/clear-height.png',
+     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+    {'slug': 'coordinate-check',
+     'title': 'Coordinate Check',
+     'tag': 'Revit · model coordination',
+     'cats': 'revit data',
+     'card': 'Checks the position of a Revit model and its links against the project coordinate target.',
+     'head': 'Find a misplaced link before issuing the model.',
+     'stack': ['C#', 'Revit API', 'WPF'],
+     'body': ['Set the expected coordinates for the project, then compare the host and linked models in one '
+              'panel. The results show which files need attention.',
+              'Check the IFC settings alongside the model coordinates before sharing an export with another '
+              'discipline.'],
+     'result': '',
+     'media': [('imgn', 'img/coordinate-check-target.png', 'Project coordinate target', ''),
+               ('imgn', 'img/coordinate-check-links.png', 'Host and linked model coordinates', ''),
+               ('imgn', 'img/coordinate-check-ifc.png', 'IFC coordinate checks', '')],
+     'thumb': 'img/coordinate-check.png',
+     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+    {'slug': 'opening-requests',
+     'title': 'Opening Requests',
+     'tag': 'Revit · building services',
+     'cats': 'revit clash',
+     'card': 'Finds where services cross walls and floors and prepares openings for coordination.',
+     'head': 'From a pipe crossing to a numbered opening request.',
+     'stack': ['C#', 'Revit API', 'WPF'],
+     'body': ['Opening Requests checks pipes, ducts, cable trays and conduits against building elements in the '
+              'open model and its links. The sizing rules include insulation, clearance and rounding.',
+              'Review the proposed openings, combine nearby crossings where appropriate and place numbered '
+              'requests in the services model. Linked models stay read-only.'],
+     'result': '',
+     'media': [('imgn', 'img/opening-requests-rules.png', 'Sizing and clearance rules', ''),
+               ('imgn', 'img/opening-requests-crossings.png', 'Service crossings and proposed openings', ''),
+               ('imgn', 'img/opening-requests-review.png', 'Details of a requested opening', '')],
+     'thumb': 'img/opening-requests.png',
+     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+    {'slug': 'parameter-standard',
+     'title': 'Parameter Standard',
+     'tag': 'Revit · model data',
+     'cats': 'revit data',
+     'card': 'Compares shared parameters in projects and families with the office standard.',
+     'head': 'Find parameters that have the right name and the wrong identity.',
+     'stack': ['C#', 'Revit API', 'WPF'],
+     'body': ['Revit identifies a shared parameter by its GUID. Two parameters can have the same visible name '
+              'and still behave differently in a schedule or tag.',
+              'The add-in compares parameter definitions and template bindings, including categories and type '
+              'or instance settings. A preview shows which changes would be applied.'],
+     'result': '',
+     'media': [('imgn', 'img/parameter-standard-project.png', 'Project parameter sources', ''),
+               ('imgn', 'img/parameter-standard-check.png', 'Shared parameter check', ''),
+               ('imgn', 'img/parameter-standard-preview.png', 'Proposed corrections', '')],
+     'thumb': 'img/parameter-standard.png',
+     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+    {'slug': 'schema-link',
+     'title': 'Schema Link',
+     'tag': 'Revit · building services',
+     'cats': 'revit data',
+     'card': 'Keeps values on schematic symbols in sync with their 3D counterparts.',
+     'head': 'Match the symbols on a schematic to the objects in the model.',
+     'stack': ['C#', 'Revit API', 'WPF'],
+     'body': ['Pair a symbol with a model element by a common key, such as its mark, or store the pairing on '
+              'the symbol. Select the values to copy from the model.',
+              'A check lists missing partners, duplicate keys and values that cannot be written. Review the '
+              'proposed changes before updating the schematic in one undoable step.'],
+     'result': '',
+     'media': [('imgn', 'img/schema-link-mapping.png', 'Parameter mappings', ''),
+               ('imgn', 'img/schema-link-check.png', 'Matching 2D symbols to 3D elements', ''),
+               ('imgn', 'img/schema-link-applied.png', 'Schematic update results', '')],
+     'thumb': 'img/schema-link.png',
+     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+    {'slug': 'view-sheet-standard',
+     'title': 'View and Sheet Standard',
+     'tag': 'Revit · documentation',
+     'cats': 'revit',
+     'card': 'Checks views, sheets, scope boxes and templates against office rules.',
+     'head': 'Review drawing standards before issuing a set.',
+     'stack': ['C#', 'Revit API', 'WPF'],
+     'body': ['The panel checks how views and sheets are organised in the project browser. It also checks view '
+              'templates and scope boxes against the chosen rules.',
+              'Review the affected views or sheets and preview corrections before applying them to the '
+              'project.'],
+     'result': '',
+     'media': [('imgn', 'img/view-sheet-standard-views.png', 'Browser organisation for views', ''),
+               ('imgn', 'img/view-sheet-standard-templates.png', 'View template checks', ''),
+               ('imgn', 'img/view-sheet-standard-sheets.png', 'Proposed sheet changes', '')],
+     'thumb': 'img/view-sheet-standard.png',
+     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+    {'slug': 'workset-assistant',
+     'title': 'Workset Assistant',
+     'tag': 'Revit · worksharing',
+     'cats': 'revit data',
+     'card': 'Finds elements on the wrong workset and groups them by their intended destination.',
+     'head': 'Review workset changes before moving elements.',
+     'stack': ['C#', 'Revit API', 'WPF'],
+     'body': ['Run the check across the model, in the active view or on a selection. The rule editor defines '
+              'where each kind of element belongs.',
+              'Review the proposed moves, create missing worksets and apply the changes in one undoable step. '
+              'The report lists elements that could not be moved, including those borrowed by another user.'],
+     'result': '',
+     'media': [('imgn', 'img/workset-assistant-check.png', 'Elements grouped by target workset', ''),
+               ('imgn', 'img/workset-assistant-moves.png', 'Reassignment results', ''),
+               ('img', 'img/workset-assistant-rules.png', 'Workset rule editor', '')],
+     'thumb': 'img/workset-assistant.png',
+     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+    {'slug': 'sheet-bulk-export',
+     'title': 'Sheet Bulk Export',
+     'tag': 'Desktop · Revit sheets',
+     'cats': 'revit cloud',
+     'card': 'Checks sheets across several Revit models and exports selected sets to PDF and DWG.',
+     'head': 'Prepare a drawing issue across several models.',
+     'stack': ['C#', 'WPF', 'Revit API', 'Autodesk Platform Services'],
+     'body': ['Select models on a drive or in Autodesk Docs. Choose all sheets, a saved set or a sheet number '
+              'pattern. The preflight check can flag problems with links, images, view templates and title '
+              'blocks.',
+              'The PDF task can produce one file per sheet or per model. The DWG task uses a saved export '
+              'setup and can apply a client layer table.',
+              'Sheet Bulk Export is a separate companion to <a href="bim-batch.html#sheet-bulk-export">BIM '
+              'Batch</a>.'],
+     'result': '',
+     'media': SHEET_EXPORT,
+     'note': 'Developed for Sweco. These previews use sample data.'},
+    {'slug': 'draftpraxis',
+     'title': 'Draftpraxis',
+     'tag': 'Revit · local AI',
+     'cats': 'revit ai',
+     'card': 'Learns a designer’s drafting choices and proposes repeatable tasks for review in Revit.',
+     'head': 'A drafting assistant that learns how you document a model.',
+     'stack': ['Revit API', 'C#', 'Python', 'Local AI'],
+     'body': ['Draftpraxis reads a local history of Revit edits. It can pick up individual choices, such as '
+              'where a tag sits, and repeated sequences, such as placing, numbering and tagging a door.',
+              'The designer can correct a learned value or review the steps in a proposed plan. Changes '
+              'require confirmation. Draftpraxis then reads the result back from Revit and reports any '
+              'differences.'],
+     'result': '',
+     'media': [('img',
+                'img/draftpraxis-tasks.png',
+                'Drafting tasks and repeated sequences',
+                'The local test project supplies the example history. Revit is disconnected.'),
+               ('img', 'img/draftpraxis-sequence.png', 'Reviewing a repeated drafting sequence', '')]},
+    {'slug': 'speckle-viewer',
+     'title': 'Speckle Viewer',
+     'tag': 'Speckle · web app',
+     'cats': 'ai cloud',
+     'card': 'Opens a Speckle model in the browser with a room list, camera controls and section tools.',
+     'head': 'Move from a room name to its location in the model.',
+     'stack': ['TypeScript', 'React', 'Speckle Viewer', 'Gemini'],
+     'body': ['The viewer collects rooms and spaces from the loaded model. Pick a room in the list to select '
+              'it in 3D, switch to a standard view or inspect a section.',
+              'An optional AI tool takes the current view and a written instruction. The viewer has a separate '
+              'settings dialog for the API key.'],
+     'result': '',
+     'media': [('img',
+                'img/speckle-viewer-model.png',
+                'Model navigation and room list',
+                'A local test model with four sample rooms.'),
+               ('img', 'img/speckle-viewer-connect.png', 'Connecting to Speckle', ''),
+               ('img', 'img/speckle-viewer-settings.png', 'Optional AI settings', '')]},
+    {'slug': 'bimplusai',
+     'title': 'BIMplusAI',
+     'tag': 'Web · community',
+     'cats': 'cloud',
+     'card': 'A community for BIM developers, currently under construction.',
+     'head': 'A place for people who build BIM tools.',
+     'stack': ['Next.js', 'TypeScript', 'Cloudflare'],
+     'body': ['I’m building <a href="https://bimplusai.com/">BIMplusAI</a> for developers who work with '
+              'building models. The public page introduces the community and provides a way to get in touch '
+              'while the platform is under construction.'],
+     'result': '',
+     'media': [('img',
+                'img/bimplusai-desktop.png',
+                'BIMplusAI on desktop',
+                'The public site is under construction.'),
+               ('imgn', 'img/bimplusai-mobile.png', 'BIMplusAI on mobile', '')]},
+])
 
 FEATURES = {
 'bim-batch': [
@@ -706,10 +945,18 @@ MEDIA = {'bim-batch': [('img',
                 'img/bim-batch-jobs.png',
                 'A weekly job',
                 'Models from ACC, the Revit version each one opens in, and the tasks to run. Sample data.'),
+               ('img', 'img/bim-batch-models.png', 'Choosing models in Autodesk Docs', ''),
                ('img', 'img/bim-batch-tasks.png', 'Seven tasks, one pass', ''),
+               ('img', 'img/bim-batch-check.png', 'Model check configuration', ''),
+               ('img', 'img/bim-batch-ifc.png', 'IFC export settings', ''),
+               ('img', 'img/bim-batch-nwc.png', 'Navisworks export settings', ''),
                ('img', 'img/bim-batch-pdf.png', 'PDF export of the sheets', ''),
+               ('img', 'img/bim-batch-dwg.png', 'DWG export for sheets', ''),
                ('img', 'img/bim-batch-reports.png', 'Model health and change reports', ''),
+               ('img', 'img/bim-batch-changes.png', 'Change report settings', ''),
                ('img', 'img/bim-batch-schedule.png', 'Output, history, Teams and the weekly schedule', ''),
+               ('img', 'img/bim-batch-upload.png', 'Upload destination in Autodesk Docs', ''),
+               ('img', 'img/bim-batch-running.png', 'Progress during a batch run', ''),
                ('img',
                 'img/bim-batch-results.png',
                 'Results per model and task',
@@ -745,43 +992,102 @@ MEDIA = {'bim-batch': [('img',
                   ('img',
                    'img/raumbuch-web-settings.png',
                    'Web app: settings',
-                   'Which room parameters and furniture categories go into the exports.')],
+                   'Which room parameters and furniture categories go into the exports.'),
+                  ('img', 'img/raumbuch-web-project.png', 'Overview of the sample project', ''),
+                  ('img', 'img/raumbuch-web-rooms.png', 'Room register', ''),
+                  ('img', 'img/raumbuch-web-doors.png', 'Door register', ''),
+                  ('img', 'img/raumbuch-web-checks.png', 'Project data checks', ''),
+                  ('img', 'img/raumbuch-web-save.png', 'Saving the room book', ''),
+                  ('img', 'img/raumbuch-export-dialog.png', 'Export options in the Revit add-in', '')],
  'clash-management': [('img', 'img/clash-organizer-zones.png', 'Zones', ''),
                       ('img', 'img/clash-organizer-transfer.png', 'Status transfer', ''),
-                      ('img', 'img/clash-organizer-report.png', 'A finished transfer', ''),
+                      ('img',
+                       'img/clash-organizer-report.png',
+                       'Results after grouping clashes by zone',
+                       ''),
                       ('img', 'img/clash-organizer-cleanup.png', 'Clean up', ''),
                       ('img', 'img/clash-organizer-logo.png', 'The Clash Organizer mark', '')],
  'clash-matrix': [('img', 'img/clash-matrix-editor.jpg', 'The matrix editor', ''),
-                  ('img', 'img/clash-matrix-tests.jpg', 'The clash tests a rule set produces', '')],
- 'speckle-llm': [('img', 'img/askbim-card.png', 'AskBIM', 'The wordmark and toolbar icon.')],
- 'boq-builder': [('img', 'img/boq-builder-tabs.jpg', 'Set up, bill and cost plan', 'Shown with a sample model.'),
-                 ('img', 'img/boq-builder-suggest-export.jpg', 'Suggestions, measured quantities and export', '')],
- 'acc-integrations': [('img', 'img/acc-backup-projects.png', 'Projects and weekly schedule', 'Sample data.'),
+                  ('img', 'img/clash-matrix-tests.jpg', 'The clash tests a rule set produces', ''),
+                  ('img',
+                   'img/clash-matrix-example-report.jpg',
+                   'Clash Matrix report',
+                   'The exported HTML report for the example building includes both discipline and group '
+                   'matrices.')],
+ 'speckle-llm': [('img',
+                  'img/askbim-ifc-check.png',
+                  'Checking door fire ratings in an IFC file',
+                  'Light terminal view of an actual AskBIM run on the sample tower. Two of the three doors '
+                  'fail the rule and one BCF topic records both findings.'),
+                 ('img', 'img/askbim-01-index.png', 'Indexing the 27 elements in Tower A', ''),
+                 ('img',
+                  'img/askbim-02-query.png',
+                  'Finding doors with missing fire ratings by level',
+                  'Recorded AI session using sample data.'),
+                 ('img',
+                  'img/askbim-03-query-de.png',
+                  'A question about fire ratings in German',
+                  'Recorded AI session using sample data.'),
+                 ('img',
+                  'img/askbim-04-extract.png',
+                  'Proposed checks from the sample specification',
+                  'Recorded AI session using sample data.'),
+                 ('img', 'img/askbim-05-check.png', 'Curtain panel and door check results', ''),
+                 ('img',
+                  'img/askbim-06-ask.png',
+                  'A question about one door in two languages',
+                  'Recorded AI session using sample data.'),
+                 ('img',
+                  'img/askbim-08-ifc-query.png',
+                  'Finding an unrated door by type and storey',
+                  'Recorded AI session using sample data.'),
+                 ('img', 'img/askbim-10-bcf.png', 'Reading the exported BCF topic', ''),
+                 ('img', 'img/askbim-card.png', 'AskBIM wordmark and toolbar icon', '')],
+ 'boq-builder': [('imgn', 'img/boq-builder-set-up.png', 'Quantity and cost settings', ''),
+                 ('imgn', 'img/boq-builder-suggestions.png', 'Suggested classifications', ''),
+                 ('imgn', 'img/boq-builder-what-is-measured.png', 'Measurement rules', ''),
+                 ('imgn', 'img/boq-builder-bill.png', 'Bill of quantities', ''),
+                 ('imgn', 'img/boq-builder-cost-plan.png', 'Cost plan', ''),
+                 ('imgn', 'img/boq-builder-export.png', 'Export formats and settings', '')],
+ 'acc-integrations': [('img',
+                       'img/acc-backup-projects.png',
+                       'Projects and weekly schedule',
+                       'Sample data.'),
                       ('img', 'img/acc-backup-folders.png', 'Folder selection', ''),
                       ('img', 'img/acc-backup-running.png', 'A backup running', ''),
                       ('img', 'img/acc-backup-first-run.png', 'First start', ''),
                       ('imgn', 'img/acc-backup-settings.png', 'Settings', '')],
- 'family-validation': [('img', 'img/family-validation-logo.png', 'The Family Validation mark', ''),
-                       ('img', 'img/family-validation-start.png', 'The launcher', ''),
+ 'family-validation': [('img', 'img/family-validation-start.png', 'The launcher', ''),
+                       ('img',
+                        'img/family-validation-choose.png',
+                        'Selecting families in Autodesk Docs',
+                        ''),
+                       ('img', 'img/family-validation-cloud.png', 'Cloud families ready for checking', ''),
                        ('img', 'img/family-validation-launcher.png', 'A finished check', ''),
                        ('img', 'img/family-validation-standards.png', 'The rules editor', ''),
                        ('img',
                         'img/family-validation-standards-problem.png',
                         'The rules editor refusing an invalid rule',
-                        '')],
+                        ''),
+                       ('img', 'img/family-validation-upload.png', 'Upload results', ''),
+                       ('img', 'img/family-validation-logo.png', 'The Family Validation mark', '')],
  'cloud-revisions': [('img', 'img/cloud-revisions-dashboard.jpg', 'The revision cloud dashboard', ''),
                      ('img', 'img/cloud-revisions-workbook.png', 'The Excel workbook', ''),
+                     ('imgn', 'img/cloud-revisions-model.png', 'Revision settings in the open model', ''),
                      ('imgn', 'img/cloud-revisions-panel.png', 'The docked panel', ''),
                      ('img', 'img/cloud-revisions-logo.png', 'The Cloud Revisions mark', '')],
  'bim-analytics': [('img',
                     'img/bimperf-overview.jpg',
                     'BIM Project Health overview',
-                    'The examples use fictional projects and sample measurements.'),
-                   ('img', 'img/bimperf-model-health-summary.jpg', 'Model health', 'Model checks by discipline.'),
+                    'The dashboard uses fictional projects and sample measurements.'),
+                   ('img', 'img/bimperf-model-health-summary.jpg', 'Model checks by discipline', ''),
+                   ('img', 'img/bimperf-model-detail.jpg', 'Model detail and family sizes', ''),
+                   ('img', 'img/bimperf-issues.jpg', 'Issues by cause, company and status', ''),
                    ('img',
                     'img/bimperf-clash-detection.jpg',
-                    'Clash detection',
-                    'Clashes by discipline pair and report date.')]}
+                    'Clashes by discipline pair and report date',
+                    ''),
+                   ('img', 'img/bimperf-account.jpg', 'Account and project activity', '')]}
 for _p in P:
     if _p['slug'] in MEDIA: _p['media'] = MEDIA[_p['slug']]
     _p['features'] = FEATURES.get(_p['slug'], [])
@@ -800,7 +1106,7 @@ NOTES = [
 dict(slug="rules-for-ai-on-bim-data", date="2026-11-11",
   title="Six rules for applying language models to BIM data",
   lead="Six rules derived from building an assistant that answers questions about building models. Most of them limit what the model is permitted to do.",
-  related=["speckle-llm"],
+  related=["speckle-llm", "speckle-viewer"],
   body=[
    "Demonstrations of AI on BIM data tend to follow the same pattern: a question is typed, an answer appears, and the answer is accepted. The more important question is rarely asked: how would anyone know if the answer were wrong?",
    "On a live project that is the question that matters. An incorrect door count can enter a tender, and an incorrect fire rating can enter a report that someone signs. When I rebuilt AskBIM in 2026, three years after first connecting Speckle to a language model, I set out the rules it had to follow. I now apply the same rules to every project of this kind.",
@@ -1093,7 +1399,20 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 .gloss dt{font-size:15px;font-weight:600;color:var(--fg)}
 .gloss dd{margin:3px 0 0;color:var(--fg-soft);font-size:15px;line-height:1.55}
 .pnote{margin-top:18px;font-size:14.5px;color:var(--fg-faint)}
-.gallery{display:grid;gap:48px}
+.gallery{display:grid;gap:42px;grid-template-columns:minmax(0,1fr)}
+.gallery figure{min-width:0}
+.gallery a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.panel-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:32px 22px;align-items:start}
+.panel-gallery figure:not(.narrow){grid-column:1/-1}
+@media(min-width:840px){.panel-gallery:has(figure:nth-child(3):not(.narrow)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel-gallery figure.narrow{display:flex;flex-direction:column-reverse;align-items:center}
+.panel-gallery figure.narrow a{max-width:100%}
+.panel-gallery figure.narrow figcaption{margin:0 0 12px;width:min(100%,380px)}
+.panel-gallery figure.narrow img{width:100%;height:auto}
+@media(min-width:840px){
+  .paired-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 26px;align-items:start}
+  .paired-gallery figure:only-child,.paired-gallery figure:first-child:nth-last-child(odd){grid-column:1/-1}
+}
 figure{margin:0}
 figure video,figure img{width:100%;border:1px solid var(--line);border-radius:var(--r);display:block;background:var(--bg-alt);box-shadow:var(--shadow)}
 figure.narrow img{width:auto;max-width:min(100%,380px)}
@@ -1273,6 +1592,17 @@ def thumb_for(p):
 # ---------------------------------------------------------------- index
 # Original line drawings in a 24-unit view box. Icons follow the active text colour.
 PROJECT_ICONS = {
+    'clear-height': 'M3 3H21 M3 21H21 M14 3V9H20V3 M8 6V18 M5 9L8 6L11 9 M5 15L8 18L11 15',
+    'coordinate-check': 'M3 12H21M12 3V21M6 9A7 7 0 0 1 9 6 M15 6A7 7 0 0 1 18 9 M6 15A7 7 0 0 0 9 18 M15 18L17 20L22 15',
+    'opening-requests': 'M8 9V3H3V21H8V14 M16 9V3H21V21H16V14 M5 11.5H19 M12 8.5L15 11.5L12 14.5',
+    'parameter-standard': 'M3 4H21V10H3Z M3 14H9 M3 19H9 M9 4V10 M13 17L16 20L21 14',
+    'schema-link': 'M3 3H10V10H3Z M14 17.5A3.5 3.5 0 1 0 21 17.5A3.5 3.5 0 1 0 14 17.5 M10 6.5H17.5V11 M6.5 13V17.5H11',
+    'view-sheet-standard': 'M3 5H21V19H3Z M3 15H21 M15 15V19 M8 10L11 13L16 8',
+    'workset-assistant': 'M3 8L12 3L21 8L12 13Z M3 12L12 17L21 12 M3 16L12 21L21 16',
+    'sheet-bulk-export': 'M6 3H20V10 M6 3V18H12 M3 7V21H11 M10 7H16 M15 15H22 M19 12L22 15L19 18',
+    'draftpraxis': 'M4 16L16 4Q18 2 20 4Q22 6 20 8L8 20L3 21Z M14 6L18 10 M13 20H21',
+    'speckle-viewer': 'M3 7L12 2.5L21 7L12 11.5Z M3 7V17L12 21.5V11.5 M21 7V12 M17 16L21 14V18.5L17 20.5Z',
+    'bimplusai': 'M3 4H8V9H3Z M11 4H16V9H11Z M3 12H8V17H3Z M12 14H21 M16.5 9.5V18.5',
     "interior-finishes": "M3 7L12 3L21 7V17L12 21L3 17Z M3 17L12 13L21 17 M12 3V13 M7 9V12",
     "boq-builder": "M5 3H15L19 7V21H5Z M8.5 8H12 M8.5 12H15.5 M8.5 16H10 M13 16H15.5",
     "mep-connect": "M3 6H10V13H3 M14 11H21V18H14 M10 4V15 M14 9V20 M10 7L14 12 M10 12L14 17",
@@ -1523,7 +1853,7 @@ def project_figure(slug):
 
 def build_project(i, p):
     gal = ""
-    galleries = [('', 'Screenshots and demonstrations', p['media'])] if p['media'] else []
+    galleries = [('screenshots', p['title'] if p.get('extra_galleries') else 'Screenshots and demos', p['media'])] if p['media'] else []
     editions = p.get('extra_galleries', [])
     for anchor, title, media in galleries + editions:
         items = ""
@@ -1535,24 +1865,30 @@ def build_project(i, p):
                 url = image_url(src)
                 size = ""
                 # Reserve space above linked galleries before lazy PNGs load.
-                if editions and src.endswith('.png'):
+                if src.endswith('.png'):
                     with open(os.path.join(SITE, src), 'rb') as image:
                         image.seek(16)
                         width, height = struct.unpack('>II', image.read(8))
                     size = f' width="{width}" height="{height}" style="height:auto"'
-                el = f'<a href="../{url}" target="_blank" rel="noopener"><img src="../{url}" alt="{cap}"{size} loading="lazy"></a>'
+                el = f'<a href="../{url}" target="_blank" rel="noopener"><img src="../{url}" alt="{html.escape(cap)}"{size} loading="lazy"></a>'
                 cls = ' class="narrow"' if kind == 'imgn' else ''
             items += f'<figure{cls}>{el}<figcaption><b>{cap}</b>{f"<span>{note}</span>" if note else ""}</figcaption></figure>'
+        layout = "gallery"
+        panels = sum(kind == "imgn" for kind, *_ in media)
+        if panels >= 2 and panels >= len(media) - 1:
+            layout += " panel-gallery"
+        elif len(media) >= 4 or p["slug"] == "draftpraxis":
+            layout += " paired-gallery"
         section_id = f' id="{anchor}"' if anchor else ''
         gal += f"""<section{section_id}><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Gallery</p><h2>{html.escape(title)}</h2></div>
-  <div class="gallery">{items}</div>
+  <div class="{layout}">{items}</div>
 </div></section>"""
 
     body = "".join(f"<p>{b}</p>" for b in p['body'])
     if editions:
-        links = "".join(f'<a href="#{anchor}">{html.escape(title)}&nbsp;↓</a>' for anchor, title, _ in editions)
-        body += (f'<nav class="more" aria-label="Edition screenshots"><p class="eyebrow">Edition screenshots</p>'
+        links = "".join(f'<a href="#{anchor}">{html.escape(title)}&nbsp;↓</a>' for anchor, title, _ in galleries + editions)
+        body += (f'<nav class="more" aria-label="Screenshot galleries"><p class="eyebrow">Screenshot galleries</p>'
                  f'<div class="links" style="column-gap:24px">{links}</div></nav>')
     text = " ".join([p['title'], p['card'], p['result']] + p['body'] + p.get('features', []))
     text = re.sub(r"<[^>]+>", " ", text)
@@ -1562,6 +1898,7 @@ def build_project(i, p):
     feats = ('<h2>Features</h2><ul class="features">' + "".join(f"<li>{html.escape(f, quote=False)}</li>" for f in p['features']) + '</ul>') if p.get('features') else ""
     res = f'<div class="result"><span>Result</span>{p["result"]}</div>' if p['result'] else ""
     pnote = f'<p class="pnote">{p["note"]}</p>' if p.get('note') else ""
+    details = '\n  '.join(section for section in (body, res, feats, gloss, pnote) if section)
     chips = "".join(f"<li>{s}</li>" for s in p['stack'])
     prev, nxt = P[i - 1], P[(i + 1) % len(P)]
 
@@ -1585,11 +1922,7 @@ def build_project(i, p):
 </div></div>
 <section><div class="wrap read pbody">
   <h2>Overview</h2>
-  {body}
-  {res}
-  {feats}
-  {gloss}
-  {pnote}
+  {details}
 </div></section>
 {gal}
 <section><div class="wrap"><div class="pn">

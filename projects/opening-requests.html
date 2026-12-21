@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Requests | Mohamed K. Mahdy</title>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<meta name="description" content="Finds where services cross walls and floors and prepares openings for coordination.">
+<link rel="canonical" href="https://mohamedkmahdy.com/projects/opening-requests">
+<meta property="og:title" content="Opening Requests | Mohamed K. Mahdy">
+<meta property="og:description" content="Finds where services cross walls and floors and prepares openings for coordination.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedkmahdy.com/projects/opening-requests">
+<meta property="og:site_name" content="Mohamed K. Mahdy">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/opening-requests.png?v=162a3a67">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/opening-requests.png?v=162a3a67">
+<link rel="icon" type="image/svg+xml" href="../assets/portfolio.svg?v=031">
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=bba9a190">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span>Mohamed K. Mahdy</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a class="hide-sm" href="../index.html#experience">Experience</a>
+    <a href="../index.html#about">About</a>
+    <a class="cta" href="../index.html#contact">Contact</a>
+  </nav>
+  <button id="tt" type="button" aria-label="Dark mode">◐</button>
+</div></header>
+
+<main id="main">
+<div class="band"><div class="wrap read">
+  <a class="crumb" href="../index.html#work">← All projects</a>
+  <div class="phead">
+
+    <span class="tag">Revit · building services</span>
+    <h1>Opening Requests</h1>
+    <p class="subtitle">From a pipe crossing to a numbered opening request.</p>
+    <ul class="chips" aria-label="Built with"><li>C#</li><li>Revit API</li><li>WPF</li></ul>
+  </div>
+</div></div>
+<section><div class="wrap read pbody">
+  <h2>Overview</h2>
+  <p>Opening Requests checks pipes, ducts, cable trays and conduits against building elements in the open model and its links. The sizing rules include insulation, clearance and rounding.</p><p>Review the proposed openings, combine nearby crossings where appropriate and place numbered requests in the services model. Linked models stay read-only.</p>
+  <h2>Glossary</h2><dl class="gloss"><div><dt>Linked model</dt><dd>A model from another file, often from another team, shown inside the current model for reference but kept separate from it.</dd></div></dl>
+  <p class="pnote">Developed for Sweco. The panels show sample data rendered outside Revit.</p>
+</div></section>
+<section id="screenshots"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demos</h2></div>
+  <div class="gallery panel-gallery"><figure class="narrow"><a href="../img/opening-requests-rules.png?v=592b2626eab0" target="_blank" rel="noopener"><img src="../img/opening-requests-rules.png?v=592b2626eab0" alt="Sizing and clearance rules" width="360" height="2123" style="height:auto" loading="lazy"></a><figcaption><b>Sizing and clearance rules</b></figcaption></figure><figure class="narrow"><a href="../img/opening-requests-crossings.png?v=83ea9f3bade6" target="_blank" rel="noopener"><img src="../img/opening-requests-crossings.png?v=83ea9f3bade6" alt="Service crossings and proposed openings" width="360" height="1924" style="height:auto" loading="lazy"></a><figcaption><b>Service crossings and proposed openings</b></figcaption></figure><figure class="narrow"><a href="../img/opening-requests-review.png?v=21d7a46d2114" target="_blank" rel="noopener"><img src="../img/opening-requests-review.png?v=21d7a46d2114" alt="Details of a requested opening" width="360" height="2606" style="height:auto" loading="lazy"></a><figcaption><b>Details of a requested opening</b></figcaption></figure></div>
+</div></section>
+<section><div class="wrap"><div class="pn">
+  <a href="coordinate-check.html"><small>← Previous project</small><b>Coordinate Check</b></a>
+  <a class="next" href="parameter-standard.html"><small>Next project →</small><b>Parameter Standard</b></a>
+</div></div></section>
+</main>
+
+<section id="contact"><div class="wrap"><div class="contact">
+  <h2>Contact</h2>
+  <div class="links">
+    <a class="btn primary" href="mailto:mohamedkmahdy@outlook.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/mohamedkmahdy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="btn" href="https://github.com/MohamedKMahdy" rel="noopener">GitHub</a>
+  </div>
+</div></div></section>
+<footer><div class="wrap">
+  <span>© 2026 Mohamed K. Mahdy · Munich, Germany</span>
+  <span>No trackers, no cookies.</span>
+  <span class="byline"><a href="https://mohamedkmahdy.com/" target="_blank" rel="noopener noreferrer">mohamedkmahdy.com</a><span aria-hidden="true">·</span><a href="https://bimplusai.com/" target="_blank" rel="noopener noreferrer">bimplusai.com</a></span>
+</div></footer>
+<script>(function(){
+var r=document.documentElement,t=document.getElementById('tt');
+function apply(dark){
+  r.setAttribute('data-theme',dark?'dark':'light');
+  t.setAttribute('aria-pressed',String(dark));
+  t.title=dark?'Switch to light mode':'Switch to dark mode';
+}
+apply(r.getAttribute('data-theme')==='dark');
+t.addEventListener('click',function(){
+  apply(r.getAttribute('data-theme')!=='dark');
+  try{localStorage.setItem('theme',r.getAttribute('data-theme'))}catch(e){}
+});})();</script>
+</body></html>

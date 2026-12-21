@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohamedkmahdy.com/projects/value-harmonizer">
 <meta property="og:site_name" content="Mohamed K. Mahdy">
-<meta property="og:image" content="https://mohamedkmahdy.com/og/value-harmonizer.png?v=460fc35f">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/value-harmonizer.png?v=8b70369e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mohamedkmahdy.com/og/value-harmonizer.png?v=460fc35f">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/value-harmonizer.png?v=8b70369e">
 <link rel="icon" type="image/svg+xml" href="../assets/portfolio.svg?v=031">
 <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=7ebfd012">
+<link rel="stylesheet" href="../style.css?v=bba9a190">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,14 +48,12 @@
 <section><div class="wrap read pbody">
   <h2>Overview</h2>
   <p><strong>Value Harmonizer</strong> is a Revit add-in that compares the values of a text parameter with a reference list of allowed values and synonyms. For every value that has the same meaning but a different spelling, it proposes the allowed spelling with a confidence and a reason, and it replaces the approved values in one step that Undo reverses. Approved mappings that were not obvious are added to the list as synonyms, so that the next run finds them.</p><p>The list is read from Excel, CSV or the add-in's own JSON format, in any of three layouts, and the Excel file itself is never changed. Where no list exists, the add-in groups the spellings found in the model, and the correct spelling chosen for each group becomes the list.</p><p>Numbers must stay equal, so F30 never becomes F60. Read-only and formula-driven parameters are never written, type names, view names and sheet numbers are never offered, and linked models and family files are never changed.</p>
-  
   <h2>Features</h2><ul class="features"><li>Reference lists from Excel, CSV or JSON in three layouts: one row per allowed value with its synonyms, one column per list, or a table of old and new values</li><li>A list built from the model: the spellings of a parameter are grouped, and the correct spelling is chosen for each group</li><li>One parameter with one list, or every list of a file with the parameters it names, in one run</li><li>Scope: the whole model, the active view, the selection or one workset, optionally limited to categories</li><li>Matching rules from the surest: equal apart from case, spaces and umlaut spellings (99 %), a synonym (98 %), other separators (96 %), the same number with or without its unit (96 %), another word order (90 %) and similar spellings</li><li>Approval per value, per element or in bulk, with a choice by hand where the list has no clear answer</li><li>Workshared elements are borrowed before writing; elements of other users are reported</li><li>One undo step and an Excel log of every change</li><li>Docked panel in German and English</li></ul>
   <h2>Glossary</h2><dl class="gloss"><div><dt>Revit</dt><dd>Autodesk's main software for designing buildings as BIM models. It is widely used by architects and engineers.</dd></div><div><dt>Add-in</dt><dd>A small program that runs inside another program, here inside Revit or Navisworks, and adds new buttons and features to it.</dd></div><div><dt>Family</dt><dd>A reusable Revit component, such as a door, a window, a chair or a light fitting.</dd></div><div><dt>Group</dt><dd>A set of Revit elements that is placed and edited as one unit, such as a typical flat or bathroom.</dd></div><div><dt>Sheet</dt><dd>A drawing page in Revit, ready to print or send out.</dd></div><div><dt>Workset</dt><dd>A part of a shared Revit model that one team member can edit while others work on the rest.</dd></div><div><dt>Workshared model</dt><dd>A Revit model that several people edit at the same time, each saving their changes to a central copy.</dd></div><div><dt>Linked model</dt><dd>A model from another file, often from another team, shown inside the current model for reference but kept separate from it.</dd></div></dl>
-  
 </div></section>
-<section><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demonstrations</h2></div>
-  <div class="gallery"><figure><a href="../img/value-harmonizer.png?v=d7f0b2762525" target="_blank" rel="noopener"><img src="../img/value-harmonizer.png?v=d7f0b2762525" alt="A list built from the model, and the proposals" loading="lazy"></a><figcaption><b>A list built from the model, and the proposals</b><span>Spellings grouped into a value list, and each proposal with its confidence and reason. Rendered outside Revit with sample data.</span></figcaption></figure></div>
+<section id="screenshots"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demos</h2></div>
+  <div class="gallery panel-gallery"><figure class="narrow"><a href="../img/value-harmonizer-lists.png?v=264d1f1c4c7f" target="_blank" rel="noopener"><img src="../img/value-harmonizer-lists.png?v=264d1f1c4c7f" alt="Value lists" width="360" height="2835" style="height:auto" loading="lazy"></a><figcaption><b>Value lists</b></figcaption></figure><figure class="narrow"><a href="../img/value-harmonizer-clusters.png?v=504fa4f71d69" target="_blank" rel="noopener"><img src="../img/value-harmonizer-clusters.png?v=504fa4f71d69" alt="Similar values grouped for review" width="360" height="1380" style="height:auto" loading="lazy"></a><figcaption><b>Similar values grouped for review</b></figcaption></figure><figure class="narrow"><a href="../img/value-harmonizer-review.png?v=58cf19ebf005" target="_blank" rel="noopener"><img src="../img/value-harmonizer-review.png?v=58cf19ebf005" alt="Reviewing standard values" width="360" height="2599" style="height:auto" loading="lazy"></a><figcaption><b>Reviewing standard values</b></figcaption></figure></div>
 </div></section>
 <section><div class="wrap"><div class="pn">
   <a href="worksets-manager.html"><small>← Previous project</small><b>Worksets Manager</b></a>

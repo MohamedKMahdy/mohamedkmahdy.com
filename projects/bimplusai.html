@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIMplusAI | Mohamed K. Mahdy</title>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<meta name="description" content="A community for BIM developers, currently under construction.">
+<link rel="canonical" href="https://mohamedkmahdy.com/projects/bimplusai">
+<meta property="og:title" content="BIMplusAI | Mohamed K. Mahdy">
+<meta property="og:description" content="A community for BIM developers, currently under construction.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedkmahdy.com/projects/bimplusai">
+<meta property="og:site_name" content="Mohamed K. Mahdy">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/bimplusai.png?v=5f228a73">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/bimplusai.png?v=5f228a73">
+<link rel="icon" type="image/svg+xml" href="../assets/portfolio.svg?v=031">
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=bba9a190">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><span>Mohamed K. Mahdy</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a class="hide-sm" href="../index.html#experience">Experience</a>
+    <a href="../index.html#about">About</a>
+    <a class="cta" href="../index.html#contact">Contact</a>
+  </nav>
+  <button id="tt" type="button" aria-label="Dark mode">◐</button>
+</div></header>
+
+<main id="main">
+<div class="band"><div class="wrap read">
+  <a class="crumb" href="../index.html#work">← All projects</a>
+  <div class="phead">
+
+    <span class="tag">Web · community</span>
+    <h1>BIMplusAI</h1>
+    <p class="subtitle">A place for people who build BIM tools.</p>
+    <ul class="chips" aria-label="Built with"><li>Next.js</li><li>TypeScript</li><li>Cloudflare</li></ul>
+  </div>
+</div></div>
+<section><div class="wrap read pbody">
+  <h2>Overview</h2>
+  <p>I’m building <a href="https://bimplusai.com/">BIMplusAI</a> for developers who work with building models. The public page introduces the community and provides a way to get in touch while the platform is under construction.</p>
+  <h2>Glossary</h2><dl class="gloss"><div><dt>BIM</dt><dd>Building Information Modelling: designing a building as a shared 3D model that also holds data about every part, instead of separate drawings.</dd></div></dl>
+</div></section>
+<section id="screenshots"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demos</h2></div>
+  <div class="gallery"><figure><a href="../img/bimplusai-desktop.png?v=cada1504a4b3" target="_blank" rel="noopener"><img src="../img/bimplusai-desktop.png?v=cada1504a4b3" alt="BIMplusAI on desktop" width="1440" height="940" style="height:auto" loading="lazy"></a><figcaption><b>BIMplusAI on desktop</b><span>The public site is under construction.</span></figcaption></figure><figure class="narrow"><a href="../img/bimplusai-mobile.png?v=bdedcb69d5c3" target="_blank" rel="noopener"><img src="../img/bimplusai-mobile.png?v=bdedcb69d5c3" alt="BIMplusAI on mobile" width="390" height="936" style="height:auto" loading="lazy"></a><figcaption><b>BIMplusAI on mobile</b></figcaption></figure></div>
+</div></section>
+<section><div class="wrap"><div class="pn">
+  <a href="wip-to-shared.html"><small>← Previous project</small><b>WIP to Shared</b></a>
+  <a class="next" href="clash-management.html"><small>Next project →</small><b>Clash Organizer</b></a>
+</div></div></section>
+</main>
+
+<section id="contact"><div class="wrap"><div class="contact">
+  <h2>Contact</h2>
+  <div class="links">
+    <a class="btn primary" href="mailto:mohamedkmahdy@outlook.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/mohamedkmahdy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="btn" href="https://github.com/MohamedKMahdy" rel="noopener">GitHub</a>
+  </div>
+</div></div></section>
+<footer><div class="wrap">
+  <span>© 2026 Mohamed K. Mahdy · Munich, Germany</span>
+  <span>No trackers, no cookies.</span>
+  <span class="byline"><a href="https://mohamedkmahdy.com/" target="_blank" rel="noopener noreferrer">mohamedkmahdy.com</a><span aria-hidden="true">·</span><a href="https://bimplusai.com/" target="_blank" rel="noopener noreferrer">bimplusai.com</a></span>
+</div></footer>
+<script>(function(){
+var r=document.documentElement,t=document.getElementById('tt');
+function apply(dark){
+  r.setAttribute('data-theme',dark?'dark':'light');
+  t.setAttribute('aria-pressed',String(dark));
+  t.title=dark?'Switch to light mode':'Switch to dark mode';
+}
+apply(r.getAttribute('data-theme')==='dark');
+t.addEventListener('click',function(){
+  apply(r.getAttribute('data-theme')!=='dark');
+  try{localStorage.setItem('theme',r.getAttribute('data-theme'))}catch(e){}
+});})();</script>
+</body></html>
