@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static site generator for mohamedkmahdy.com (hosted on Cloudflare Pages, deployed on every push to main).
 Run: python3 build.py   (from the site/ directory)"""
-import os, re, html, hashlib, json
+import os, re, html, hashlib, json, struct
 
 SITE = os.path.dirname(os.path.abspath(__file__))
 OUT_PROJ = os.path.join(SITE, 'projects')
@@ -41,10 +41,19 @@ dict(slug="bim-batch", title="BIM Batch", tag="Revit 2023 to 2027 · batch", cat
   body=["<strong>BIM Batch</strong> is a desktop application with a companion add-in that runs inside Revit without a window. It performs seven tasks in a single pass: an Autodesk Model Checker run, IFC and NWC exports, PDF and DWG exports of the sheets, a model health report and a change report. It starts the appropriate installed version of Revit in the background, opens each model once, runs every selected task and closes the model without saving.",
         "Models are taken from four sources: selected models in Autodesk Construction Cloud (ACC), an entire ACC folder, a local or network folder, or a fixed list of files. Folders are read again at every run, so newly added models are included, and the results can be uploaded back to ACC.",
         "A model that has not changed since the last successful run is skipped. All output is written to a single folder, together with a history workbook for Excel and Power BI and an optional Teams message after each run.",
-        "The same codebase also produces three single-task applications: <strong>Bulk Model Checker</strong>, <strong>IFC Bulk Export</strong> and <strong>NWC Bulk Export</strong>. <strong>Sheet Bulk Export</strong> is a separate application with the same design for the PDF and DWG export of sheets.",
-        "One codebase covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights."],
+        "Three single-task editions share the BIM Batch codebase. <strong>Bulk Model Checker</strong> runs model checks, while <strong>IFC Bulk Export</strong> and <strong>NWC Bulk Export</strong> handle exports. <strong>Sheet Bulk Export</strong> is a separate application for exporting sheets to PDF and DWG.",
+        "One codebase covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights.",
+        "<a class='more' href='#bulk-model-checker'>View Bulk Model Checker screenshots&nbsp;↓</a>"],
   result="",
   hl="<strong>One codebase</strong> covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights.",
+  extra_galleries=[('bulk-model-checker', 'Bulk Model Checker', [
+      ('img', 'img/bulk-model-checker-first-run.png', 'Creating a model check job',
+       'The single-task edition guides you through choosing models, setting up checks and scheduling a run. These screens use sample data.'),
+      ('img', 'img/bulk-model-checker-models.png', 'Revit models selected from Autodesk Construction Cloud',
+       'The job lists the Revit version that saved each model and the version that will run the check.'),
+      ('img', 'img/bulk-model-checker-settings.png', 'Model check settings and report options',
+       'Choose a check set, apply discipline rules and save an HTML report alongside the Excel report.'),
+  ])],
   media=[]),  # screenshots in MEDIA below
 
 dict(slug="aps-raumbuch", title="Raumbuch", tag="Revit + web", cats="revit cloud",
@@ -1501,19 +1510,28 @@ def project_figure(slug):
 
 def build_project(i, p):
     gal = ""
-    if p['media']:
+    galleries = [('', 'Screenshots and demonstrations', p['media'])] if p['media'] else []
+    for anchor, title, media in galleries + p.get('extra_galleries', []):
         items = ""
-        for kind, src, cap, *rest in p['media']:
+        for kind, src, cap, *rest in media:
             note = rest[0] if rest else ""
             if kind == 'video':
                 el, cls = f'<video src="../{src}" controls muted playsinline preload="metadata"></video>', ''
             else:
                 url = image_url(src)
-                el = f'<a href="../{url}" target="_blank" rel="noopener"><img src="../{url}" alt="{cap}" loading="lazy"></a>'
+                size = ""
+                # Reserve space above linked galleries before lazy PNGs load.
+                if p.get('extra_galleries') and src.endswith('.png'):
+                    with open(os.path.join(SITE, src), 'rb') as image:
+                        image.seek(16)
+                        width, height = struct.unpack('>II', image.read(8))
+                    size = f' width="{width}" height="{height}" style="height:auto"'
+                el = f'<a href="../{url}" target="_blank" rel="noopener"><img src="../{url}" alt="{cap}"{size} loading="lazy"></a>'
                 cls = ' class="narrow"' if kind == 'imgn' else ''
             items += f'<figure{cls}>{el}<figcaption><b>{cap}</b>{f"<span>{note}</span>" if note else ""}</figcaption></figure>'
-        gal = f"""<section><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demonstrations</h2></div>
+        section_id = f' id="{anchor}"' if anchor else ''
+        gal += f"""<section{section_id}><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Gallery</p><h2>{html.escape(title)}</h2></div>
   <div class="gallery">{items}</div>
 </div></section>"""
 
@@ -1690,5 +1708,5 @@ open(os.path.join(SITE, '_headers'), 'w').write(
     "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\n/_og-source*\n  X-Robots-Tag: noindex\n")
 print(f"built: index.html, style.css, {len(P)} project pages, {len(NOTES) if PUBLISH_NOTES else 0} notes, {sum(og_made)} preview images")
 for p in P:
-    n = len(p['media'])
+    n = len(p['media']) + sum(len(media) for _, _, media in p.get('extra_galleries', []))
     print(f"  projects/{p['slug']}.html  ({n} media)" if n else f"  projects/{p['slug']}.html")
