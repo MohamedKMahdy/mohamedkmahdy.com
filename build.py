@@ -20,10 +20,9 @@ GITHUB = "https://github.com/MohamedKMahdy"
 PLATFORMS = [
     ("revit", "Revit plugins", [
         "interior-finishes", "boq-builder", "draftpraxis", "mep-connect", "clash-assist", "component-catalog",
-        "panel-generator", "panel-drawings", "panel-scheduler", "panel-tagger", "auto-joiner",
-        "worksets-manager", "value-harmonizer", "parameter-transfer", "group-membership",
+        "value-harmonizer", "parameter-transfer", "group-membership",
         "legend-builder", "linked-callouts", "cloud-revisions", "family-validation",
-        "transfer-types", "handover-cleanup", "revit-transmitter",
+        "handover-cleanup",
         "clear-height", "coordinate-check", "opening-requests", "parameter-standard",
         "schema-link", "view-sheet-standard", "workset-assistant",
     ]),
@@ -332,54 +331,6 @@ dict(slug="cloud-revisions", title="Cloud Revisions", tag="Revit add-in", cats="
   result="",
   media=[]),
 
-dict(slug="revit-transmitter", title="Revit-Transmitter", tag="Revit · model issue", cats="revit",
-  card="Prepares Revit models for issue: detaches them with worksets kept or removed, purges unused elements and saves clean copies.",
-  head="A Revit add-in that prepares models for issue.",
-  stack=["C#", "Revit API", "WPF"],
-  body=["<strong>Revit-Transmitter</strong> is a Revit add-in that prepares models for issue. It detaches a model with its worksets kept or removed, purges unused elements and saves a clean copy to a chosen folder. Linked Revit models can be selected and are transmitted together with the model.",
-        "The views and sheets to keep are chosen in the same window: all views, only the views placed on sheets, or the views on sheets together with selected views. Alternatively, all sheets are removed and only chosen views are kept."],
-  result="",
-  note="The gallery shows the original Revit interface from the project archive.",
-  thumb="img/revit-transmitter.png",
-  media=[("img","img/revit-transmitter.png","View selection and output settings","Still from the documented Revit workflow."),
-         ("video","video/revit-transmitter.mp4","A model prepared for issue","Demonstrated on a generic sample model.")]),
-
-dict(slug="worksets-manager", title="Worksets Manager", tag="Revit · worksets", cats="revit",
-  card="Creates standard worksets from Excel or by UniFormat code, then assigns every element to the right one.",
-  head="A Revit add-in that creates worksets and assigns elements to them.",
-  stack=["C#", "Revit API", "WPF", "Excel interop"],
-  body=["<strong>Worksets Manager</strong> is a Revit add-in that sets up the worksets of a model and assigns every element to the right one. Standard worksets are created from an Excel list, with their descriptions, or by UniFormat code.",
-        "A second window lists the element types of the model by category, each with a choice of workset, and assigns them in one step, either per type or for whole categories."],
-  result="",
-  note="The gallery shows the original Revit interface from the project archive.",
-  thumb="img/worksets-manager.png",
-  media=[("img","img/worksets-manager.png","Workset names and assignment rules","Still from the documented Revit workflow."),
-         ("video","video/worksets-manager.mp4","Worksets created and assigned","Demonstrated on a generic sample model.")]),
-
-dict(slug="auto-joiner", title="Auto Joiner", tag="Revit · geometry", cats="revit",
-  card="Joins or unjoins every overlapping element of the chosen categories in one pass, so that walls, floors and beams meet cleanly.",
-  head="A Revit add-in that joins and unjoins overlapping elements in bulk.",
-  stack=["C#", "Revit API", "WPF"],
-  body=["<strong>Auto Joiner</strong> is a Revit add-in that joins the geometry of every overlapping pair of elements from two chosen categories in one pass, for example walls with floors or beams with columns, so that they meet cleanly.",
-        "The elements can be limited to chosen levels and types. The same window removes the joins again, or switches the join order, which decides which of the two elements cuts the other."],
-  result="",
-  note="The gallery shows the original Revit interface from the project archive.",
-  thumb="img/auto-joiner.png",
-  media=[("video","video/auto-joiner.mp4","Elements joined in bulk","Demonstrated on a generic sample model."),
-         ("imgn","img/image54.png","The Auto Joiner window","Two categories, levels and types, and the Join, Unjoin and Switch Join commands.")]),
-
-dict(slug="transfer-types", title="Transfer Types", tag="Revit · types and families", cats="revit",
-  card="Copies types and families from the open model into other Revit projects in bulk, with the projects chosen from a folder.",
-  head="A Revit add-in that copies types and families between projects.",
-  stack=["C#", "Revit API", "WPF"],
-  body=["<strong>Transfer Types</strong> is a Revit add-in that copies types and families from the open model into other Revit projects in bulk. The projects are chosen from a folder, and the types are ticked in a tree of all categories and families, as whole categories or one by one.",
-        "One command then copies the ticked types into every chosen project."],
-  result="",
-  note="The gallery shows the original Revit interface from the project archive.",
-  thumb="img/transfer-types.png",
-  media=[("img","img/transfer-types.png","Family and type selection","Still from the documented Revit workflow."),
-         ("video","video/transfer-types.mp4","Types copied between projects","Demonstrated on a generic sample model.")]),
-
 dict(slug="bim-analytics", title="BIM Project Health", tag="Offline dashboard · BIM analytics", cats="data",
   card="Review model checks, clashes and issues across projects in one offline dashboard.",
   head="Model health, clashes and issues in one offline dashboard.",
@@ -388,50 +339,6 @@ dict(slug="bim-analytics", title="BIM Project Health", tag="Offline dashboard ·
         "The project selector carries across the dashboard. A coordinator can move from a change in the clash count to the discipline pairs behind it, then check the open issues for the same project."],
   result="",
   media=[]),
-
-dict(slug="panel-generator", title="Panel Generator", tag="Revit · curtain walls", cats="revit",
-  card="Creates and edits the panels of a curtain wall facade, with a 3D preview of each new panel type.",
-  head="A Revit add-in that creates and edits curtain wall panels.",
-  stack=["C#", "Revit API", "adaptive families"],
-  body=["<strong>Panel Generator</strong> is a Revit add-in that creates and edits the panels of a curtain wall facade. A new panel type is based on an existing type, previewed in 3D in the add-in window and named before it is created.",
-        "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-scheduler.html\">Panel Scheduler</a>, <a href=\"panel-drawings.html\">Panel Drawings</a> and <a href=\"panel-tagger.html\">Panel Tagger</a>."],
-  result="",
-  note="The gallery shows the original Revit interface from the project archive.",
-  thumb="img/panel-generator.png",
-  media=[("img","img/image55.jpeg","The Panel Generator window","A base type, the 3D preview and the name of the new type.")]),
-
-dict(slug="panel-scheduler", title="Panel Scheduler", tag="Revit · curtain walls", cats="revit",
-  card="Builds the schedules of curtain wall panels for named groups of panel types, as Revit schedules and Excel files.",
-  head="A Revit add-in that builds and exports curtain panel schedules.",
-  stack=["C#", "Revit API"],
-  body=["<strong>Panel Scheduler</strong> is a Revit add-in that builds the panel schedules of a curtain wall facade. Panel types are collected into named groups, and each group is generated as a Revit schedule, an Excel file, or both.",
-        "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-generator.html\">Panel Generator</a>, <a href=\"panel-drawings.html\">Panel Drawings</a> and <a href=\"panel-tagger.html\">Panel Tagger</a>."],
-  result="",
-  note="The gallery shows the original Revit interface from the project archive.",
-  thumb="img/panel-scheduler.png",
-  media=[("imgn","img/image56.jpeg","The Panel Scheduler window","Panel types in a named group, with the Excel export and the Revit schedule switched on.")]),
-
-dict(slug="panel-drawings", title="Panel Drawings", tag="Revit · curtain walls", cats="revit",
-  card="Creates a separate view for every curtain wall panel type, with tags and dimensions.",
-  head="A Revit add-in that creates a view of every curtain panel type.",
-  stack=["C#", "Revit API"],
-  body=["<strong>Panel Drawings</strong> is a Revit add-in that creates a separate view for every panel type of a curtain wall facade. The part of the facade is set by two horizontal and two vertical grid lines and by the levels to include, and the views can receive tags of a chosen type and dimensions.",
-        "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-generator.html\">Panel Generator</a>, <a href=\"panel-scheduler.html\">Panel Scheduler</a> and <a href=\"panel-tagger.html\">Panel Tagger</a>."],
-  result="",
-  note="The gallery shows the original Revit interface from the project archive.",
-  thumb="img/panel-drawings.png",
-  media=[("imgn","img/image57.jpeg","The Panel Drawings window","Grid lines, levels, the tag type and the dimension option.")]),
-
-dict(slug="panel-tagger", title="Panel Tagger", tag="Revit · curtain walls", cats="revit",
-  card="Tags and dimensions the curtain wall panels of a chosen level in one step.",
-  head="A Revit add-in that tags and dimensions curtain wall panels.",
-  stack=["C#", "Revit API"],
-  body=["<strong>Panel Tagger</strong> is a Revit add-in that tags and dimensions the panels of a curtain wall facade automatically. A level is chosen, and the panels on it are tagged and dimensioned in one step.",
-        "It is one of four add-ins for curtain wall facades, together with <a href=\"panel-generator.html\">Panel Generator</a>, <a href=\"panel-scheduler.html\">Panel Scheduler</a> and <a href=\"panel-drawings.html\">Panel Drawings</a>."],
-  result="",
-  note="The gallery shows the original Revit interface from the project archive.",
-  thumb="img/panel-tagger.png",
-  media=[("img","img/image58.jpeg","Tagged and dimensioned panels","Panel tags and dimensions on a plan, with the Panel Tagger window.")]),
 ]
 
 
@@ -760,23 +667,6 @@ FEATURES = {
  'Neither export needs Excel, online resources or internet access',
  'One panel on its own Revit tab, in German or English, with an explanation for every option',
  'Revit 2023 to 2027, no extra software needed'],
-'revit-transmitter': [
- 'Detaches the model with its worksets kept or removed',
- 'Purges unused elements and saves a clean copy to a chosen folder',
- 'Transmits selected linked Revit models together with the model',
- 'Keeps all views, only the views on sheets, or the views on sheets with selected views; or removes all sheets and keeps chosen views'],
-'worksets-manager': [
- 'Standard worksets with their descriptions created from an Excel list',
- 'Element types listed by category, each with a choice of workset',
- 'Assignment per type or for whole categories, in one step'],
-'auto-joiner': [
- 'Joins every overlapping pair of elements from two chosen categories',
- 'Limits the elements to chosen levels and types',
- 'Removes joins, or switches the join order, in the same way'],
-'transfer-types': [
- 'Tree of every category, family and type in the open model, ticked as whole categories or one by one',
- 'Target projects chosen from a folder',
- 'The ticked types copied into every chosen project in one run'],
 'bim-analytics': [
  'Review model checks by project, discipline and model',
  'Compare clashes by report date, discipline pair and test',
@@ -881,20 +771,7 @@ FEATURES = {
  'Run history with a report for each run',
  'Autodesk tokens stored encrypted with AES-256',
  'Interface in German and English'],
-'panel-generator': [
- 'New panel types based on an existing type',
- '3D preview of the panel in the add-in window',
- 'Creates and edits the panels across the facade'],
-'panel-scheduler': [
- 'Panel types collected into named groups',
- 'A Revit schedule and an Excel file per group, each optional'],
-'panel-drawings': [
- 'One view per panel type',
- 'The part of the facade set by two horizontal and two vertical grid lines and the chosen levels',
- 'Optional tags of a chosen type, and dimensions'],
-'panel-tagger': [
- 'Tags every panel on the chosen level',
- 'Adds the dimensions in the same step']}
+}
 
 # Plain explanations of the technical words used on the project pages. A page lists only the
 # terms that appear in its own text, in this order.
@@ -1608,12 +1485,6 @@ PROJECT_ICONS = {
     "mep-connect": "M3 6H10V13H3 M14 11H21V18H14 M10 4V15 M14 9V20 M10 7L14 12 M10 12L14 17",
     "clash-assist": "M3 16H8 M16 16H21 M10 13H14V20H10Z M3 11H6C8 11 8 5 12 5C16 5 16 11 18 11H21",
     "component-catalog": "M3 3H10V10H3Z M3 14H10V21H3Z M14 3H21V10H14Z M14 17.5H21M17.5 14V21",
-    "panel-generator": "M3 4H17V20H3Z M10 4V20 M14 12H22 M18 8V16",
-    "panel-drawings": "M3 3H21V18H3Z M7 14L11 7L16 14Z M6 21H18",
-    "panel-scheduler": "M3 4H21V20H3Z M3 9H21 M3 14.5H21 M9 9V20",
-    "panel-tagger": "M3 4H12L21 13L13 21L3 11Z M7 8A1 1 0 1 0 9 8A1 1 0 1 0 7 8",
-    "auto-joiner": "M3 3H10V14H21V21H3Z M14 4V10H20 M14 10L21 3",
-    "worksets-manager": "M3 7L12 3L21 7L12 11Z M3 12L12 16L21 12 M3 17L12 21L21 17",
     "value-harmonizer": "M3 5H8 M3 12H10 M3 19H7 M12 5H14 M12 19H14 M14 9H21 M14 15H21",
     "parameter-transfer": "M3 4H11V10H3Z M13 14H21V20H13Z M6 13V17H10 M14 7H18V11 M15 9L18 12L21 9",
     "group-membership": "M3 9V3H9 M15 3H21V9 M3 15V21H9 M15 21H21V15 M7 9H12V14H7Z M12 11H17V16H12",
@@ -1621,9 +1492,7 @@ PROJECT_ICONS = {
     "linked-callouts": "M10 16H8A6 6 0 1 1 14 10 M14 8H16A6 6 0 1 1 10 14 M8 12H16",
     "cloud-revisions": "M8 18H6C1 18 1 10 5 10C4 6 9 2 13 5C17 3 21 7 19 11Q23 12 21 16 M10 20L15 11L20 20Z",
     "family-validation": "M3 21V3H19V7H8V12H12 M10 17L14 21L21 12",
-    "transfer-types": "M3 5H13V15H3Z M8 18V21H21V10H16 M8 10H19 M16 7L19 10L16 13",
     "handover-cleanup": "M4 3H14L19 8V11M4 3V21H11M14 3V8H19 M8 12H12 M13 17L16 20L21 14",
-    "revit-transmitter": "M3 10L21 3L14 21L10 14Z M10 14L21 3",
     "acc-integrations": "M6 17C0.6 17 0.6 9 6.1 9C7 1.5 17 1.4 18 9C23.5 9 23.5 17 18 17 M12 11V21 M8.5 17.5L12 21L15.5 17.5",
     "bim-batch": "M3 7L12 3L21 7L12 11Z M3 11L12 15L16 13 M3 15L12 19 M16 16L21 19L16 22Z",
     "aps-raumbuch": "M3 20V4H21V20Z M3 12H10V4 M13 16V13 M17 16V8",
@@ -1816,7 +1685,7 @@ def build_og(p):
     title = html.unescape(p['title'])
     for size in (64, 56, 48, 42, 36):
         tl = wrap(title, bold(size), tw, 3)
-        # smaller type when the title needs three lines or one word (e.g. Revit-Transmitter) is wider than the column
+        # smaller type when the title needs three lines or one word is wider than the column
         if (len(tl) <= 2 and max(d.textlength(l, font=bold(size)) for l in tl) <= tw) or size == 36: break
     for line in tl:
         d.text((x, y), line, font=bold(size), fill=ink); y += int(size * 1.12)
