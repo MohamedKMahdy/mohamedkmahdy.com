@@ -15,17 +15,21 @@ EMAIL = "mohamedkmahdy@outlook.com"
 LINKEDIN = "https://www.linkedin.com/in/mohamedkmahdy/"
 GITHUB = "https://github.com/MohamedKMahdy"
 
-# Shown large under "Selected work", one per area of expertise.
-FEATURED = ["bim-batch", "speckle-llm", "aps-raumbuch"]
-# Every other project appears once on the home page, under one of these headings: (anchor, heading, slugs in order).
-# This order is also the order of the project pages (previous and next links) and of the sitemap.
-AREAS = [
- ("modelling", "Modelling", ["interior-finishes", "mep-connect", "panel-generator", "auto-joiner", "worksets-manager"]),
- ("model-data", "Model data and quantities", ["boq-builder", "component-catalog", "value-harmonizer", "parameter-transfer", "group-membership"]),
- ("drawings", "Drawings and documentation", ["legend-builder", "linked-callouts", "cloud-revisions", "panel-drawings", "panel-scheduler", "panel-tagger"]),
- ("clashes", "Clash detection and coordination", ["clash-management", "clash-matrix", "clash-assist"]),
- ("delivery", "Content and model delivery", ["family-validation", "transfer-types", "handover-cleanup", "revit-transmitter"]),
- ("cloud", "Cloud and dashboards", ["acc-integrations", "wip-to-shared", "bim-analytics"]),
+# One primary platform per project. Hybrid workflows keep their secondary platform
+# in the project details. The order here also drives previous and next links.
+PLATFORMS = [
+    ("revit", "Revit plugins", [
+        "interior-finishes", "boq-builder", "mep-connect", "clash-assist", "component-catalog",
+        "panel-generator", "panel-drawings", "panel-scheduler", "panel-tagger", "auto-joiner",
+        "worksets-manager", "value-harmonizer", "parameter-transfer", "group-membership",
+        "legend-builder", "linked-callouts", "cloud-revisions", "family-validation",
+        "transfer-types", "handover-cleanup", "revit-transmitter",
+    ]),
+    ("desktop", "Desktop apps", ["acc-integrations", "bim-batch"]),
+    ("web", "Web apps", ["aps-raumbuch", "clash-matrix", "wip-to-shared"]),
+    ("navisworks", "Navisworks plugins", ["clash-management"]),
+    ("speckle", "Speckle", ["speckle-llm"]),
+    ("power-bi", "Power BI", ["bim-analytics"]),
 ]
 
 # ---------------------------------------------------------------- projects
@@ -103,7 +107,7 @@ dict(slug="boq-builder", title="BOQ Builder", tag="Revit · cost planning", cats
   result="Tested inside Revit on Autodesk's Snowdon Towers sample model: <strong>392 types, 294 suggestions, 136 bill lines</strong>, a cost plan by element, and a GAEB export that passes the official 3.3 schemas.",
   media=[("img","img/boq-builder-tabs.jpg","Set up, bill and cost plan","Three numbered steps in one panel, shown with a sample model."),
          ("img","img/boq-builder-suggest-export.jpg","Suggestions and export","Each suggestion says why; exports include GAEB X83 and X82."),
-         ("imgn","img/boq-builder-revit.png","Docked in Revit","DIN 276 suggestions with their checks, from the in-Revit test on the Snowdon Towers sample."),
+         ("imgn","img/boq-builder-revit.png","Earlier in-Revit test","DIN 276 suggestions with their checks, from the in-Revit test on the Snowdon Towers sample."),
          ("video","video/boq-builder-earlier.mp4","An earlier version","Generating a detailed bill of quantities in Excel.")]),
 
 dict(slug="interior-finishes", title="Interior Finishes", tag="Revit · interior finishes", cats="revit",
@@ -114,8 +118,8 @@ dict(slug="interior-finishes", title="Interior Finishes", tag="Revit · interior
         "Every change is shown before anything is modelled. On a repeat run, existing finishes are updated and no duplicates are created, so tags and schedules remain valid: a new code changes the type, a room that has changed shape is remodelled, openings follow relocated doors, and a wall moved by up to 500 mm keeps its finish. A type that was changed manually is retained. The linked model is never modified.",
         "Finish types and materials are edited in a table or in Excel, where a new row creates a new type, with an optional naming convention. A single settings file holds the company standard."],
   result="Tested end to end inside Revit, with 57 checks in Revit 2026: modelling, remodelling, manual edits, door openings, a moved and rotated linked model, and an Excel round trip. <strong>One codebase for Revit 2023 to 2027</strong>, with no third-party libraries.",
-  media=[("img","img/interior-finishes-room-finishes.png","Room Finishes","Codes per room from a linked model, then save and draw. Captured in Revit 2026."),
-         ("imgn","img/interior-finishes-ribbon.png","The Interior Finishes ribbon panel","Four tools: Room Finishes, Finish Types, Finish Materials and Settings."),
+  media=[("img","img/interior-finishes-room-finishes.png","Room Finishes","Assign finish codes by room, then save and draw. The window shows sample data."),
+         ("imgn","img/interior-finishes-ribbon.png","Ribbon location in an earlier Revit version","Four tools: Room Finishes, Finish Types, Finish Materials and Settings."),
          ("img","img/interior-finishes-finish-types.png","Finish Types","Edit types here or in Excel; a row marked NEW creates a new type."),
          ("img","img/interior-finishes-materials.png","Finish Materials","The same table and Excel round trip for materials."),
          ("img","img/interior-finishes-settings.png","Settings","The company standard: finish parameters, types, materials, naming and Excel."),
@@ -696,8 +700,8 @@ for _p in P:
     if _p['slug'] in MEDIA: _p['media'] = MEDIA[_p['slug']]
     if _p['slug'] == 'bim-analytics': _p['media'] = [('img', 'img/bimperf-overview.jpg', 'Offline rebuild: overview', 'Client project names are blurred.'), ('img', 'img/bimperf-model-health-summary.jpg', 'Offline rebuild: model health', ''), ('img', 'img/bimperf-clash-detection.jpg', 'Offline rebuild: clash detection', '')] + _p['media']
     _p['features'] = FEATURES.get(_p['slug'], [])
-ORDER = FEATURED + [s for _, _, slugs in AREAS for s in slugs]
-assert sorted(ORDER) == sorted(p['slug'] for p in P), "each project needs exactly one place: FEATURED or one entry in AREAS"
+ORDER = [s for _, _, slugs in PLATFORMS for s in slugs]
+assert sorted(ORDER) == sorted(p['slug'] for p in P), "each project needs exactly one place: one entry in PLATFORMS"
 P.sort(key=lambda p: ORDER.index(p['slug']))
 
 
@@ -804,8 +808,7 @@ PILLARS = [
 ]
 
 CSS = """
-/* Modern professional: monochrome zinc neutrals, near-black and white, Inter. No colour accent except the green status dot. Dark navy header and hero in both modes;
-   in dark mode the page body is a step lighter than the header. */
+/* Base layout. Mahdy UI variables and components are bundled below. */
 :root{--bg:#ffffff;--bg-alt:#fafafa;--card:#ffffff;--line:#e4e4e7;--line-strong:#d4d4d8;
 --fg:#18181b;--fg-soft:#52525b;--fg-faint:#71717a;
 --accent:#18181b;--accent-2:#52525b;--accent-hi:#e4e4e7;--on-accent:#ffffff;--accent-soft:#f4f4f5;--warm:#18181b;
@@ -814,7 +817,7 @@ CSS = """
 --shadow:0 1px 2px rgba(9,9,11,.04),0 1px 3px rgba(9,9,11,.06);
 --shadow-hi:0 12px 32px -12px rgba(9,9,11,.18),0 2px 6px rgba(9,9,11,.05);
 --r:12px;--r-sm:8px;
---sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--sans:MahdyInter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 --maxw:1120px;--read:760px}
 :root[data-theme="dark"]{--bg:#18181b;--bg-alt:#111113;--card:#27272a;--line:#3f3f46;--line-strong:#52525b;
 --fg:#f4f4f5;--fg-soft:#d4d4d8;--fg-faint:#a1a1aa;
@@ -902,13 +905,6 @@ section+section{border-top:1px solid var(--line)}
 h2{font-size:clamp(28px,3.6vw,38px);line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:700;color:var(--fg)}
 .sec-head p{color:var(--fg-soft);margin:0 0 10px}
 .hint{font-size:14.5px;color:var(--fg-faint)}
-/* more projects, grouped by area: links to the areas, then one block of cards per area */
-.areas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 44px}
-.areas a{font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
-background:var(--card);color:var(--fg-soft);transition:border-color .15s,color .15s}
-.areas a:hover{border-color:var(--line-strong);color:var(--fg);text-decoration:none}
-.areas small{opacity:.55;margin-left:4px;font-size:12.5px;font-variant-numeric:tabular-nums}
-.area+.area{margin-top:56px}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
@@ -1045,22 +1041,6 @@ figcaption span{font-size:14.5px;color:var(--fg-soft);line-height:1.55}
 @media(max-width:900px){.pillars{grid-template-columns:1fr}}
 @media(max-width:560px){.also{grid-template-columns:1fr}.also dd{margin-bottom:8px}}
 /* selected work: large horizontal cards */
-.featured{display:grid;gap:24px;margin:0 0 72px}
-.card.feat{display:grid;grid-template-columns:1.25fr 1fr}
-.card.feat .thumb{aspect-ratio:auto;min-height:300px;border-bottom:0;border-right:1px solid var(--line)}
-.card.feat .cbody{padding:30px 32px}
-.card.feat h3{font-size:26px;margin-bottom:8px}
-.card.feat p{font-size:16px}
-.card.feat .hl{margin-top:16px;padding:12px 14px;border-radius:var(--r-sm);background:var(--accent-soft);border:1px solid var(--line);font-size:14px;color:var(--fg-soft);line-height:1.55}
-.card.feat .hl strong{color:var(--fg)}
-@media(max-width:860px){.card.feat{grid-template-columns:1fr}.card.feat .thumb{aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:1px solid var(--line)}.card.feat .cbody{padding:22px}}
-.sub-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
-.sub-head h3{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:650}
-.cards.compact{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.cards.compact .cbody{padding:16px 18px 18px}
-.cards.compact h3{font-size:17px}
-.cards.compact p{font-size:14.5px}
-.cards.compact .more{display:none}
 /* experience: older roles folded */
 .earlier{max-width:860px;margin-top:28px}
 .earlier summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--fg);
@@ -1096,6 +1076,12 @@ padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;list-st
 .related a{color:var(--fg);font-weight:500;text-decoration:underline}
 """
 
+# Bundle the light and dark themes for all routes. Keep project pages usable offline.
+with open(os.path.join(SITE, "assets", "mahdy.css"), encoding="utf-8") as theme:
+    CSS += theme.read()
+with open(os.path.join(SITE, "assets", "workflow.html"), encoding="utf-8") as graphic:
+    WORKFLOW = graphic.read()
+
 CSS_VER = None  # set from the CSS content before writing
 
 JS_THEME = """(function(){var r=document.documentElement,t=document.getElementById('tt'),s=null;
@@ -1130,16 +1116,14 @@ def head(title, desc, root, url, og="og-image.png", index=True, extra=""):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{BASE}/{og}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%2309090b'/><text x='50' y='66' text-anchor='middle' font-size='44' font-weight='700' font-family='Inter,Arial,sans-serif' fill='%23fafafa'>MK</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="icon" type="image/svg+xml" href="{root}assets/portfolio.svg">
+<link rel="preload" href="{root}assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 {RSS_LINK}<link rel="stylesheet" href="{root}style.css?v={CSS_VER}">
 {extra}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="{root}index.html"><i aria-hidden="true">MK</i><span>{NAME}</span></a>
+  <a class="brand" href="{root}index.html"><span>{NAME}</span></a>
   <nav aria-label="Main">
     <a href="{root}index.html#work">Work</a>
 {NOTES_NAV}    <a class="hide-sm" href="{root}index.html#experience">Experience</a>
@@ -1171,13 +1155,14 @@ def contact(root):
   <h2>Contact</h2>
   <div class="links">
     <a class="btn primary" href="mailto:{EMAIL}">Email</a>
-    <a class="btn" href="{LINKEDIN}" rel="noopener">LinkedIn</a>
+    <a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a class="btn" href="{GITHUB}" rel="noopener">GitHub</a>
   </div>
 </div></div></section>
 <footer><div class="wrap">
   <span>© 2026 {NAME} · Munich, Germany</span>
   <span>No trackers, no cookies.</span>
+  <span class="byline"><a href="https://mohamedkmahdy.com/" target="_blank" rel="noopener noreferrer">mohamedkmahdy.com</a><span aria-hidden="true">·</span><a href="https://bimplusai.com/" target="_blank" rel="noopener noreferrer">bimplusai.com</a></span>
 </div></footer>"""
 
 # The card picture: the project's `thumb` if it has one, else its first screenshot, else its title.
@@ -1187,28 +1172,32 @@ def thumb_for(p):
 
 # ---------------------------------------------------------------- index
 def build_index():
-    feat = [next(p for p in P if p['slug'] == s) for s in FEATURED]
-    by_slug = {p['slug']: p for p in P}
+    by_slug = {p["slug"]: p for p in P}
 
-    def card(p, cls=""):
-        hl = f'<div class="hl">{p["hl"]}</div>' if cls and p.get('hl') else ""
+    def entry(slug, number):
+        p = by_slug[slug]
         return f"""
-      <a class="card{cls}" href="projects/{p['slug']}.html">
-        <div class="thumb">{thumb_for(p)}</div>
-        <div class="cbody">
-          <span class="tag">{p['tag']}</span>
-          <h3>{p['title']}</h3>
-          <p>{p['card']}</p>{hl}
-          <span class="more">View project →</span>
-        </div>
-      </a>"""
-    featured = "".join(card(p, " feat") for p in feat)
-    jump = "".join(f'<a href="#{key}">{heading} <small>{len(slugs)}</small></a>' for key, heading, slugs in AREAS)
-    areas = "".join(f"""
-  <div class="area" id="{key}">
-    <div class="sub-head"><h3>{heading}</h3><span class="hint">{len(slugs)} projects</span></div>
-    <div class="cards compact">{"".join(card(by_slug[s]) for s in slugs)}</div>
-  </div>""" for key, heading, slugs in AREAS)
+        <a class="entry" href="projects/{slug}.html">
+          <span class="entry-no" aria-hidden="true">{number:02}</span>
+          <span class="entry-title">{p['title']}</span>
+          <span class="entry-arrow" aria-hidden="true">↗</span>
+          <span class="entry-detail">{p['card']}</span>
+          <span class="entry-screen">{thumb_for(p)}</span>
+        </a>"""
+
+    def platform(key, label, slugs):
+        entries = "".join(entry(slug, n) for n, slug in enumerate(slugs, 1))
+        return f"""
+    <section class="collection" id="{key}" aria-label="{label}">
+      <h3>{label}</h3>
+      <div class="entries">{entries}
+      </div>
+      <div class="inspection" hidden></div>
+    </section>"""
+
+    jump = "".join(f'<a href="#{key}">{label} <small>{len(slugs)}</small></a>'
+                   for key, label, slugs in PLATFORMS)
+    collections = "".join(platform(*args) for args in PLATFORMS)
 
     def pillar(i, t, plain, ci, cats):
         tools = [x.strip() for c in ci for x in re.split(r"\s·\s", CAPS[c][2])]
@@ -1251,37 +1240,28 @@ def build_index():
 <div class="hero band"><div class="wrap">
 <div class="grid">
   <div>
-    <p class="hello"><b aria-hidden="true"></b>Now: BIM &amp; AI Solutions Architect at Sweco, Munich</p>
+    <p class="hello"><b aria-hidden="true"></b>Sweco · Munich, Germany</p>
     <h1>{NAME}</h1>
-    <p class="role">{ROLE} · Munich</p>
-    <p class="lede">{LEDE}</p>
-    <p class="sub">Six years of software development for architecture and engineering teams in Egypt, the UAE
-    and Germany.</p>
+    <p class="role">{ROLE}</p>
+    <p class="lede">I build Revit and Navisworks plugins, desktop apps and AI tools for engineering teams. My work spans six years in Egypt, the UAE and Germany.</p>
     <div class="links">
-      <a class="btn primary" href="#work">View selected work</a>
+      <a class="btn primary" href="#work">Explore tools</a>
       <a class="btn" href="#contact">Contact</a>
     </div>
   </div>
-  <img class="photo" src="img/headshot.jpg" alt="Portrait of {NAME}" width="200" height="200">
+  {WORKFLOW}
 </div>
-  <div class="stats">
-    <div class="stat"><b>~30</b><span>tools built</span></div>
-    <div class="stat"><b>6</b><span>years in AEC</span></div>
-    <div class="stat"><b>6</b><span>organisations</span></div>
-    <div class="stat"><b>3</b><span>countries</span></div>
-  </div>
 </div></div>
 
 <section id="work"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Selected work</p>
-    <h2>Projects</h2>
-    <p>Each project page describes the tool and lists its features, technical stack and screenshots.
-    Technical terms are defined at the end of each page. The source code for most projects is private.</p>
+  <div class="index-heading">
+    <h2>Tools by platform</h2>
+    <span>{len(P)} projects</span>
   </div>
-  <div class="featured">{featured}</div>
-  <p class="eyebrow">More projects by area</p>
-  <nav class="areas" aria-label="Projects by area">{jump}</nav>{areas}
+  <nav class="platforms" aria-label="Projects by platform">{jump}</nav>
+  <div id="catalogue">{collections}
+  </div>
+  <script src="assets/catalogue.js" defer></script>
 </div></section>
 
 {notes_section}<section id="experience"><div class="wrap">
@@ -1301,6 +1281,7 @@ def build_index():
   </div>
   <div class="about">
   <div>
+    <img class="portrait" src="img/headshot.jpg" alt="Portrait of {NAME}" width="84" height="84" loading="lazy">
     <p>Architectural engineer by training (B.Sc., Alexandria University). Since 2020 I have developed
     software for architecture and engineering teams in Cairo, Dubai and Munich: Revit and Navisworks add-ins,
     automated model-checking and export pipelines, cloud integrations, Power BI reporting and AI tools on
@@ -1410,6 +1391,14 @@ def build_og(p):
     return True
 
 # ---------------------------------------------------------------- project page
+def project_figure(slug):
+    names = {'acc-integrations': 'acc-backup', 'clash-management': 'clash-organizer', 'speckle-llm': 'askbim', 'bim-analytics': 'project-health', 'clash-matrix': 'clash-matrix', 'interior-finishes': 'interior-finishes', 'boq-builder': 'boq-builder'}
+    if slug not in names:
+        return ""
+    with open(os.path.join(SITE, "assets", "figures", names[slug] + ".svg"), encoding="utf-8") as file:
+        return file.read().strip()
+
+
 def build_project(i, p):
     gal = ""
     if p['media']:
@@ -1450,6 +1439,7 @@ def build_project(i, p):
 <div class="band"><div class="wrap read">
   <a class="crumb" href="../index.html#work">← All projects</a>
   <div class="phead">
+{project_figure(p['slug'])}
     <span class="tag">{p['tag']}</span>
     <h1>{p['title']}</h1>
     <p class="subtitle">{p['head']}</p>
@@ -1522,6 +1512,7 @@ def build_404():
 <footer><div class="wrap">
   <span>© 2026 {NAME} · Munich, Germany</span>
   <span>No trackers, no cookies.</span>
+  <span class="byline"><a href="https://mohamedkmahdy.com/" target="_blank" rel="noopener noreferrer">mohamedkmahdy.com</a><span aria-hidden="true">·</span><a href="https://bimplusai.com/" target="_blank" rel="noopener noreferrer">bimplusai.com</a></span>
 </div></footer>
 <script>{JS_THEME}</script>
 </body></html>"""

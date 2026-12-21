@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="156" viewBox="0 0 120 78" class="product-figure" aria-hidden="true" aria-label="Interior Finishes">
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+    <path d="M20 23L60 7L100 23V52L60 68L20 52Z M20 52L60 36L100 52 M60 7V36 M26 49.5V29L42 22.6V43 M77 21L92 27V40L77 34Z M80 22.2V32L92 36.8"/><path d="M30 56l40 -16" stroke="#939894" stroke-width="0.75"/><path d="M40 60l40 -16" stroke="#939894" stroke-width="0.75"/><path d="M50 64l40 -16" stroke="#939894" stroke-width="0.75"/><path d="M33.3 46.7l40 16 M46.7 41.3l40 16" stroke="#939894" stroke-width="0.75"/><path d="M45 51L55 47L68.4 52.3L58.4 56.3Z" stroke="#df4b32" stroke-width="2"/>
+  </g>
+</svg>
