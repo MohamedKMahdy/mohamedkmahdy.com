@@ -271,7 +271,7 @@ padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;list-st
   font-weight: 100 900;
   font-display: swap;
 }
-/* Mahdy UI v0.2.1 • embedded for offline use */
+/* Mahdy UI v0.2.2 • embedded for offline use */
 :root {
   color-scheme: light;
   --md-base: #F7F7F5;
@@ -285,7 +285,7 @@ padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;list-st
   --md-edge: #A3AAA6;
   --md-tint: #E9EFF1;
   --md-accent: #385D70;
-  --md-illustration: #87BE73;
+  --md-illustration: #df4b32;
   --md-sky: #C6D3D7;
   --md-warning: #8A4F15;
   --md-danger: #AC3D32;
