@@ -1185,7 +1185,7 @@ def head(title, desc, root, url, og="og-image.png", index=True, extra=""):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{BASE}/{og}">
-<link rel="icon" type="image/svg+xml" href="{root}assets/portfolio.svg">
+<link rel="icon" type="image/svg+xml" href="{root}assets/portfolio.svg?v=031">
 <link rel="preload" href="{root}assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 {RSS_LINK}<link rel="stylesheet" href="{root}style.css?v={CSS_VER}">
 {extra}</head>
@@ -1249,14 +1249,52 @@ def thumb_for(p):
     return f'<img src="{image_url(src)}" alt="" loading="lazy">' if src else f'<div class="glyph"><b>{p["title"]}</b></div>'
 
 # ---------------------------------------------------------------- index
+# Original line drawings in a 24-unit view box. Icons follow the active text colour.
+PROJECT_ICONS = {
+    "interior-finishes": "M3 7L12 3L21 7V17L12 21L3 17Z M3 17L12 13L21 17 M12 3V13 M7 9V12",
+    "boq-builder": "M5 3H15L19 7V21H5Z M8.5 8H12 M8.5 12H15.5 M8.5 16H10 M13 16H15.5",
+    "mep-connect": "M3 6H10V13H3 M14 11H21V18H14 M10 4V15 M14 9V20 M10 7L14 12 M10 12L14 17",
+    "clash-assist": "M3 16H8 M16 16H21 M10 13H14V20H10Z M3 11H6C8 11 8 5 12 5C16 5 16 11 18 11H21",
+    "component-catalog": "M3 3H10V10H3Z M3 14H10V21H3Z M14 3H21V10H14Z M14 17.5H21M17.5 14V21",
+    "panel-generator": "M3 4H17V20H3Z M10 4V20 M14 12H22 M18 8V16",
+    "panel-drawings": "M3 3H21V18H3Z M7 14L11 7L16 14Z M6 21H18",
+    "panel-scheduler": "M3 4H21V20H3Z M3 9H21 M3 14.5H21 M9 9V20",
+    "panel-tagger": "M3 4H12L21 13L13 21L3 11Z M7 8A1 1 0 1 0 9 8A1 1 0 1 0 7 8",
+    "auto-joiner": "M3 3H10V14H21V21H3Z M14 4V10H20 M14 10L21 3",
+    "worksets-manager": "M3 7L12 3L21 7L12 11Z M3 12L12 16L21 12 M3 17L12 21L21 17",
+    "value-harmonizer": "M3 5H8 M3 12H10 M3 19H7 M12 5H14 M12 19H14 M14 9H21 M14 15H21",
+    "parameter-transfer": "M3 4H11V10H3Z M13 14H21V20H13Z M6 13V17H10 M14 7H18V11 M15 9L18 12L21 9",
+    "group-membership": "M3 9V3H9 M15 3H21V9 M3 15V21H9 M15 21H21V15 M7 9H12V14H7Z M12 11H17V16H12",
+    "legend-builder": "M3 3H8V8H3Z M3 16H8V21H3Z M13 5.5H21 M13 18.5H21 M3 12H8M13 12H18",
+    "linked-callouts": "M10 16H8A6 6 0 1 1 14 10 M14 8H16A6 6 0 1 1 10 14 M8 12H16",
+    "cloud-revisions": "M8 18H6C1 18 1 10 5 10C4 6 9 2 13 5C17 3 21 7 19 11Q23 12 21 16 M10 20L15 11L20 20Z",
+    "family-validation": "M3 21V3H19V7H8V12H12 M10 17L14 21L21 12",
+    "transfer-types": "M3 5H13V15H3Z M8 18V21H21V10H16 M8 10H19 M16 7L19 10L16 13",
+    "handover-cleanup": "M4 3H14L19 8V11M4 3V21H11M14 3V8H19 M8 12H12 M13 17L16 20L21 14",
+    "revit-transmitter": "M3 10L21 3L14 21L10 14Z M10 14L21 3",
+    "acc-integrations": "M6 17C0.6 17 0.6 9 6.1 9C7 1.5 17 1.4 18 9C23.5 9 23.5 17 18 17 M12 11V21 M8.5 17.5L12 21L15.5 17.5",
+    "bim-batch": "M3 7L12 3L21 7L12 11Z M3 11L12 15L16 13 M3 15L12 19 M16 16L21 19L16 22Z",
+    "aps-raumbuch": "M3 20V4H21V20Z M3 12H10V4 M13 16V13 M17 16V8",
+    "clash-matrix": "M3 3H9V9H15V15H21V21H3Z M3 9H9V21 M3 15H15V21",
+    "wip-to-shared": "M8 17H6C1 17 1 9 6 9C7 2 16 2 17 9Q22 9 21 14 M11 17H21 M18 14L21 17L18 20",
+    "clash-management": "M3 9V3H9 M15 3H21V9 M3 15V21H9 M15 21H21V15 M7 12L12 7L17 12L12 17Z",
+    "speckle-llm": "M3 4H17Q21 4 21 8V13Q21 17 17 17H10L5 21V17H3Z M7 10.5H7.2 M12 10.5H12.2 M17 10.5H17.2",
+    "bim-analytics": "M2 12H7L10 4L14 20L17 12H22"
+}
+
+
 def build_index():
     by_slug = {p["slug"]: p for p in P}
 
-    def entry(slug, number):
+    def entry(slug):
         p = by_slug[slug]
         return f"""
         <a class="entry" href="projects/{slug}.html">
-          <span class="entry-no" aria-hidden="true">{number:02}</span>
+          <svg class="entry-icon" width="21" height="21" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="{PROJECT_ICONS[slug]}"/>
+          </svg>
           <span class="entry-title">{p['title']}</span>
           <span class="entry-arrow" aria-hidden="true">↗</span>
           <span class="entry-detail">{p['card']}</span>
@@ -1264,7 +1302,7 @@ def build_index():
         </a>"""
 
     def platform(key, label, slugs):
-        entries = "".join(entry(slug, n) for n, slug in enumerate(slugs, 1))
+        entries = "".join(entry(slug) for slug in slugs)
         return f"""
     <section class="collection" id="{key}" aria-label="{label}">
       <h3>{label}</h3>

@@ -167,7 +167,7 @@ footer .byline a:is(:hover, :focus-visible) {
 .index-heading, .platforms, .entry { display: flex; align-items: baseline; }
 .index-heading { justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .index-heading h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); font-weight: 470; }
-.index-heading > span, .entry-no, .platforms small {
+.index-heading > span, .platforms small {
   color: var(--fg-faint); font-size: 12px; font-variant-numeric: tabular-nums;
 }
 .platforms { flex-wrap: wrap; column-gap: clamp(18px, 2.4vw, 36px); border-bottom: 1px solid var(--line); }
@@ -185,7 +185,8 @@ footer .byline a:is(:hover, :focus-visible) {
   font-size: 16px; padding: 15px 6px; letter-spacing: -.02em; color: var(--fg);
   border-bottom: 1px solid var(--line);
 }
-.entry-no { font-family: ui-monospace, monospace; }
+.entry-icon { display: block; color: var(--fg-soft); }
+.entry:is(:hover, :focus-visible, .is-current) .entry-icon { color: var(--fg); }
 .entry-detail { grid-column: 2 / -1; color: var(--fg-soft); line-height: 1.55; font-size: 14px; letter-spacing: 0; }
 .entry-arrow { color: var(--fg-faint); }
 .entry:hover { color: var(--fg); background: var(--bg); text-decoration: none; }
