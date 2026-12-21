@@ -42,8 +42,7 @@ dict(slug="bim-batch", title="BIM Batch", tag="Revit 2023 to 2027 · batch", cat
         "Models are taken from four sources: selected models in Autodesk Construction Cloud (ACC), an entire ACC folder, a local or network folder, or a fixed list of files. Folders are read again at every run, so newly added models are included, and the results can be uploaded back to ACC.",
         "A model that has not changed since the last successful run is skipped. All output is written to a single folder, together with a history workbook for Excel and Power BI and an optional Teams message after each run.",
         "Three single-task editions share the BIM Batch codebase. <strong>Bulk Model Checker</strong> runs model checks, while <strong>IFC Bulk Export</strong> and <strong>NWC Bulk Export</strong> handle exports. <strong>Sheet Bulk Export</strong> is a separate application for exporting sheets to PDF and DWG.",
-        "One codebase covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights.",
-        "<a class='more' href='#bulk-model-checker'>View Bulk Model Checker screenshots&nbsp;↓</a>"],
+        "One codebase covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights."],
   result="",
   hl="<strong>One codebase</strong> covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights.",
   extra_galleries=[('bulk-model-checker', 'Bulk Model Checker', [
@@ -53,6 +52,20 @@ dict(slug="bim-batch", title="BIM Batch", tag="Revit 2023 to 2027 · batch", cat
        'The job lists the Revit version that saved each model and the version that will run the check.'),
       ('img', 'img/bulk-model-checker-settings.png', 'Model check settings and report options',
        'Choose a check set, apply discipline rules and save an HTML report alongside the Excel report.'),
+  ]), ('ifc-bulk-export', 'IFC Bulk Export', [
+      ('img', 'img/ifc-bulk-export-first-run.png', 'Creating an IFC export job',
+       'Choose the Revit models and an output folder, then run the export immediately or schedule it for later.'),
+      ('img', 'img/ifc-bulk-export-models.png', 'Four cloud models queued for IFC export',
+       'The sample job opens each model in a compatible version of Revit and uses the IFC 2x3 Coordination View 2.0 preset.'),
+      ('img', 'img/ifc-bulk-export-settings.png', 'IFC export scope and upload settings',
+       'Export entire models or selected 3D views, skip unchanged files and upload the results to an ACC folder.'),
+  ]), ('nwc-bulk-export', 'NWC Bulk Export', [
+      ('img', 'img/nwc-bulk-export-first-run.png', 'Creating an NWC export job',
+       'Select models from Autodesk Construction Cloud or a local drive to create Navisworks files.'),
+      ('img', 'img/nwc-bulk-export-models.png', 'A weekly NWC export for four Revit models',
+       'The sample job uses shared coordinates so the exported models line up in Navisworks.'),
+      ('img', 'img/nwc-bulk-export-settings.png', 'NWC view selection and element properties',
+       'This job exports a 3D view whose name contains “Navisworks”. If no view matches, it exports the whole model. Both include element IDs and properties.'),
   ])],
   media=[]),  # screenshots in MEDIA below
 
@@ -1511,7 +1524,8 @@ def project_figure(slug):
 def build_project(i, p):
     gal = ""
     galleries = [('', 'Screenshots and demonstrations', p['media'])] if p['media'] else []
-    for anchor, title, media in galleries + p.get('extra_galleries', []):
+    editions = p.get('extra_galleries', [])
+    for anchor, title, media in galleries + editions:
         items = ""
         for kind, src, cap, *rest in media:
             note = rest[0] if rest else ""
@@ -1521,7 +1535,7 @@ def build_project(i, p):
                 url = image_url(src)
                 size = ""
                 # Reserve space above linked galleries before lazy PNGs load.
-                if p.get('extra_galleries') and src.endswith('.png'):
+                if editions and src.endswith('.png'):
                     with open(os.path.join(SITE, src), 'rb') as image:
                         image.seek(16)
                         width, height = struct.unpack('>II', image.read(8))
@@ -1536,6 +1550,10 @@ def build_project(i, p):
 </div></section>"""
 
     body = "".join(f"<p>{b}</p>" for b in p['body'])
+    if editions:
+        links = "".join(f'<a href="#{anchor}">{html.escape(title)}&nbsp;↓</a>' for anchor, title, _ in editions)
+        body += (f'<nav class="more" aria-label="Edition screenshots"><p class="eyebrow">Edition screenshots</p>'
+                 f'<div class="links" style="column-gap:24px">{links}</div></nav>')
     text = " ".join([p['title'], p['card'], p['result']] + p['body'] + p.get('features', []))
     text = re.sub(r"<[^>]+>", " ", text)
     # Everyday words (add-in, family, sheet...) match in any case; acronyms and names only as written.
