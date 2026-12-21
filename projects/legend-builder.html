@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Legend Builder | Mohamed K. Mahdy</title>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta name="description" content="Creates and updates Revit legends of types, MEP systems, line styles, filled regions and materials, from vector elements only.">
 <link rel="canonical" href="https://mohamedkmahdy.com/projects/legend-builder">
 <meta property="og:title" content="Legend Builder | Mohamed K. Mahdy">
@@ -11,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohamedkmahdy.com/projects/legend-builder">
 <meta property="og:site_name" content="Mohamed K. Mahdy">
-<meta property="og:image" content="https://mohamedkmahdy.com/og/legend-builder.png?v=74ebd110">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/legend-builder.png?v=2f33d636">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mohamedkmahdy.com/og/legend-builder.png?v=74ebd110">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/legend-builder.png?v=2f33d636">
 <link rel="icon" type="image/svg+xml" href="../assets/portfolio.svg">
 <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=13305397">
+<link rel="stylesheet" href="../style.css?v=b22e9efb">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +31,7 @@
     <a href="../index.html#about">About</a>
     <a class="cta" href="../index.html#contact">Contact</a>
   </nav>
-  <button id="tt" type="button" aria-label="Switch between light and dark theme">◐</button>
+  <button id="tt" type="button" aria-label="Dark mode">◐</button>
 </div></header>
 
 <main id="main">
@@ -54,7 +55,7 @@
 </div></section>
 <section><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demonstrations</h2></div>
-  <div class="gallery"><figure><a href="../img/legend-builder.png" target="_blank" rel="noopener"><img src="../img/legend-builder.png" alt="Categories and preview" loading="lazy"></a><figcaption><b>Categories and preview</b><span>The categories of a type legend, and the preview of an update with new, changed, removed and kept rows. Rendered outside Revit with sample data.</span></figcaption></figure></div>
+  <div class="gallery"><figure><a href="../img/legend-builder.png?v=c07ded2a721d" target="_blank" rel="noopener"><img src="../img/legend-builder.png?v=c07ded2a721d" alt="Categories and preview" loading="lazy"></a><figcaption><b>Categories and preview</b><span>The categories of a type legend, and the preview of an update with new, changed, removed and kept rows. Rendered outside Revit with sample data.</span></figcaption></figure></div>
 </div></section>
 <section><div class="wrap"><div class="pn">
   <a href="group-membership.html"><small>← Previous project</small><b>Group Membership</b></a>
@@ -75,11 +76,16 @@
   <span>No trackers, no cookies.</span>
   <span class="byline"><a href="https://mohamedkmahdy.com/" target="_blank" rel="noopener noreferrer">mohamedkmahdy.com</a><span aria-hidden="true">·</span><a href="https://bimplusai.com/" target="_blank" rel="noopener noreferrer">bimplusai.com</a></span>
 </div></footer>
-<script>(function(){var r=document.documentElement,t=document.getElementById('tt'),s=null;
-try{s=localStorage.getItem('theme')}catch(e){}
-if(s)r.setAttribute('data-theme',s);
-t.addEventListener('click',function(){var c=r.getAttribute('data-theme');
-if(!c)c='light';
-var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
-try{localStorage.setItem('theme',n)}catch(e){}});})();</script>
+<script>(function(){
+var r=document.documentElement,t=document.getElementById('tt');
+function apply(dark){
+  r.setAttribute('data-theme',dark?'dark':'light');
+  t.setAttribute('aria-pressed',String(dark));
+  t.title=dark?'Switch to light mode':'Switch to dark mode';
+}
+apply(r.getAttribute('data-theme')==='dark');
+t.addEventListener('click',function(){
+  apply(r.getAttribute('data-theme')!=='dark');
+  try{localStorage.setItem('theme',r.getAttribute('data-theme'))}catch(e){}
+});})();</script>
 </body></html>

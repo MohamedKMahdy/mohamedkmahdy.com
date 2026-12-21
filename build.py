@@ -1084,13 +1084,18 @@ with open(os.path.join(SITE, "assets", "workflow.html"), encoding="utf-8") as gr
 
 CSS_VER = None  # set from the CSS content before writing
 
-JS_THEME = """(function(){var r=document.documentElement,t=document.getElementById('tt'),s=null;
-try{s=localStorage.getItem('theme')}catch(e){}
-if(s)r.setAttribute('data-theme',s);
-t.addEventListener('click',function(){var c=r.getAttribute('data-theme');
-if(!c)c='light';
-var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
-try{localStorage.setItem('theme',n)}catch(e){}});})();"""
+JS_THEME = """(function(){
+var r=document.documentElement,t=document.getElementById('tt');
+function apply(dark){
+  r.setAttribute('data-theme',dark?'dark':'light');
+  t.setAttribute('aria-pressed',String(dark));
+  t.title=dark?'Switch to light mode':'Switch to dark mode';
+}
+apply(r.getAttribute('data-theme')==='dark');
+t.addEventListener('click',function(){
+  apply(r.getAttribute('data-theme')!=='dark');
+  try{localStorage.setItem('theme',r.getAttribute('data-theme'))}catch(e){}
+});})();"""
 
 def head(title, desc, root, url, og="og-image.png", index=True, extra=""):
     # Search engines get one address per page: the form Cloudflare Pages serves (no ".html", home page with "/").
@@ -1105,6 +1110,7 @@ def head(title, desc, root, url, og="og-image.png", index=True, extra=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<script>try{{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 <meta name="description" content="{desc}">
 {CANON}<meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -1130,7 +1136,7 @@ def head(title, desc, root, url, og="og-image.png", index=True, extra=""):
     <a href="{root}index.html#about">About</a>
     <a class="cta" href="{root}index.html#contact">Contact</a>
   </nav>
-  <button id="tt" type="button" aria-label="Switch between light and dark theme">◐</button>
+  <button id="tt" type="button" aria-label="Dark mode">◐</button>
 </div></header>
 """
 
@@ -1165,10 +1171,19 @@ def contact(root):
   <span class="byline"><a href="https://mohamedkmahdy.com/" target="_blank" rel="noopener noreferrer">mohamedkmahdy.com</a><span aria-hidden="true">·</span><a href="https://bimplusai.com/" target="_blank" rel="noopener noreferrer">bimplusai.com</a></span>
 </div></footer>"""
 
+def image_url(src):
+    """Use one URL per screenshot revision for cards, gallery images and full-size links."""
+    if not src.startswith("img/"):
+        return src
+    with open(os.path.join(SITE, src), "rb") as f:
+        revision = hashlib.sha256(f.read()).hexdigest()[:12]
+    return f"{src}?v={revision}"
+
+
 # The card picture: the project's `thumb` if it has one, else its first screenshot, else its title.
 def thumb_for(p):
     src = p.get('thumb') or next((s for kind, s, *_ in p['media'] if kind in ('img', 'imgn')), None)
-    return f'<img src="{src}" alt="" loading="lazy">' if src else f'<div class="glyph"><b>{p["title"]}</b></div>'
+    return f'<img src="{image_url(src)}" alt="" loading="lazy">' if src else f'<div class="glyph"><b>{p["title"]}</b></div>'
 
 # ---------------------------------------------------------------- index
 def build_index():
@@ -1325,12 +1340,9 @@ def build_og(p):
         bold(10)
     except Exception:
         return False
-    W, H, CHARCOAL = 1200, 630, (9, 9, 11)
-    im = Image.new("RGB", (W, H), CHARCOAL)
-    grid = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(grid)
-    for r in range(420, 0, -6):  # soft blue glow top right
-        g.ellipse([W - 260 - r, -140 - r, W - 260 + r, -140 + r], fill=(255, 255, 255, max(0, int(2 * (1 - r / 420) ** 1.5 * 10))))
-    im.paste(grid, (0, 0), grid)
+    W, H = 1200, 630
+    base, ink, soft, accent = "#F7F7F5", "#242928", "#505755", "#385D70"
+    im = Image.new("RGB", (W, H), base)
     d = ImageDraw.Draw(im)
     shot = p.get('thumb') or next((src for kind, src, *_ in p['media'] if kind in ('img', 'imgn')), None)
     tw = 470 if shot else 1000
@@ -1347,45 +1359,32 @@ def build_og(p):
         return out
 
     x, y = 64, 64
-    d.text((x, y), "MOHAMED K. MAHDY", font=mono(19), fill=(161, 161, 170)); y += 52
+    d.text((x, y), "MOHAMED K. MAHDY", font=mono(19), fill=accent); y += 52
     title = html.unescape(p['title'])
-    for size in (64, 56, 48):
+    for size in (64, 56, 48, 42, 36):
         tl = wrap(title, bold(size), tw, 3)
         # smaller type when the title needs three lines or one word (e.g. Revit-Transmitter) is wider than the column
-        if (len(tl) <= 2 and max(d.textlength(l, font=bold(size)) for l in tl) <= tw) or size == 48: break
+        if (len(tl) <= 2 and max(d.textlength(l, font=bold(size)) for l in tl) <= tw) or size == 36: break
     for line in tl:
-        d.text((x, y), line, font=bold(size), fill="white"); y += int(size * 1.12)
+        d.text((x, y), line, font=bold(size), fill=ink); y += int(size * 1.12)
     y += 10
-    d.text((x, y), html.unescape(p['tag']).upper(), font=mono(19), fill=(212, 212, 216)); y += 48
+    d.text((x, y), html.unescape(p['tag']).upper(), font=mono(19), fill=accent); y += 48
     for line in wrap(html.unescape(p['card']), sans(26), tw, 6 if shot else 4):
-        d.text((x, y), line, font=sans(26), fill=(228, 228, 231)); y += 37
-    d.text((x, H - 64), DOMAIN, font=mono(18), fill=(212, 212, 216))
+        d.text((x, y), line, font=sans(26), fill=soft); y += 37
+    d.text((x, H - 64), DOMAIN, font=mono(18), fill=accent)
 
     if shot:
         bx, by, bw, bh = 576, 56, 568, 518
-        src = Image.open(os.path.join(SITE, shot)).convert("RGB")
-        if p.get('thumb'):
-            # A card picture is shown whole: trimmed to its windows plus a margin, then centred on its own background.
-            from PIL import ImageChops
-            bg = src.getpixel((2, 2))
-            ink = ImageChops.difference(src, Image.new("RGB", src.size, bg)).convert("L").point(lambda v: 255 if v > 12 else 0)
-            l, t, r, b = ink.getbbox() or (0, 0, src.width, src.height)
-            src = src.crop((max(0, l - 24), max(0, t - 24), min(src.width, r + 24), min(src.height, b + 24)))
-            scale = min(bw / src.width, bh / src.height)
-            src = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
-            box = Image.new("RGB", (bw, bh), bg)
-            box.paste(src, ((bw - src.width) // 2, (bh - src.height) // 2))
-            src = box
-        else:
-            scale = max(bw / src.width, bh / src.height)
-            src = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
-            src = src.crop((0, 0, bw, bh))
-        shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(shadow).rounded_rectangle([bx + 6, by + 10, bx + bw + 6, by + bh + 10], 16, fill=(0, 0, 0, 70))
-        im.paste(shadow, (0, 0), shadow)
-        mask = Image.new("L", (bw, bh), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, bw - 1, bh - 1], 14, fill=255)
-        im.paste(src, (bx, by), mask)
-        d.rounded_rectangle([bx, by, bx + bw - 1, by + bh - 1], 14, outline=(255, 255, 255), width=2)
+        with Image.open(os.path.join(SITE, shot)) as original:
+            rgba = original.convert("RGBA")
+            src = Image.new("RGB", rgba.size, "white")
+            src.paste(rgba, mask=rgba.getchannel("A"))
+        # Keep the entire interface visible even on narrow or very wide screenshots.
+        src.thumbnail((bw, bh), Image.LANCZOS)
+        bx += (bw - src.width) // 2
+        by += (bh - src.height) // 2
+        im.paste(src, (bx, by))
+        d.rectangle([bx, by, bx + src.width - 1, by + src.height - 1], outline="#DDDFDB")
     os.makedirs(os.path.join(SITE, 'og'), exist_ok=True)
     im.save(os.path.join(SITE, 'og', p['slug'] + '.png'), optimize=True)
     return True
@@ -1408,7 +1407,8 @@ def build_project(i, p):
             if kind == 'video':
                 el, cls = f'<video src="../{src}" controls muted playsinline preload="metadata"></video>', ''
             else:
-                el = f'<a href="../{src}" target="_blank" rel="noopener"><img src="../{src}" alt="{cap}" loading="lazy"></a>'
+                url = image_url(src)
+                el = f'<a href="../{url}" target="_blank" rel="noopener"><img src="../{url}" alt="{cap}" loading="lazy"></a>'
                 cls = ' class="narrow"' if kind == 'imgn' else ''
             items += f'<figure{cls}>{el}<figcaption><b>{cap}</b>{f"<span>{note}</span>" if note else ""}</figcaption></figure>'
         gal = f"""<section><div class="wrap">

@@ -271,7 +271,7 @@ padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;list-st
   font-weight: 100 900;
   font-display: swap;
 }
-/* Mahdy UI v0.2.2 • embedded for offline use */
+/* Mahdy UI v0.3.0 • embedded for offline use */
 :root {
   color-scheme: light;
   --md-base: #F7F7F5;
@@ -285,10 +285,28 @@ padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;list-st
   --md-edge: #A3AAA6;
   --md-tint: #E9EFF1;
   --md-accent: #385D70;
-  --md-illustration: #df4b32;
+  --md-illustration: #385D70;
   --md-sky: #C6D3D7;
   --md-warning: #8A4F15;
   --md-danger: #AC3D32;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --md-base: #181C1D;
+  --md-panel: #202628;
+  --md-raised: #2B3336;
+  --md-ink: #F1F4F3;
+  --md-inverse: #181C1D;
+  --md-soft: #BFCACD;
+  --md-quiet: #A6B4B8;
+  --md-line: #394549;
+  --md-edge: #758A91;
+  --md-tint: #2B3E48;
+  --md-accent: #A9C9D8;
+  --md-illustration: #A9C9D8;
+  --md-sky: #45616D;
+  --md-warning: #F1C586;
+  --md-danger: #FFAFA6;
 }
 
 :root {
@@ -301,11 +319,11 @@ padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;list-st
   --r: 10px; --r-sm: 6px; --maxw: 1200px;
 }
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #1c201f; --bg-alt: #232726; --card: #2a302e; --line: #424945;
-  --line-strong: #71848d; --fg: #f0f1ef; --fg-soft: #d3dfe4; --fg-faint: #abc0cb;
-  --accent: var(--md-sky); --on-accent: var(--md-ink); --accent-hi: var(--md-sky);
-  --accent-soft: #314857; --warm: var(--md-sky);
+  --bg: var(--md-base); --bg-alt: var(--md-raised); --card: var(--md-panel);
+  --line: var(--md-line); --line-strong: var(--md-edge);
+  --fg: var(--md-ink); --fg-soft: var(--md-soft); --fg-faint: var(--md-quiet);
+  --accent: var(--md-accent); --on-accent: var(--md-inverse);
+  --accent-soft: var(--md-tint); --accent-hi: var(--md-accent); --warm: var(--md-accent);
 }
 body { font-variant-numeric: tabular-nums; }
 .nav { background: var(--card); border-bottom: 1px solid var(--line); }
@@ -323,7 +341,7 @@ body { font-variant-numeric: tabular-nums; }
   background: var(--bg);
 }
 [data-theme="dark"] :is(.band,.contact) {
-  background: linear-gradient(110deg, var(--bg-alt), #2b302d);
+  background: linear-gradient(110deg, var(--card), var(--bg));
 }
 .hero::before {
   content: ""; position: absolute; inset: 0;
@@ -459,7 +477,7 @@ footer .byline a:is(:hover, :focus-visible) {
     display: grid; place-items: center; padding: clamp(14px, 2vw, 28px); background: var(--bg);
     aspect-ratio: 1.73; overflow: hidden; border-radius: 6px;
   }
-  .inspection img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  .inspection img { background: white; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
   .inspection .entry-screen { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 }
 @media (max-width: 799px) {
@@ -475,3 +493,6 @@ footer .byline a:is(:hover, :focus-visible) {
   .flow text:nth-of-type(4), .flow text:nth-of-type(5) { transform: translateX(-6px); }
   .flow text:nth-of-type(2) { transform: translateX(-5px); }
 }
+
+/* Standalone WPF captures can include transparent backgrounds. */
+.gallery img, .entry-screen img { background: #fff; }

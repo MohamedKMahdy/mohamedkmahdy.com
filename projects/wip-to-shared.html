@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WIP to Shared | Mohamed K. Mahdy</title>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta name="description" content="A web app that copies published Revit cloud models from the WIP folders to the Shared folders of an Autodesk Docs project, per discipline.">
 <link rel="canonical" href="https://mohamedkmahdy.com/projects/wip-to-shared">
 <meta property="og:title" content="WIP to Shared | Mohamed K. Mahdy">
@@ -11,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohamedkmahdy.com/projects/wip-to-shared">
 <meta property="og:site_name" content="Mohamed K. Mahdy">
-<meta property="og:image" content="https://mohamedkmahdy.com/og/wip-to-shared.png?v=84bb0735">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/wip-to-shared.png?v=38a58ed0">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mohamedkmahdy.com/og/wip-to-shared.png?v=84bb0735">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/wip-to-shared.png?v=38a58ed0">
 <link rel="icon" type="image/svg+xml" href="../assets/portfolio.svg">
 <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=13305397">
+<link rel="stylesheet" href="../style.css?v=b22e9efb">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +31,7 @@
     <a href="../index.html#about">About</a>
     <a class="cta" href="../index.html#contact">Contact</a>
   </nav>
-  <button id="tt" type="button" aria-label="Switch between light and dark theme">◐</button>
+  <button id="tt" type="button" aria-label="Dark mode">◐</button>
 </div></header>
 
 <main id="main">
@@ -54,7 +55,7 @@
 </div></section>
 <section><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demonstrations</h2></div>
-  <div class="gallery"><figure><a href="../img/wip-to-shared.png" target="_blank" rel="noopener"><img src="../img/wip-to-shared.png" alt="Folder mappings" loading="lazy"></a><figcaption><b>Folder mappings</b><span>WIP folders mapped to Shared folders, with a proposal from the folder standard. Rendered with sample data.</span></figcaption></figure></div>
+  <div class="gallery"><figure><a href="../img/wip-to-shared.png?v=b283087dec8c" target="_blank" rel="noopener"><img src="../img/wip-to-shared.png?v=b283087dec8c" alt="Folder mappings" loading="lazy"></a><figcaption><b>Folder mappings</b><span>WIP folders mapped to Shared folders, with a proposal from the folder standard. Rendered with sample data.</span></figcaption></figure></div>
 </div></section>
 <section><div class="wrap"><div class="pn">
   <a href="clash-matrix.html"><small>← Previous project</small><b>Clash Matrix</b></a>
@@ -75,11 +76,16 @@
   <span>No trackers, no cookies.</span>
   <span class="byline"><a href="https://mohamedkmahdy.com/" target="_blank" rel="noopener noreferrer">mohamedkmahdy.com</a><span aria-hidden="true">·</span><a href="https://bimplusai.com/" target="_blank" rel="noopener noreferrer">bimplusai.com</a></span>
 </div></footer>
-<script>(function(){var r=document.documentElement,t=document.getElementById('tt'),s=null;
-try{s=localStorage.getItem('theme')}catch(e){}
-if(s)r.setAttribute('data-theme',s);
-t.addEventListener('click',function(){var c=r.getAttribute('data-theme');
-if(!c)c='light';
-var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
-try{localStorage.setItem('theme',n)}catch(e){}});})();</script>
+<script>(function(){
+var r=document.documentElement,t=document.getElementById('tt');
+function apply(dark){
+  r.setAttribute('data-theme',dark?'dark':'light');
+  t.setAttribute('aria-pressed',String(dark));
+  t.title=dark?'Switch to light mode':'Switch to dark mode';
+}
+apply(r.getAttribute('data-theme')==='dark');
+t.addEventListener('click',function(){
+  apply(r.getAttribute('data-theme')!=='dark');
+  try{localStorage.setItem('theme',r.getAttribute('data-theme'))}catch(e){}
+});})();</script>
 </body></html>

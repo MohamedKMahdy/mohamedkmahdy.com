@@ -4,38 +4,25 @@
   @page { size: 1200px 630px; margin: 0; }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1200px;height:630px;overflow:hidden}
-  body{
-    background:#09090b; color:#fff;
-    background-image:radial-gradient(760px 420px at 88% -12%,rgba(255,255,255,.08),transparent 62%);
-    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    display:flex; flex-direction:column; justify-content:center;
-    padding:0 78px; position:relative;
-  }
-  .grid{display:none}
-  .inner{position:relative}
-  .eyebrow{display:inline-block;font-size:20px;font-weight:500;color:#e4e4e7;background:rgba(255,255,255,.06);
-    border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 18px;margin-bottom:28px}
-  h1{font-size:78px; line-height:1.02; letter-spacing:-.035em; font-weight:700; margin-bottom:16px}
-  .role{font-size:28px;font-weight:500;color:#a1a1aa;margin-bottom:28px}
-  .rule{display:none}
-  .lede{font-size:29px; line-height:1.4; color:#e4e4e7; max-width:830px}
-  .stats{position:absolute; left:78px; right:78px; bottom:52px; display:flex; gap:56px}
-  .stat b{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
-  .stat span{font-size:16px;color:#a1a1aa}
+  @font-face { font-family:MahdyInter; src:url("assets/inter.woff2") }
+  body{background:linear-gradient(110deg,#fff,#F7F7F5);color:#242928;
+    font:24px/1.5 MahdyInter,Arial,sans-serif;display:flex;align-items:center;padding:0 74px}
+  .eyebrow,footer{font:18px Menlo,monospace;color:#385D70;letter-spacing:.04em}
+  h1{font-size:66px;line-height:1.04;font-weight:470;letter-spacing:-.06em;margin:40px 0 16px}
+  .role{font-size:28px;color:#505755;letter-spacing:-.03em}
+  .grid{margin-left:auto;display:grid;grid-template-columns:repeat(6,42px);gap:8px}
+  .grid i{height:42px;border-radius:5px;border:2px solid #DDDFDB}
+  .grid i:nth-child(-n+18){border-color:#385D70}
+  .grid i:nth-child(-n+14){background:#C6D3D7;border-color:transparent}
+  .grid i:nth-child(5n+4):nth-child(-n+14){background:#385D70}
+  footer{position:absolute;bottom:50px;left:74px}
 </style></head>
 <body>
-  <div class="grid"></div>
-  <div class="inner">
-    <p class="eyebrow">Munich, Germany</p>
+  <div>
+    <p class="eyebrow">MUNICH, GERMANY</p>
     <h1>Mohamed K. Mahdy</h1>
     <p class="role">BIM &amp; AI Solutions Architect</p>
-    <div class="rule"></div>
-    <p class="lede">Revit and Navisworks add-ins, batch automation, cloud integrations and AI tools on BIM data.</p>
   </div>
-  <div class="stats">
-    <div class="stat"><b>~30</b><span>Tools built</span></div>
-    <div class="stat"><b>6</b><span>Years in AEC</span></div>
-    <div class="stat"><b>3</b><span>Countries</span></div>
-    <div class="stat"><b>6</b><span>Organisations</span></div>
-  </div>
+  <div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <footer>mohamedkmahdy.com</footer>
 </body></html>

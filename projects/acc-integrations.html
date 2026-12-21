@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACC Backup | Mohamed K. Mahdy</title>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta name="description" content="Copies Autodesk Construction Cloud projects to a local drive every week, downloading only what has changed.">
 <link rel="canonical" href="https://mohamedkmahdy.com/projects/acc-integrations">
 <meta property="og:title" content="ACC Backup | Mohamed K. Mahdy">
@@ -11,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohamedkmahdy.com/projects/acc-integrations">
 <meta property="og:site_name" content="Mohamed K. Mahdy">
-<meta property="og:image" content="https://mohamedkmahdy.com/og/acc-integrations.png?v=6472b4a0">
+<meta property="og:image" content="https://mohamedkmahdy.com/og/acc-integrations.png?v=b8ed7f93">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mohamedkmahdy.com/og/acc-integrations.png?v=6472b4a0">
+<meta name="twitter:image" content="https://mohamedkmahdy.com/og/acc-integrations.png?v=b8ed7f93">
 <link rel="icon" type="image/svg+xml" href="../assets/portfolio.svg">
 <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=13305397">
+<link rel="stylesheet" href="../style.css?v=b22e9efb">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +31,7 @@
     <a href="../index.html#about">About</a>
     <a class="cta" href="../index.html#contact">Contact</a>
   </nav>
-  <button id="tt" type="button" aria-label="Switch between light and dark theme">◐</button>
+  <button id="tt" type="button" aria-label="Dark mode">◐</button>
 </div></header>
 
 <main id="main">
@@ -58,7 +59,7 @@
 </div></section>
 <section><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Screenshots and demonstrations</h2></div>
-  <div class="gallery"><figure><a href="../img/acc-backup-projects.png" target="_blank" rel="noopener"><img src="../img/acc-backup-projects.png" alt="Projects and weekly schedule" loading="lazy"></a><figcaption><b>Projects and weekly schedule</b><span>Sample data.</span></figcaption></figure><figure><a href="../img/acc-backup-folders.png" target="_blank" rel="noopener"><img src="../img/acc-backup-folders.png" alt="Folder selection" loading="lazy"></a><figcaption><b>Folder selection</b></figcaption></figure><figure><a href="../img/acc-backup-running.png" target="_blank" rel="noopener"><img src="../img/acc-backup-running.png" alt="A backup running" loading="lazy"></a><figcaption><b>A backup running</b></figcaption></figure><figure><a href="../img/acc-backup-first-run.png" target="_blank" rel="noopener"><img src="../img/acc-backup-first-run.png" alt="First start" loading="lazy"></a><figcaption><b>First start</b></figcaption></figure><figure class="narrow"><a href="../img/acc-backup-settings.png" target="_blank" rel="noopener"><img src="../img/acc-backup-settings.png" alt="Settings" loading="lazy"></a><figcaption><b>Settings</b></figcaption></figure></div>
+  <div class="gallery"><figure><a href="../img/acc-backup-projects.png?v=029319541756" target="_blank" rel="noopener"><img src="../img/acc-backup-projects.png?v=029319541756" alt="Projects and weekly schedule" loading="lazy"></a><figcaption><b>Projects and weekly schedule</b><span>Sample data.</span></figcaption></figure><figure><a href="../img/acc-backup-folders.png?v=0974e6692357" target="_blank" rel="noopener"><img src="../img/acc-backup-folders.png?v=0974e6692357" alt="Folder selection" loading="lazy"></a><figcaption><b>Folder selection</b></figcaption></figure><figure><a href="../img/acc-backup-running.png?v=8f019dafb173" target="_blank" rel="noopener"><img src="../img/acc-backup-running.png?v=8f019dafb173" alt="A backup running" loading="lazy"></a><figcaption><b>A backup running</b></figcaption></figure><figure><a href="../img/acc-backup-first-run.png?v=e564f8bb306f" target="_blank" rel="noopener"><img src="../img/acc-backup-first-run.png?v=e564f8bb306f" alt="First start" loading="lazy"></a><figcaption><b>First start</b></figcaption></figure><figure class="narrow"><a href="../img/acc-backup-settings.png?v=3000ec1a987d" target="_blank" rel="noopener"><img src="../img/acc-backup-settings.png?v=3000ec1a987d" alt="Settings" loading="lazy"></a><figcaption><b>Settings</b></figcaption></figure></div>
 </div></section>
 <section><div class="wrap"><div class="pn">
   <a href="revit-transmitter.html"><small>← Previous project</small><b>Revit-Transmitter</b></a>
@@ -79,11 +80,16 @@
   <span>No trackers, no cookies.</span>
   <span class="byline"><a href="https://mohamedkmahdy.com/" target="_blank" rel="noopener noreferrer">mohamedkmahdy.com</a><span aria-hidden="true">·</span><a href="https://bimplusai.com/" target="_blank" rel="noopener noreferrer">bimplusai.com</a></span>
 </div></footer>
-<script>(function(){var r=document.documentElement,t=document.getElementById('tt'),s=null;
-try{s=localStorage.getItem('theme')}catch(e){}
-if(s)r.setAttribute('data-theme',s);
-t.addEventListener('click',function(){var c=r.getAttribute('data-theme');
-if(!c)c='light';
-var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);
-try{localStorage.setItem('theme',n)}catch(e){}});})();</script>
+<script>(function(){
+var r=document.documentElement,t=document.getElementById('tt');
+function apply(dark){
+  r.setAttribute('data-theme',dark?'dark':'light');
+  t.setAttribute('aria-pressed',String(dark));
+  t.title=dark?'Switch to light mode':'Switch to dark mode';
+}
+apply(r.getAttribute('data-theme')==='dark');
+t.addEventListener('click',function(){
+  apply(r.getAttribute('data-theme')!=='dark');
+  try{localStorage.setItem('theme',r.getAttribute('data-theme'))}catch(e){}
+});})();</script>
 </body></html>
