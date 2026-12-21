@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="156" viewBox="0 0 120 78" class="product-figure" aria-hidden="true" aria-label="AskBIM">
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+    <path d="M11 12H71V24 M11 12V43H23V52L35 43H41 M19 21H53 M19 27H43 M19 33H32"/><path d="M48 30H109V59H97V68L85 59H48Z M56 40H88 M56 47H78"/><rect x="92" y="43" width="6" height="6" stroke="none" fill="var(--md-illustration)"/>
+  </g>
+</svg>

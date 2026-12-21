@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="156" viewBox="0 0 120 78" class="product-figure" aria-hidden="true" aria-label="BIM Project Health">
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+    <rect x="12" y="13" width="96" height="52"/><path d="M12 23H108 M18 18H26 M18 58H101" stroke="#939894"/><path d="M21 57V44" stroke="#939894" stroke-width="0.8"/><path d="M33 57V33" stroke="#939894" stroke-width="0.8"/><path d="M45 57V40" stroke="#939894" stroke-width="0.8"/><path d="M57 57V47" stroke="#939894" stroke-width="0.8"/><path d="M69 57V37" stroke="#939894" stroke-width="0.8"/><path d="M81 57V29" stroke="#939894" stroke-width="0.8"/><path d="M93 57V39" stroke="#939894" stroke-width="0.8"/><path d="M21 44L33 33L45 40L57 47L69 37L81 29L93 39"/><rect x="78" y="26" width="6" height="6" stroke="none" fill="var(--md-illustration)"/>
+  </g>
+</svg>
