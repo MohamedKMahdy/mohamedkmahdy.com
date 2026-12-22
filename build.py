@@ -129,7 +129,7 @@ dict(slug="speckle-llm", title="AskBIM", tag="Speckle · local AI", cats="ai clo
   hl="Runs on a <strong>local Llama model through Ollama</strong>. Reads native IFC files (IFC2X3, IFC4 and IFC4X3) and writes the findings of a check as BCF topics.",
   media=[]),
 
-dict(slug="boq-builder", thumb="img/boq-builder-tabs.jpg", title="BOQ Builder", tag="Revit · cost planning", cats="revit",
+dict(slug="boq-builder", thumb="img/boq-builder-preview.png", title="BOQ Builder", tag="Revit · cost planning", cats="revit",
   card="Turns the quantities in a Revit model into a priced bill of quantities and a cost plan, exported to Excel, PDF or the German GAEB tender format.",
   head="A priced bill of quantities and a cost plan from a Revit model.",
   stack=["C#", "Revit API 2022 to 2027", ".NET Framework 4.8 / .NET 8 / .NET 10", "ClosedXML", "PDFsharp", "GAEB DA XML 3.3", "xUnit"],
@@ -290,7 +290,6 @@ dict(slug="wip-to-shared", title="WIP to Shared", tag="Autodesk Docs · web app"
         "A preview lists the models with their versions and states before anything is copied. Copying runs on demand or on a schedule, weekly or every few hours, on the server, even when nobody is signed in.",
         "The app never deletes, renames or moves anything. It writes only into Shared folders that a person has confirmed once, and the stored Autodesk tokens are encrypted with AES-256."],
   result="",
-  thumb="img/wip-to-shared.png",
   media=[('img', 'img/wip-to-shared-jobs.png', 'Copy jobs in Autodesk Docs', ''),
    ('img', 'img/wip-to-shared-folders.png', 'Suggested WIP and Shared folder pairs', ''),
    ('img', 'img/wip-to-shared-preview.png', 'Model versions before copying', ''),
@@ -838,44 +837,16 @@ MEDIA = {'bim-batch': [('img',
                 'img/bim-batch-results.png',
                 'Results per model and task',
                 'Skipped models state why they were skipped; failures state what needs to be corrected.')],
- 'aps-raumbuch': [('img',
-                   'img/raumbuch-dashboard.jpg',
-                   'The room book dashboard',
-                   'One offline HTML file. Rendered from the real template with sample data.'),
-                  ('imgn',
-                   'img/raumbuch-panel.png',
-                   'The Revit add-in panel',
-                   'Model status, the three steps, export formats and settings.'),
-                  ('img',
-                   'img/raumbuch-excel.png',
-                   'Excel export',
-                   'Rooms with their furniture grouped under each room.'),
-                  ('img',
-                   'img/raumbuch-pdf-room.png',
-                   'PDF: one page per room',
-                   'General data, the room plan and the furniture list.'),
-                  ('img',
-                   'img/raumbuch-web-login.png',
-                   'Web app: sign in or open IFC',
-                   'Autodesk sign-in for ACC, or IFC files with no login.'),
-                  ('img',
-                   'img/raumbuch-web-ifc.png',
-                   'Web app: an IFC model',
-                   'The model, the plan panel and the room table side by side.'),
-                  ('img',
-                   'img/raumbuch-web-room.png',
-                   'Web app: a selected room',
-                   'Shown from above with its furniture.'),
-                  ('img',
-                   'img/raumbuch-web-settings.png',
-                   'Web app: settings',
-                   'Which room parameters and furniture categories go into the exports.'),
-                  ('img', 'img/raumbuch-web-project.png', 'Overview of the sample project', ''),
-                  ('img', 'img/raumbuch-web-rooms.png', 'Room register', ''),
-                  ('img', 'img/raumbuch-web-doors.png', 'Door register', ''),
-                  ('img', 'img/raumbuch-web-checks.png', 'Project data checks', ''),
-                  ('img', 'img/raumbuch-web-save.png', 'Saving the room book', ''),
-                  ('img', 'img/raumbuch-export-dialog.png', 'Export options in the Revit add-in', '')],
+ 'aps-raumbuch': [
+     ('img', 'img/raumbuch-web-room.png', 'A selected room and its furniture', 'The model, floor plan and room register show the same selection.'),
+     ('img', 'img/raumbuch-web-login.png', 'Opening a model', 'Sign in to Autodesk Construction Cloud or open an IFC file locally.'),
+     ('img', 'img/raumbuch-web-ifc.png', 'An IFC model in the browser', ''),
+     ('img', 'img/raumbuch-web-project.png', 'Overview of the sample project', ''),
+     ('img', 'img/raumbuch-web-settings.png', 'Room parameters and furniture categories', ''),
+     ('img', 'img/raumbuch-web-rooms.png', 'Room register', ''),
+     ('img', 'img/raumbuch-web-doors.png', 'Door register', ''),
+     ('img', 'img/raumbuch-web-checks.png', 'Project data checks', ''),
+     ('img', 'img/raumbuch-web-save.png', 'Saving the room book', '')],
  'clash-management': [('img', 'img/clash-organizer-zones.png', 'Zones', ''),
                       ('img', 'img/clash-organizer-transfer.png', 'Status transfer', ''),
                       ('img',
@@ -883,7 +854,7 @@ MEDIA = {'bim-batch': [('img',
                        'Results after grouping clashes by zone',
                        ''),
                       ('img', 'img/clash-organizer-cleanup.png', 'Clean up', ''),
-                      ('img', 'img/clash-organizer-logo.png', 'The Clash Organizer mark', '')],
+                      ('img', 'img/clash-organizer-ungrouped.png', 'Clash tests after ungrouping', '')],
  'clash-matrix': [('img', 'img/clash-matrix-editor.jpg', 'The matrix editor', ''),
                   ('img', 'img/clash-matrix-tests.jpg', 'The clash tests a rule set produces', ''),
                   ('img',
@@ -892,9 +863,9 @@ MEDIA = {'bim-batch': [('img',
                    'The exported HTML report for the example building includes both discipline and group '
                    'matrices.')],
  'speckle-llm': [('img',
-                  'img/askbim-ifc-check.png',
+                  'img/askbim-09-ifc-check.png',
                   'Checking door fire ratings in an IFC file',
-                  'Light terminal view of an actual AskBIM run on the sample tower. Two of the three doors '
+                  'Two of the three doors in the sample model '
                   'fail the rule and one BCF topic records both findings.'),
                  ('img', 'img/askbim-01-index.png', 'Indexing the 27 elements in Tower A', ''),
                  ('img',
@@ -914,12 +885,12 @@ MEDIA = {'bim-batch': [('img',
                   'img/askbim-06-ask.png',
                   'A question about one door in two languages',
                   'Recorded AI session using sample data.'),
+                 ('img', 'img/askbim-07-ifc-index.png', 'Indexing the local IFC file', ''),
                  ('img',
                   'img/askbim-08-ifc-query.png',
                   'Finding an unrated door by type and storey',
                   'Recorded AI session using sample data.'),
-                 ('img', 'img/askbim-10-bcf.png', 'Reading the exported BCF topic', ''),
-                 ('img', 'img/askbim-card.png', 'AskBIM wordmark and toolbar icon', '')],
+                 ('img', 'img/askbim-10-bcf.png', 'Reading the exported BCF topic', '')],
  'boq-builder': [('imgn', 'img/boq-builder-set-up.png', 'Quantity and cost settings', ''),
                  ('imgn', 'img/boq-builder-suggestions.png', 'Suggested classifications', ''),
                  ('imgn', 'img/boq-builder-what-is-measured.png', 'Measurement rules', ''),
@@ -946,13 +917,11 @@ MEDIA = {'bim-batch': [('img',
                         'img/family-validation-standards-problem.png',
                         'The rules editor refusing an invalid rule',
                         ''),
-                       ('img', 'img/family-validation-upload.png', 'Upload results', ''),
-                       ('img', 'img/family-validation-logo.png', 'The Family Validation mark', '')],
- 'cloud-revisions': [('img', 'img/cloud-revisions-dashboard.jpg', 'The revision cloud dashboard', ''),
-                     ('img', 'img/cloud-revisions-workbook.png', 'The Excel workbook', ''),
-                     ('imgn', 'img/cloud-revisions-model.png', 'Revision settings in the open model', ''),
-                     ('imgn', 'img/cloud-revisions-panel.png', 'The docked panel', ''),
-                     ('img', 'img/cloud-revisions-logo.png', 'The Cloud Revisions mark', '')],
+                       ('img', 'img/family-validation-ready.png', 'Choosing families for the Content Catalog', ''),
+                       ('img', 'img/family-validation-upload.png', 'Upload results', '')],
+ 'cloud-revisions': [
+     ('img', 'img/cloud-revisions-dashboard.png', 'The revision cloud dashboard', ''),
+     ('img', 'img/cloud-revisions-workbook.png', 'The exported Excel workbook', '')],
  'bim-analytics': [('img',
                     'img/bimperf-overview.jpg',
                     'BIM Project Health overview',
@@ -965,7 +934,27 @@ MEDIA = {'bim-batch': [('img',
                     'Clashes by discipline pair and report date',
                     ''),
                    ('img', 'img/bimperf-account.jpg', 'Account and project activity', '')]}
+# Keep the tall Revit panels together and give wide dashboards their own space.
+GALLERY_SECTIONS = {
+    'aps-raumbuch': ('Web app', [
+        ('revit-panel', 'Revit add-in', [
+            ('imgn', 'img/raumbuch-model.png', 'The open Revit model', ''),
+            ('imgn', 'img/raumbuch-panel.png', 'Completed room book export', ''),
+            ('imgn', 'img/raumbuch-sync.png', 'Reviewing changes from the web app', ''),
+            ('imgn', 'img/raumbuch-export-dialog.png', 'Choosing export formats', '')]),
+        ('room-book-exports', 'Room book exports', [
+            ('img', 'img/raumbuch-dashboard.png', 'The offline room book dashboard', 'Sample rooms and furniture in the interactive HTML export.'),
+            ('img', 'img/raumbuch-excel.png', 'The Excel room book', 'Furniture appears under each room.'),
+            ('img', 'img/raumbuch-pdf-room.png', 'A room page from the PDF', 'A meeting room from Autodesk’s Golden Nugget sample model, with its plan and furniture list.')])]),
+    'cloud-revisions': ('Dashboard and workbook', [
+        ('revit-panel', 'Revit add-in', [
+            ('imgn', 'img/cloud-revisions-model.png', 'Revision settings in the open model', ''),
+            ('imgn', 'img/cloud-revisions-filter.png', 'When no clouds match the filter', ''),
+            ('imgn', 'img/cloud-revisions-panel.png', 'Opening the completed export', '')])]),
+}
 for _p in P:
+    if _p['slug'] in GALLERY_SECTIONS:
+        _p['gallery_title'], _p['extra_galleries'] = GALLERY_SECTIONS[_p['slug']]
     if _p['slug'] in MEDIA: _p['media'] = MEDIA[_p['slug']]
     _p['features'] = FEATURES.get(_p['slug'], [])
 ORDER = [s for _, _, slugs in PLATFORMS for s in slugs]
@@ -1722,8 +1711,9 @@ def project_figure(slug):
 
 def build_project(i, p):
     gal = ""
-    galleries = [('screenshots', p['title'] if p.get('extra_galleries') else 'Screenshots and demos', p['media'])] if p['media'] else []
     editions = p.get('extra_galleries', [])
+    first_title = p.get('gallery_title', p['title'] if editions else 'Screenshots and demos')
+    galleries = [('screenshots', first_title, p['media'])] if p['media'] else []
     for anchor, title, media in galleries + editions:
         items = ""
         for kind, src, cap, *rest in media:
