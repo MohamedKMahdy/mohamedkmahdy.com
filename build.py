@@ -358,7 +358,7 @@ P.extend([
                ('imgn', 'img/clear-height-measure.png', 'Clearance below ceilings and services', ''),
                ('imgn', 'img/clear-height-preview.png', 'Room parameters before the update', '')],
      'thumb': 'img/clear-height.png',
-     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+     'note': 'The panels show sample data rendered outside Revit.'},
     {'slug': 'coordinate-check',
      'title': 'Coordinate Check',
      'tag': 'Revit · model coordination',
@@ -375,7 +375,7 @@ P.extend([
                ('imgn', 'img/coordinate-check-links.png', 'Host and linked model coordinates', ''),
                ('imgn', 'img/coordinate-check-ifc.png', 'IFC coordinate checks', '')],
      'thumb': 'img/coordinate-check.png',
-     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+     'note': 'The panels show sample data rendered outside Revit.'},
     {'slug': 'opening-requests',
      'title': 'Opening Requests',
      'tag': 'Revit · building services',
@@ -392,7 +392,7 @@ P.extend([
                ('imgn', 'img/opening-requests-crossings.png', 'Service crossings and proposed openings', ''),
                ('imgn', 'img/opening-requests-review.png', 'Details of a requested opening', '')],
      'thumb': 'img/opening-requests.png',
-     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+     'note': 'The panels show sample data rendered outside Revit.'},
     {'slug': 'parameter-standard',
      'title': 'Parameter Standard',
      'tag': 'Revit · model data',
@@ -409,7 +409,7 @@ P.extend([
                ('imgn', 'img/parameter-standard-check.png', 'Shared parameter check', ''),
                ('imgn', 'img/parameter-standard-preview.png', 'Proposed corrections', '')],
      'thumb': 'img/parameter-standard.png',
-     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+     'note': 'The panels show sample data rendered outside Revit.'},
     {'slug': 'schema-link',
      'title': 'Schema Link',
      'tag': 'Revit · building services',
@@ -426,7 +426,7 @@ P.extend([
                ('imgn', 'img/schema-link-check.png', 'Matching 2D symbols to 3D elements', ''),
                ('imgn', 'img/schema-link-applied.png', 'Schematic update results', '')],
      'thumb': 'img/schema-link.png',
-     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+     'note': 'The panels show sample data rendered outside Revit.'},
     {'slug': 'view-sheet-standard',
      'title': 'View and Sheet Standard',
      'tag': 'Revit · documentation',
@@ -443,7 +443,7 @@ P.extend([
                ('imgn', 'img/view-sheet-standard-templates.png', 'View template checks', ''),
                ('imgn', 'img/view-sheet-standard-sheets.png', 'Proposed sheet changes', '')],
      'thumb': 'img/view-sheet-standard.png',
-     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+     'note': 'The panels show sample data rendered outside Revit.'},
     {'slug': 'workset-assistant',
      'title': 'Workset Assistant',
      'tag': 'Revit · worksharing',
@@ -460,7 +460,7 @@ P.extend([
                ('imgn', 'img/workset-assistant-moves.png', 'Reassignment results', ''),
                ('img', 'img/workset-assistant-rules.png', 'Workset rule editor', '')],
      'thumb': 'img/workset-assistant.png',
-     'note': 'Developed for Sweco. The panels show sample data rendered outside Revit.'},
+     'note': 'The panels show sample data rendered outside Revit.'},
     {'slug': 'sheet-bulk-export',
      'title': 'Sheet Bulk Export',
      'tag': 'Desktop · Revit sheets',
@@ -477,7 +477,7 @@ P.extend([
               'Batch</a>.'],
      'result': '',
      'media': SHEET_EXPORT,
-     'note': 'Developed for Sweco. These previews use sample data.'},
+     'note': 'These previews use sample data.'},
     {'slug': 'draftpraxis',
      'title': 'Draftpraxis',
      'tag': 'Revit · local AI',
@@ -1021,16 +1021,16 @@ def nice_date(iso):
     y, m, d = iso.split("-")
     return f"{int(d)} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(m)-1]} {y}"
 
-# Where I've worked: (when, employer, place, role, summary)
+# Where I've worked: (when, place, role, summary)
 JOBS = [
- ("2026 to now", "Sweco", "Munich", "BIM &amp; AI Solutions Architect", "Work on the department's AI roadmap: scoping the automation portfolio, planning the Microsoft Copilot Studio rollout and setting delivery milestones with leadership. Development of Revit tools and LLM agents through to internal release."),
- ("2025 to 2026", "Sweco", "Munich", "BIM &amp; AI Specialist (working student)", "Revit add-ins, LLM agents that search technical documentation, Power Automate and Power Apps for project workflows, and Power BI dashboards that show coordination status."),
- ("2024 to 2025", "Obermeyer", "Munich", "BIM Software Developer (working student)", "Scripts that automate model-checking rules in Desite MD, Power Automate flows that sort and name SharePoint files, and Power BI dashboards on model quality."),
- ("2023 to 2024", "Dewan Architects + Engineers", "Dubai, remote", "BIM Software Developer &amp; Data Analyst", "BIM software and data analysis for coordination, model quality and project reporting."),
- ("2022 to 2024", "Freelance", "Remote", "BIM Software Developer &amp; Data Analyst", "18 client projects: Revit automation, Dynamo scripts and Python data pipelines."),
- ("2023", "Solid Construction", "Cairo", "BIM Software Developer", "Revit add-ins and Dynamo scripts for structural modelling, quantities and finishes."),
- ("2021 to 2023", "Pinnacle Misr", "Cairo", "BIM Software Developer / Coordinator", "Revit plugins and Dynamo workflows on large projects, including the El Alamein Iconic Tower and Kitoko Ministerial City."),
- ("2020 to 2021", "X-Dimension", "Cairo", "BIM Architect", "BIM standards and templates, Dynamo scripts, and Scan-to-BIM (producing models of existing buildings from laser scans)."),
+ ("2026 to now", "Munich", "BIM &amp; AI Solutions Architect", "Work on the department's AI roadmap: scoping the automation portfolio, planning the Microsoft Copilot Studio rollout and setting delivery milestones with leadership. Development of Revit tools and LLM agents through to internal release."),
+ ("2025 to 2026", "Munich", "BIM &amp; AI Specialist (working student)", "Revit add-ins, LLM agents that search technical documentation, Power Automate and Power Apps for project workflows, and Power BI dashboards that show coordination status."),
+ ("2024 to 2025", "Munich", "BIM Software Developer (working student)", "Scripts that automate model-checking rules in Desite MD, Power Automate flows that sort and name SharePoint files, and Power BI dashboards on model quality."),
+ ("2023 to 2024", "Dubai, remote", "BIM Software Developer &amp; Data Analyst", "BIM software and data analysis for coordination, model quality and project reporting."),
+ ("2022 to 2024", "Remote", "BIM Software Developer &amp; Data Analyst (freelance)", "18 client projects: Revit automation, Dynamo scripts and Python data pipelines."),
+ ("2023", "Cairo", "BIM Software Developer", "Revit add-ins and Dynamo scripts for structural modelling, quantities and finishes."),
+ ("2021 to 2023", "Cairo", "BIM Software Developer / Coordinator", "Revit plugins and Dynamo workflows on large projects."),
+ ("2020 to 2021", "Cairo", "BIM Architect", "BIM standards and templates, Dynamo scripts, and Scan-to-BIM (producing models of existing buildings from laser scans)."),
 ]
 
 # Not shown on the site since 2026-11-15 (portfolio items only): WAYS, CAPS and PILLARS are kept for reference.
@@ -1418,8 +1418,7 @@ def person_ld():
          "mainEntity": {"@id": BASE + "/#person"}},
         {"@type": "Person", "@id": BASE + "/#person", "name": NAME, "url": BASE + "/",
          "image": BASE + "/img/headshot.jpg", "jobTitle": html.unescape(ROLE),
-         "worksFor": {"@type": "Organization", "name": "Sweco"},
-         "address": {"@type": "PostalAddress", "addressLocality": "Munich", "addressCountry": "DE"},
+          "address": {"@type": "PostalAddress", "addressLocality": "Munich", "addressCountry": "DE"},
          "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Technical University of Munich"},
                       {"@type": "CollegeOrUniversity", "name": "Alexandria University"}],
          "sameAs": [LINKEDIN, GITHUB]}]}
@@ -1536,10 +1535,10 @@ def build_index():
     also = "".join(f"<dt>{CAPS[c][0]}</dt><dd>{CAPS[c][2]}</dd>" for c in (4, 3))
 
     ways = "".join(f'<li><b>{t}</b><span>{b}</span></li>' for t, b in WAYS)
-    def job(when, org, place, role, summary):
+    def job(when, place, role, summary):
         return f"""
     <li><span class="when">{when}</span><div class="job">
-      <h3>{org} <small>· {place}</small></h3><p class="jrole">{role}</p><p>{summary}</p>
+      <h3>{role} <small>· {place}</small></h3><p>{summary}</p>
     </div></li>"""
     note_rows = "".join(f"""
     <a class="note" href="notes/{n['slug']}.html"><time datetime="{n['date']}">{nice_date(n['date'])}</time>
@@ -1559,14 +1558,14 @@ def build_index():
     older = "".join(job(*j) for j in JOBS[4:])
 
     return head(f"{NAME} | BIM &amp; AI Solutions Architect",
-                "Mohamed K. Mahdy is a BIM &amp; AI Solutions Architect at Sweco in Munich. Six years of software development for architecture and engineering: Revit and Navisworks add-ins, batch automation, cloud integrations and AI on BIM data.",
+                "Mohamed K. Mahdy is a BIM &amp; AI Solutions Architect in Munich. Six years of software development for architecture and engineering: Revit and Navisworks add-ins, batch automation, cloud integrations and AI on BIM data.",
                 "", BASE, "og-image.png?v=" + hashlib.sha1(open(os.path.join(SITE, "og-image.png"), "rb").read()).hexdigest()[:8],
                 extra=person_ld() + '<meta name="google-site-verification" content="Gh_Y4zDJrPsQuyGixeHalLNtRG6ToXv2HcZ_dXotk8M">\n') + f"""
 <main id="main">
 <div class="hero band"><div class="wrap">
 <div class="grid">
   <div>
-    <p class="hello"><b aria-hidden="true"></b>Sweco · Munich, Germany</p>
+    <p class="hello"><b aria-hidden="true"></b>Munich, Germany</p>
     <h1>{NAME}</h1>
     <p class="role">{ROLE}</p>
     <p class="lede">I build Revit and Navisworks plugins, desktop apps and AI tools for engineering teams. My work spans six years in Egypt, the UAE and Germany.</p>
