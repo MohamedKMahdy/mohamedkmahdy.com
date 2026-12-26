@@ -1,59 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Mohamed K. Mahdy · Portfolio</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohamed K. Mahdy</title>
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="profile.css">
 <style>
-@font-face{font-family:Inter;src:url('assets/inter.woff2')}
-*{box-sizing:border-box;margin:0}
-body{background:linear-gradient(112deg,#fff 6%,#f7f7f5 88%);width:1200px;height:630px;position:relative;color:#242928;overflow:hidden;font-family:Inter,Arial,sans-serif}
-.name{position:absolute;left:77px;top:80px;font-size:32px;line-height:1.15;letter-spacing:-.043em;font-weight:515}
-h1{position:absolute;left:69px;top:217px;font-size:128px;letter-spacing:-.066em;line-height:1.03;font-weight:510}
-.sub{position:absolute;left:77px;top:371px;color:#505755;font-size:32px;line-height:1.2;font-weight:420;letter-spacing:-.038em}
-footer{display:flex;align-items:center;gap:14px;position:absolute;left:77px;bottom:79px;font-size:25px;line-height:1.2;letter-spacing:-.021em;font-weight:480;color:#385D70}
-svg{display:block;width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-footer svg{height:25px;width:25px;stroke-width:1.8}
-.atlas{position:absolute;top:80px;right:80px;display:grid;grid-template:repeat(6,70px)/repeat(6,70px);gap:10px}
-i{border:1.5px solid #d5dad9;border-radius:15px;display:grid;place-items:center;color:#384442;background:#fff}
-i.mist{color:#385d70;background:#e6edef;border-color:#e6edef}
-i.ink{color:white;background:#385d70;border-color:#385d70}
-</style></head>
+body { display: block; place-items: normal; position: relative; width: 1200px; height: 630px; min-height: 0; overflow: hidden; padding: 70px 82px; background: var(--md-panel); }
+.portrait { width: 128px; height: 128px; }
+h1 { margin: 56px 0 15px; font-size: 77px; }
+.role { font-size: 36px; }
+.place { font-size: 26px; }
+.place svg { width: 25px; height: 25px; }
+.place::before { height: 25px; }
+.address { position: absolute; bottom: 60px; font-size: 25px; color: var(--md-accent); letter-spacing: -.025em; }
+.art { position: absolute; width: 390px; right: 14px; top: 28px; }
+</style>
+</head>
 <body>
-<p class="name">Mohamed K. Mahdy</p>
-<h1>Portfolio</h1>
-<p class="sub">BIM &amp; AI Solutions Architect</p>
-<footer>mohamedkmahdy.com <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></footer>
-<div class="atlas" aria-hidden="true">
-  <i class="" style="grid-area:1/2" title="interior-finishes"><svg viewBox="0 0 24 24"><path d="M3 7L12 3L21 7V17L12 21L3 17Z M3 17L12 13L21 17 M12 3V13 M7 9V12"/></svg></i>
-  <i class="mist" style="grid-area:1/3" title="boq-builder"><svg viewBox="0 0 24 24"><path d="M5 3H15L19 7V21H5Z M8.5 8H12 M8.5 12H15.5 M8.5 16H10 M13 16H15.5"/></svg></i>
-  <i class="" style="grid-area:1/4" title="draftpraxis"><svg viewBox="0 0 24 24"><path d="M4 16L16 4Q18 2 20 4Q22 6 20 8L8 20L3 21Z M14 6L18 10 M13 20H21"/></svg></i>
-  <i class="" style="grid-area:1/5" title="mep-connect"><svg viewBox="0 0 24 24"><path d="M3 6H10V13H3 M14 11H21V18H14 M10 4V15 M14 9V20 M10 7L14 12 M10 12L14 17"/></svg></i>
-  <i class="" style="grid-area:2/1" title="clash-assist"><svg viewBox="0 0 24 24"><path d="M3 16H8 M16 16H21 M10 13H14V20H10Z M3 11H6C8 11 8 5 12 5C16 5 16 11 18 11H21"/></svg></i>
-  <i class="mist" style="grid-area:2/2" title="component-catalog"><svg viewBox="0 0 24 24"><path d="M3 3H10V10H3Z M3 14H10V21H3Z M14 3H21V10H14Z M14 17.5H21M17.5 14V21"/></svg></i>
-  <i class="ink" style="grid-area:2/3" title="value-harmonizer"><svg viewBox="0 0 24 24"><path d="M3 5H8 M3 12H10 M3 19H7 M12 5H14 M12 19H14 M14 9H21 M14 15H21"/></svg></i>
-  <i class="mist" style="grid-area:2/4" title="parameter-transfer"><svg viewBox="0 0 24 24"><path d="M3 4H11V10H3Z M13 14H21V20H13Z M6 13V17H10 M14 7H18V11 M15 9L18 12L21 9"/></svg></i>
-  <i class="" style="grid-area:2/5" title="group-membership"><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M3 15V21H9 M15 21H21V15 M7 9H12V14H7Z M12 11H17V16H12"/></svg></i>
-  <i class="mist" style="grid-area:2/6" title="legend-builder"><svg viewBox="0 0 24 24"><path d="M3 3H8V8H3Z M3 16H8V21H3Z M13 5.5H21 M13 18.5H21 M3 12H8M13 12H18"/></svg></i>
-  <i class="" style="grid-area:3/1" title="linked-callouts"><svg viewBox="0 0 24 24"><path d="M10 16H8A6 6 0 1 1 14 10 M14 8H16A6 6 0 1 1 10 14 M8 12H16"/></svg></i>
-  <i class="" style="grid-area:3/2" title="cloud-revisions"><svg viewBox="0 0 24 24"><path d="M8 18H6C1 18 1 10 5 10C4 6 9 2 13 5C17 3 21 7 19 11Q23 12 21 16 M10 20L15 11L20 20Z"/></svg></i>
-  <i class="mist" style="grid-area:3/3" title="family-validation"><svg viewBox="0 0 24 24"><path d="M3 21V3H19V7H8V12H12 M10 17L14 21L21 12"/></svg></i>
-  <i class="ink" style="grid-area:3/4" title="handover-cleanup"><svg viewBox="0 0 24 24"><path d="M4 3H14L19 8V11M4 3V21H11M14 3V8H19 M8 12H12 M13 17L16 20L21 14"/></svg></i>
-  <i class="" style="grid-area:3/5" title="clear-height"><svg viewBox="0 0 24 24"><path d="M3 3H21 M3 21H21 M14 3V9H20V3 M8 6V18 M5 9L8 6L11 9 M5 15L8 18L11 15"/></svg></i>
-  <i class="" style="grid-area:3/6" title="coordinate-check"><svg viewBox="0 0 24 24"><path d="M3 12H21M12 3V21M6 9A7 7 0 0 1 9 6 M15 6A7 7 0 0 1 18 9 M6 15A7 7 0 0 0 9 18 M15 18L17 20L22 15"/></svg></i>
-  <i class="" style="grid-area:4/1" title="opening-requests"><svg viewBox="0 0 24 24"><path d="M8 9V3H3V21H8V14 M16 9V3H21V21H16V14 M5 11.5H19 M12 8.5L15 11.5L12 14.5"/></svg></i>
-  <i class="mist" style="grid-area:4/2" title="parameter-standard"><svg viewBox="0 0 24 24"><path d="M3 4H21V10H3Z M3 14H9 M3 19H9 M9 4V10 M13 17L16 20L21 14"/></svg></i>
-  <i class="ink" style="grid-area:4/3" title="schema-link"><svg viewBox="0 0 24 24"><path d="M3 3H10V10H3Z M14 17.5A3.5 3.5 0 1 0 21 17.5A3.5 3.5 0 1 0 14 17.5 M10 6.5H17.5V11 M6.5 13V17.5H11"/></svg></i>
-  <i class="mist" style="grid-area:4/4" title="view-sheet-standard"><svg viewBox="0 0 24 24"><path d="M3 5H21V19H3Z M3 15H21 M15 15V19 M8 10L11 13L16 8"/></svg></i>
-  <i class="ink" style="grid-area:4/5" title="workset-assistant"><svg viewBox="0 0 24 24"><path d="M3 8L12 3L21 8L12 13Z M3 12L12 17L21 12 M3 16L12 21L21 16"/></svg></i>
-  <i class="" style="grid-area:4/6" title="acc-integrations"><svg viewBox="0 0 24 24"><path d="M6 17C0.6 17 0.6 9 6.1 9C7 1.5 17 1.4 18 9C23.5 9 23.5 17 18 17 M12 11V21 M8.5 17.5L12 21L15.5 17.5"/></svg></i>
-  <i class="mist" style="grid-area:5/1" title="bim-batch"><svg viewBox="0 0 24 24"><path d="M3 7L12 3L21 7L12 11Z M3 11L12 15L16 13 M3 15L12 19 M16 16L21 19L16 22Z"/></svg></i>
-  <i class="" style="grid-area:5/2" title="sheet-bulk-export"><svg viewBox="0 0 24 24"><path d="M6 3H20V10 M6 3V18H12 M3 7V21H11 M10 7H16 M15 15H22 M19 12L22 15L19 18"/></svg></i>
-  <i class="mist" style="grid-area:5/3" title="aps-raumbuch"><svg viewBox="0 0 24 24"><path d="M3 20V4H21V20Z M3 12H10V4 M13 16V13 M17 16V8"/></svg></i>
-  <i class="ink" style="grid-area:5/4" title="clash-matrix"><svg viewBox="0 0 24 24"><path d="M3 3H9V9H15V15H21V21H3Z M3 9H9V21 M3 15H15V21"/></svg></i>
-  <i class="mist" style="grid-area:5/5" title="wip-to-shared"><svg viewBox="0 0 24 24"><path d="M8 17H6C1 17 1 9 6 9C7 2 16 2 17 9Q22 9 21 14 M11 17H21 M18 14L21 17L18 20"/></svg></i>
-  <i class="" style="grid-area:5/6" title="bimplusai"><svg viewBox="0 0 24 24"><path d="M3 4H8V9H3Z M11 4H16V9H11Z M3 12H8V17H3Z M12 14H21 M16.5 9.5V18.5"/></svg></i>
-  <i class="" style="grid-area:6/2" title="clash-management"><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M3 15V21H9 M15 21H21V15 M7 12L12 7L17 12L12 17Z"/></svg></i>
-  <i class="" style="grid-area:6/3" title="speckle-llm"><svg viewBox="0 0 24 24"><path d="M3 4H17Q21 4 21 8V13Q21 17 17 17H10L5 21V17H3Z M7 10.5H7.2 M12 10.5H12.2 M17 10.5H17.2"/></svg></i>
-  <i class="mist" style="grid-area:6/4" title="speckle-viewer"><svg viewBox="0 0 24 24"><path d="M3 7L12 2.5L21 7L12 11.5Z M3 7V17L12 21.5V11.5 M21 7V12 M17 16L21 14V18.5L17 20.5Z"/></svg></i>
-  <i class="" style="grid-area:6/5" title="bim-analytics"><svg viewBox="0 0 24 24"><path d="M2 12H7L10 4L14 20L17 12H22"/></svg></i>
-</div>
-</body></html>
+  <img src="img/headshot.jpg" class="portrait" alt="Mohamed K. Mahdy">
+  <img class="art" src="assets/layers.svg" alt="">
+  <h1>Mohamed K. Mahdy</h1>
+  <div class="meta">
+    <p class="role">BIM &amp; AI Solutions Architect</p>
+    <p class="place"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Munich, Germany</p>
+  </div>
+  <p class="address">mohamedkmahdy.com</p>
+</body>
+</html>

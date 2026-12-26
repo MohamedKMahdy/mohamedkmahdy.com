@@ -1,4 +1,4 @@
-/* Profile. The font and Mahdy UI colors are shared with the project pages. */
+/* Personal card. Colors and type come from the Mahdy UI tokens. */
 :root {
   --drawing: #557787;
   --shadow: 0 12px 36px -16px #23272012, 0 1px 3px #23272005;
@@ -10,14 +10,15 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   padding: 28px 32px 18px;
-  padding-top: max(24px, 50svh - 372px);
+  display: grid;
+  place-items: center;
   color: var(--md-ink);
   background: var(--md-base);
   font: 16px/1.45 MahdyInter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
 }
-main { width: min(100%, 844px); margin-inline: auto; }
+main { width: min(100%, 804px); margin-inline: auto; }
 article {
   position: relative;
   isolation: isolate;
@@ -27,7 +28,7 @@ article {
   box-shadow: var(--shadow);
   padding: 46px 56px 0;
 }
-button, a, summary { touch-action: manipulation; cursor: pointer; color: inherit; }
+button, a { touch-action: manipulation; cursor: pointer; color: inherit; }
 a { text-decoration: none; }
 button { border: 0; background: none; padding: 0; font: inherit; }
 :focus-visible { outline: 2px solid var(--md-accent); outline-offset: 3px; border-radius: 3px; }
@@ -51,43 +52,25 @@ p { margin: 0; }
 .place::before { content: ""; height: 15px; border-left: 1px solid var(--md-line); margin-right: 10px; }
 .place svg { width: 15px; height: 15px; }
 .bio { max-width: 60ch; color: var(--md-soft); line-height: 1.55; letter-spacing: -.013em; margin-top: 23px; text-wrap: pretty; }
-.projects { border-top: 1px solid var(--md-line); margin-top: 31px; padding-top: 24px; }
-h2 { font-size: 18px; line-height: 1.3; font-weight: 545; letter-spacing: -.036em; margin: 0 0 11px; }
-summary {
-  list-style: none; display: grid; align-items: center;
-  grid-template-columns: 24px 147px 1fr 18px; gap: 14px;
-  min-height: 53px; padding: 8px 0;
-}
-summary::-webkit-details-marker { display: none; }
-.mark { width: 23px; height: 23px; stroke-width: 1.45; }
-summary strong { font-weight: 525; font-size: 15.5px; line-height: 1.36; letter-spacing: -.022em; }
-.desc, .example p { font-size: 14.5px; line-height: 1.48; color: var(--md-soft); letter-spacing: -.011em; text-wrap: pretty; }
-.more { width: 16px; height: 16px; color: var(--md-quiet); justify-self: end; }
-summary:hover :is(strong, .mark, .more), details[open] :is(strong, .mark) { color: var(--md-accent); }
-details[open] .more path:last-child { display: none; }
-.example {
-  display: grid; grid-template-columns: 147px 1fr; gap: 14px; align-items: start;
-  margin: 0 32px 0 38px; padding: 9px 0 19px;
-}
-.example p { line-height: 1.55; }
-.example > svg { width: 124px; height: auto; color: var(--md-accent); }
-.example a {
-  display: inline-flex; gap: 6px; align-items: center; min-height: 37px;
-  color: var(--md-accent); font-size: 14px; font-weight: 515; margin-top: 3px;
-}
-.example a svg { width: 15px; height: 15px; }
-.example a:hover, nav a:hover span, .save:hover span { text-decoration: underline; text-underline-offset: 4px; }
-nav { display: flex; align-items: center; gap: 32px; border-top: 1px solid var(--md-line); margin-top: 19px; padding: 16px 0; }
+nav a:hover span, .save:hover span { text-decoration: underline; text-underline-offset: 4px; }
+nav { display: flex; align-items: center; gap: 32px; border-top: 1px solid var(--md-line); margin-top: 38px; padding: 21px 0; }
 nav a, .save {
   display: inline-flex; align-items: center; gap: 8px; min-height: 42px;
   font-size: 15px; font-weight: 488; letter-spacing: -.015em;
 }
 .x-profile { min-width: 36px; justify-content: center; margin-inline: -9px; }
 .x-profile svg { width: 17px; height: 17px; stroke: none; fill: currentColor; }
-nav a:last-child { margin-left: auto; }
-nav a:last-child svg:last-child { width: 15px; height: 15px; }
-.brand { font-weight: 590; letter-spacing: -.04em; }
-.brand b { color: var(--md-accent); font-weight: 525; }
+nav .portfolio {
+  margin-left: auto;
+  padding-inline: 16px;
+  min-height: 42px;
+  border-radius: 7px;
+  color: var(--md-base);
+  background: var(--md-ink);
+  white-space: nowrap;
+}
+.portfolio svg { width: 16px; height: 16px; }
+.portfolio:hover { background: var(--md-accent); color: var(--md-base); }
 footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding: 0 4px; color: var(--md-quiet); }
 .save { font-weight: 430; font-size: 13px; gap: 6px; }
 .save svg { height: 16px; width: 16px; }
@@ -102,52 +85,39 @@ footer { display: flex; justify-content: space-between; align-items: center; mar
   .role { font-size: 19px; }
   .place { font-size: 14px; }
   .place::before { margin-right: 7px; }
-  summary { grid-template-columns: 23px 139px 1fr 16px; gap: 12px; }
-  .example { grid-template-columns: 139px 1fr; margin-left: 35px; gap: 12px; }
-  nav { gap: 22px; }
+  nav { gap: 20px; }
 }
 @media (max-width: 730px) {
-  body { padding-top: 16px; }
   .meta { align-items: flex-start; flex-direction: column; gap: 9px; }
   .place::before { display: none; }
   .bio { margin-top: 19px; }
-  summary { grid-template-columns: 24px 1fr 18px; gap: 4px 12px; padding: 11px 0; }
-  .more { grid-area: 1 / 3; }
-  .desc { grid-column: 2 / 3; text-wrap: balance; }
-  .example { display: block; margin-inline: 36px 23px; padding: 4px 0 12px; }
-  .example > svg { display: none; }
 }
-@media (max-width: 640px) {
-  body { padding: 16px 14px 8px; }
+@media (max-width: 655px) {
+  body { padding: 18px 14px 8px; }
   main { max-width: 472px; }
-  article { padding: 28px 25px 0; border-radius: 12px; }
-  .portrait { width: 70px; height: 70px; }
+  article { padding: 30px 25px 0; border-radius: 12px; }
+  .portrait { width: 72px; height: 72px; }
   .engraving { top: 3px; right: 5px; width: min(42%, 137px); }
   h1 { font-size: clamp(26px, 8.15vw, 39px); margin: 29px 0 7px; letter-spacing: -.056em; }
   .role { font-size: clamp(16px, 4.6vw, 20px); }
   .place { font-size: 13px; }
   .bio { line-height: 1.52; font-size: 15px; }
-  .projects { margin-top: 24px; padding-top: 22px; }
-  h2 { font-size: 17px; margin-bottom: 6px; }
-  .mark { width: 21px; height: 21px; }
-  .desc, .example p { font-size: 14px; line-height: 1.42; }
-  nav { gap: 0; margin: 14px -8px 0; padding: 12px 0; }
+  nav { gap: 0; margin-top: 27px; padding: 18px 0; }
   nav a { min-height: 44px; font-size: 14px; }
-  nav a:not(:last-child) { justify-content: center; width: 42px; margin: 0; }
-  nav a:not(:last-child) svg { width: 19px; height: 19px; }
-  nav a:not(:last-child) span { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
-  nav a:last-child { gap: 5px; margin-right: 8px; }
-  nav a:last-child::before { content: ""; height: 16px; width: 1px; background: var(--md-line); margin-right: 11px; }
-  nav a:last-child svg:last-child { width: 13px; }
+  #contact a:not(.portfolio) { justify-content: center; width: 40px; margin: 0; }
+  #contact a:not(.portfolio):first-child { margin-left: -9px; }
+  #contact a:not(.portfolio) svg { width: 19px; height: 19px; }
+  #contact a:not(.portfolio) span { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
+  nav .portfolio { padding-inline: 12px; gap: 6px; }
   footer { margin-top: 5px; }
 }
 @media (max-width: 370px) {
   body { padding: 12px 9px 5px; }
   article { padding: 23px 17px 0; }
-  nav a:not(:last-child) { width: 38px; }
-  nav a:last-child::before { margin-right: 5px; }
-  nav a:last-child { font-size: 13px; gap: 4px; }
-  nav a:last-child svg:last-child { display: none; }
-  summary { column-gap: 9px; }
-  .example { margin-left: 33px; }
+  #contact a:not(.portfolio) { width: 36px; }
+  nav .portfolio { font-size: 13px; padding-inline: 10px; }
+}
+@media (max-width: 312px) {
+  nav { flex-wrap: wrap; }
+  nav .portfolio { width: 100%; justify-content: center; }
 }
