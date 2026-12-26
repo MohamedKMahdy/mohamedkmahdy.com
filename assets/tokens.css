@@ -4,7 +4,7 @@
   font-weight: 100 900;
   font-display: swap;
 }
-/* Mahdy UI v0.3.0 • embedded for offline use */
+/* BIMplusAI UI (1984b72ca5) • embedded for offline use */
 :root {
   color-scheme: light;
   --md-base: #F7F7F5;
@@ -40,4 +40,13 @@
   --md-sky: #45616D;
   --md-warning: #F1C586;
   --md-danger: #FFAFA6;
+}
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme] {
+    --md-soft: color-mix(in srgb, var(--md-ink) 90%, var(--md-panel));
+    --md-quiet: color-mix(in srgb, var(--md-ink) 82%, var(--md-panel));
+    --md-edge: color-mix(in srgb, var(--md-ink) 70%, var(--md-panel));
+    --md-line: color-mix(in srgb, var(--md-ink) 50%, var(--md-panel));
+  }
 }

@@ -4,7 +4,7 @@
   font-weight: 100 900;
   font-display: swap;
 }
-/* Mahdy UI v0.3.0 • embedded for offline use */
+/* BIMplusAI UI (1984b72ca5) • embedded for offline use */
 :root {
   color-scheme: light;
   --md-base: #F7F7F5;
@@ -41,8 +41,17 @@
   --md-warning: #F1C586;
   --md-danger: #FFAFA6;
 }
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme] {
+    --md-soft: color-mix(in srgb, var(--md-ink) 90%, var(--md-panel));
+    --md-quiet: color-mix(in srgb, var(--md-ink) 82%, var(--md-panel));
+    --md-edge: color-mix(in srgb, var(--md-ink) 70%, var(--md-panel));
+    --md-line: color-mix(in srgb, var(--md-ink) 50%, var(--md-panel));
+  }
+}
 
-/* Personal card. Colors and type come from the Mahdy UI tokens. */
+/* Personal card. Colors and type come from the BIMplusAI UI tokens. */
 :root {
   --shadow: 0 12px 36px -16px #23272012, 0 1px 3px #23272005;
 }
@@ -163,3 +172,9 @@ footer { display: flex; justify-content: space-between; align-items: center; mar
   nav { flex-wrap: wrap; }
   nav .portfolio { width: 100%; justify-content: center; }
 }
+
+nav .portfolio:active, #tt:active { filter: brightness(.92); }
+@media (pointer: coarse) {
+  nav a, .save, #tt { min-height: 44px; }
+}
+@media (pointer: coarse) { #tt { min-width: 44px; } }
