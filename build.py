@@ -53,7 +53,7 @@ dict(slug="bim-batch", title="BIM Batch", tag="Revit 2023 to 2027 · batch", cat
   body=["<strong>BIM Batch</strong> is a desktop application with a companion add-in that runs inside Revit without a window. It performs seven tasks in a single pass: an Autodesk Model Checker run, IFC and NWC exports, PDF and DWG exports of the sheets, a model health report and a change report. It starts the appropriate installed version of Revit in the background, opens each model once, runs every selected task and closes the model without saving.",
         "Models are taken from four sources: selected models in Autodesk Construction Cloud (ACC), an entire ACC folder, a local or network folder, or a fixed list of files. Folders are read again at every run, so newly added models are included, and the results can be uploaded back to ACC.",
         "A model that has not changed since the last successful run is skipped. All output is written to a single folder, together with a history workbook for Excel and Power BI and an optional Teams message after each run.",
-        "Three single-task editions share the BIM Batch codebase. <strong>Bulk Model Checker</strong> runs model checks, while <strong>IFC Bulk Export</strong> and <strong>NWC Bulk Export</strong> handle exports. <a href='sheet-bulk-export.html'>Sheet Bulk Export</a> is a separate application for exporting sheets to PDF and DWG.",
+        "Three single-task editions share the BIM Batch codebase. <strong>Bulk Model Checker</strong> runs model checks, while <strong>IFC Bulk Export</strong> and <strong>NWC Bulk Export</strong> handle exports. The standalone <a href='#revit-nwc-batch-exporter'>Revit NWC Batch Exporter</a> schedules Navisworks exports from Autodesk Docs. <a href='sheet-bulk-export.html'>Sheet Bulk Export</a> is a separate application for exporting sheets to PDF and DWG.",
         "One codebase covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights."],
   result="",
   hl="<strong>One codebase</strong> covers Revit 2023 to 2027 and directs each model to an installed version of Revit that can open it. The interface is available in German and English, and installation is per user, without administrator rights.",
@@ -78,6 +78,13 @@ dict(slug="bim-batch", title="BIM Batch", tag="Revit 2023 to 2027 · batch", cat
        'The sample job uses shared coordinates so the exported models line up in Navisworks.'),
       ('img', 'img/nwc-bulk-export-settings.png', 'NWC view selection and element properties',
        'This job exports a 3D view whose name contains “Navisworks”. If no view matches, it exports the whole model. Both include element IDs and properties.'),
+  ]), ('revit-nwc-batch-exporter', 'Revit NWC Batch Exporter', [
+      ('img', 'img/revit-nwc-models.png', 'Cloud models selected for export', 'The standalone Revit NWC Batch Exporter reads models directly from Autodesk Docs. This sample job skips models that have not changed.'),
+      ('img', 'img/revit-nwc-upload.png', 'Export settings and upload destination', 'Choose a 3D view, set the coordinates and send the NWC files back to the project folder.'),
+      ('img', 'img/revit-nwc-folder.png', 'Choosing a folder in Autodesk Docs', ''),
+      ('img', 'img/revit-nwc-schedules.png', 'Weekly jobs in Windows Task Scheduler', ''),
+      ('img', 'img/revit-nwc-running.png', 'Export and upload progress by model', ''),
+      ('img', 'img/revit-nwc-results.png', 'Completed run with links to the output folder and log', ''),
   ]), ('sheet-bulk-export', 'Sheet Bulk Export', SHEET_EXPORT)],
   media=[]),  # screenshots in MEDIA below
 
