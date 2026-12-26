@@ -108,7 +108,7 @@ def build_index():
     </header>
     <div class="bio" id="about">
       <p>I build software and AI systems for architects and engineers. At Sweco, I help project teams plan their digital transformation and decide what to automate.</p>
-      <p>My research at the Technical University of Munich explored how AI can learn a designer’s Revit routines and automate their workflow.</p>
+      <p>My research at the Technical University of Munich explored how AI can learn a designer’s Revit workflow and automate it.</p>
       <p>I also run BIMplusAI, a free newsletter and project showcase. Explore the projects or share yours at <a href="{BIMPLUSAI}">{BIMPLUSAI.rstrip("/")}</a></p>
     </div>
     <nav id="contact" aria-label="Contact and work">
