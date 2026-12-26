@@ -1,47 +1,3 @@
-@font-face {
-  font-family: MahdyInter;
-  src: url("assets/inter.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-/* Mahdy UI v0.3.0 • embedded for offline use */
-:root {
-  color-scheme: light;
-  --md-base: #F7F7F5;
-  --md-panel: #FFFFFF;
-  --md-raised: #F0F1EF;
-  --md-ink: #242928;
-  --md-inverse: #FFFFFF;
-  --md-soft: #505755;
-  --md-quiet: #656C6A;
-  --md-line: #DDDFDB;
-  --md-edge: #A3AAA6;
-  --md-tint: #E9EFF1;
-  --md-accent: #385D70;
-  --md-illustration: #385D70;
-  --md-sky: #C6D3D7;
-  --md-warning: #8A4F15;
-  --md-danger: #AC3D32;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --md-base: #181C1D;
-  --md-panel: #202628;
-  --md-raised: #2B3336;
-  --md-ink: #F1F4F3;
-  --md-inverse: #181C1D;
-  --md-soft: #BFCACD;
-  --md-quiet: #A6B4B8;
-  --md-line: #394549;
-  --md-edge: #758A91;
-  --md-tint: #2B3E48;
-  --md-accent: #A9C9D8;
-  --md-illustration: #A9C9D8;
-  --md-sky: #45616D;
-  --md-warning: #F1C586;
-  --md-danger: #FFAFA6;
-}
-
 :root {
   --bg: var(--md-base); --bg-alt: var(--md-raised); --card: var(--md-panel);
   --line: var(--md-line); --line-strong: var(--md-edge);
@@ -166,7 +122,7 @@ footer .byline a:is(:hover, :focus-visible) {
 #work { padding-block: clamp(38px, 4vw, 64px) 72px; background: var(--card); }
 .index-heading, .platforms, .entry { display: flex; align-items: baseline; }
 .index-heading { justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.index-heading h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); font-weight: 470; }
+.index-heading h1 { margin: 0; font-size: clamp(25px, 3vw, 34px); font-weight: 470; }
 .index-heading > span, .platforms small {
   color: var(--fg-faint); font-size: 12px; font-variant-numeric: tabular-nums;
 }

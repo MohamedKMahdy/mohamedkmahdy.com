@@ -2,6 +2,7 @@
 """Static site generator for mohamedkmahdy.com (hosted on Cloudflare Pages, deployed on every push to main).
 Run: python3 build.py   (from the site/ directory)"""
 import os, re, html, hashlib, json, struct
+from pathlib import Path
 
 SITE = os.path.dirname(os.path.abspath(__file__))
 OUT_PROJ = os.path.join(SITE, 'projects')
@@ -14,6 +15,9 @@ DOMAIN = "mohamedkmahdy.com"  # written to CNAME; the repository is github.com/M
 EMAIL = "mohamedkmahdy@outlook.com"
 LINKEDIN = "https://www.linkedin.com/in/mohamedkmahdy/"
 GITHUB = "https://github.com/MohamedKMahdy"
+X_PROFILE = "https://x.com/mohamedkmahdy"
+BIMPLUSAI = "https://bimplusai.com/"
+VERIFICATION = '<meta name="google-site-verification" content="Gh_Y4zDJrPsQuyGixeHalLNtRG6ToXv2HcZ_dXotk8M">\n'
 
 # One primary platform per project. Hybrid workflows keep their secondary platform
 # in the project details. The order here also drives previous and next links.
@@ -523,14 +527,14 @@ P.extend([
                ('img', 'img/speckle-viewer-settings.png', 'Optional AI settings', '')]},
     {'slug': 'bimplusai',
      'title': 'BIMplusAI',
-     'tag': 'Web · community',
+     'tag': 'Web · portfolio',
      'cats': 'cloud',
-     'card': 'A community for BIM developers, currently under construction.',
-     'head': 'A place for people who build BIM tools.',
+     'card': 'A portfolio of BIM software and automation tools, currently under construction.',
+     'head': 'A portfolio of tools for engineering teams.',
      'stack': ['Next.js', 'TypeScript', 'Cloudflare'],
-     'body': ['I’m building <a href="https://bimplusai.com/">BIMplusAI</a> for developers who work with '
-              'building models. The public page introduces the community and provides a way to get in touch '
-              'while the platform is under construction.'],
+     'body': ['I’m building <a href="https://bimplusai.com/">BIMplusAI</a> to bring my Revit and Navisworks '
+              'plugins, desktop software and web apps together. The public site is still under construction. '
+              'Once it opens, visitors can browse by platform and sign in to explore project details and screenshots.'],
      'result': '',
      'media': [('img',
                 'img/bimplusai-desktop.png',
@@ -1354,11 +1358,14 @@ padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;list-st
 """
 
 # Bundle the light and dark themes for all routes. Keep project pages usable offline.
-with open(os.path.join(SITE, "assets", "mahdy.css"), encoding="utf-8") as theme:
-    CSS += theme.read()
-with open(os.path.join(SITE, "assets", "workflow.html"), encoding="utf-8") as graphic:
-    WORKFLOW = graphic.read()
+def asset(name):
+    return Path(SITE, "assets", name).read_text(encoding="utf-8")
 
+
+TOKENS = asset("tokens.css")
+CSS += TOKENS + "\n" + asset("mahdy.css")
+PROFILE_CSS = TOKENS + asset("profile.css")
+PROFILE_VER = hashlib.sha1(PROFILE_CSS.encode()).hexdigest()[:8]
 CSS_VER = None  # set from the CSS content before writing
 
 JS_THEME = """(function(){
@@ -1374,14 +1381,15 @@ t.addEventListener('click',function(){
   try{localStorage.setItem('theme',r.getAttribute('data-theme'))}catch(e){}
 });})();"""
 
-def head(title, desc, root, url, og="og-image.png", index=True, extra=""):
+def head(title, desc, root, url, og="og-image.png", index=True, extra="", profile=False):
     # Search engines get one address per page: the form Cloudflare Pages serves (no ".html", home page with "/").
     CANON = (f'<link rel="canonical" href="{url + "/" if url == BASE else url}">\n' if index
              else '<meta name="robots" content="noindex">\n')
     RSS_LINK = (f'<link rel="alternate" type="application/rss+xml" title="Notes by {NAME}" href="{BASE}/feed.xml">\n'
                 if PUBLISH_NOTES else "")
-    NOTES_NAV = f'    <a href="{root}index.html#notes">Notes</a>\n' if PUBLISH_NOTES else ""
-    return f"""<!doctype html>
+    NOTES_NAV = f'    <a href="{root}work.html#notes">Notes</a>\n' if PUBLISH_NOTES else ""
+    stylesheet = f"profile.css?v={PROFILE_VER}" if profile else f"style.css?v={CSS_VER}"
+    page = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1401,17 +1409,19 @@ def head(title, desc, root, url, og="og-image.png", index=True, extra=""):
 <meta name="twitter:image" content="{BASE}/{og}">
 <link rel="icon" type="image/svg+xml" href="{root}assets/portfolio.svg?v=031">
 <link rel="preload" href="{root}assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-{RSS_LINK}<link rel="stylesheet" href="{root}style.css?v={CSS_VER}">
+{RSS_LINK}<link rel="stylesheet" href="{root}{stylesheet}">
 {extra}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap">
+"""
+    if profile:
+        return page
+    return page + f"""<header class="nav"><div class="wrap">
   <a class="brand" href="{root}index.html"><span>{NAME}</span></a>
   <nav aria-label="Main">
-    <a href="{root}index.html#work">Work</a>
-{NOTES_NAV}    <a class="hide-sm" href="{root}index.html#experience">Experience</a>
-    <a href="{root}index.html#about">About</a>
-    <a class="cta" href="{root}index.html#contact">Contact</a>
+    <a href="{root}index.html">Profile</a>
+    <a href="{root}work.html">Work</a>
+{NOTES_NAV}    <a class="cta" href="{root}index.html#contact">Contact</a>
   </nav>
   <button id="tt" type="button" aria-label="Dark mode">◐</button>
 </div></header>
@@ -1428,7 +1438,7 @@ def person_ld():
           "address": {"@type": "PostalAddress", "addressLocality": "Munich", "addressCountry": "DE"},
          "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Technical University of Munich"},
                       {"@type": "CollegeOrUniversity", "name": "Alexandria University"}],
-         "sameAs": [LINKEDIN, GITHUB]}]}
+         "sameAs": [LINKEDIN, GITHUB, X_PROFILE]}]}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
 
 def contact(root):
@@ -1439,6 +1449,7 @@ def contact(root):
     <a class="btn primary" href="mailto:{EMAIL}">Email</a>
     <a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a class="btn" href="{GITHUB}" rel="noopener">GitHub</a>
+    <a class="btn" href="{X_PROFILE}" rel="noopener">X</a>
   </div>
 </div></div></section>
 <footer><div class="wrap">
@@ -1472,9 +1483,9 @@ PROJECT_ICONS = {
     'view-sheet-standard': 'M3 5H21V19H3Z M3 15H21 M15 15V19 M8 10L11 13L16 8',
     'workset-assistant': 'M3 8L12 3L21 8L12 13Z M3 12L12 17L21 12 M3 16L12 21L21 16',
     'sheet-bulk-export': 'M6 3H20V10 M6 3V18H12 M3 7V21H11 M10 7H16 M15 15H22 M19 12L22 15L19 18',
-    'draftpraxis': 'M4 16L16 4Q18 2 20 4Q22 6 20 8L8 20L3 21Z M14 6L18 10 M13 20H21',
+    "draftpraxis": "M4 20L6 13L16 3L21 8L11 18Z M6 13L11 18 M13 6L18 11 M15 21H21",
     'speckle-viewer': 'M3 7L12 2.5L21 7L12 11.5Z M3 7V17L12 21.5V11.5 M21 7V12 M17 16L21 14V18.5L17 20.5Z',
-    'bimplusai': 'M3 4H8V9H3Z M11 4H16V9H11Z M3 12H8V17H3Z M12 14H21 M16.5 9.5V18.5',
+    "bimplusai": "M3 8L12 3L16 5.2 M3 8V16L12 21L21 16V13 M3 8L12 13L16 10.8 M12 13V21 M19 4V10M16 7H22",
     "interior-finishes": "M3 7L12 3L21 7V17L12 21L3 17Z M3 17L12 13L21 17 M12 3V13 M7 9V12",
     "boq-builder": "M5 3H15L19 7V21H5Z M8.5 8H12 M8.5 12H15.5 M8.5 16H10 M13 16H15.5",
     "mep-connect": "M3 6H10V13H3 M14 11H21V18H14 M10 4V15 M14 9V20 M10 7L14 12 M10 12L14 17",
@@ -1499,7 +1510,113 @@ PROJECT_ICONS = {
 }
 
 
+# The public profile features four projects. The full platform index stays at /work.
+SELECTED = [
+    ("draftpraxis", "Local AI that learns how you draft in Revit.",
+     "Draftpraxis learns where you place door tags and how you set out dimensions. "
+     "It proposes the same steps on a new view and waits for your approval before changing the model. "
+     "Your drafting history stays on your computer."),
+    ("bim-batch", "Scheduled checks and exports across Revit models.",
+     "A weekly job opens each Revit model once, runs the checks and exports the files the team needs. "
+     "The original models close without saving, and the team gets a report of what changed."),
+    ("bim-analytics", "An offline dashboard for model checks, issues and clashes.",
+     "Compare model checks across projects, then open a single model to see what changed. "
+     "The dashboard also shows which disciplines clash most often and how many issues remain unresolved."),
+    ("bimplusai", "My portfolio of BIM software and automation tools.",
+     "I built BIMplusAI to help engineers find tools for the software they use, from Revit and Navisworks "
+     "to web browsers. The portfolio is currently under construction."),
+]
+
+
 def build_index():
+    by_slug = {p["slug"]: p for p in P}
+    rows = []
+    for slug, summary, example in SELECTED:
+        title = by_slug[slug]["title"]
+        rows.append(f"""    <details name="project" id="{slug}">
+      <summary>
+        <svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path d="{PROJECT_ICONS[slug]}"/></svg>
+        <strong>{title}</strong>
+        <span class="desc">{summary}</span>
+        <svg class="more" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20"/><path d="M12 4V20"/></svg>
+      </summary>
+      <div class="example">
+        {project_figure(slug)}
+        <div>
+          <p>{example}</p>
+          <a href="projects/{slug}.html" aria-label="View {title} project">View project
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M14 6L20 12L14 18"/></svg>
+          </a>
+        </div>
+      </div>
+    </details>""")
+
+    meta = person_ld() + VERIFICATION
+    description = (f"{NAME} is a {ROLE} in Munich. Explore Draftpraxis, BIM Batch, BIM Project Health "
+                   "and BIMplusAI, or get in touch.")
+    link_preview = "og-image.png?v=" + hashlib.sha1(Path(SITE, "og-image.png").read_bytes()).hexdigest()[:8]
+    page = head(f"{NAME} | {ROLE}", description, "", BASE, link_preview, extra=meta, profile=True)
+    platforms = [key for key, _, _ in PLATFORMS]
+    platforms.extend(["modelling", "model-data", "drawings", "clashes", "delivery", "cloud"])
+    return page + f"""
+<main id="main">
+  <article aria-labelledby="name">
+    {asset("layers.svg")}
+    <img class="portrait" src="{image_url('img/headshot.jpg')}" alt="{NAME}" width="82" height="82">
+    <h1 id="name">{NAME}</h1>
+    <div class="meta">
+      <p class="role">{ROLE}</p>
+      <p class="place"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Munich, Germany</p>
+    </div>
+    <p class="bio" id="about">I trained as an architectural engineer. Since 2020, I’ve built software for engineering teams in Cairo, Dubai and Munich.</p>
+    <section class="projects" id="work" aria-labelledby="selected">
+      <h2 id="selected">Selected projects</h2>
+{os.linesep.join(rows)}
+    </section>
+    <nav id="contact" aria-label="Contact and work">
+      <a href="mailto:{EMAIL}" title="{EMAIL}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.3" y="4.5" width="19.4" height="15" rx="3"/><path d="m3.3 6 7.1 5.6q1.6 1.3 3.2 0L20.7 6"/></svg><span>Email</span></a>
+      <a href="{LINKEDIN}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7.3 10.6v6.2M7.3 7.3v.05M11.5 16.8v-6.2M11.5 13.3a2.7 2.7 0 0 1 5.4 0v3.5" stroke-width="1.85"/></svg><span>LinkedIn</span></a>
+      <a href="{GITHUB}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.8 21.4c-4.1 1.3-4-1.6-5.7-2.6m11.8 3.1v-3.1c.1-1-.2-2-1-2.7 3.4-.4 6.9-1.5 6.9-7.1a5.3 5.3 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.5a13.6 13.6 0 0 0-6.6 0C6 1.1 4.8 1.5 4.8 1.5a5 5 0 0 0-.1 3.7A5.3 5.3 0 0 0 3.2 9c0 5.6 3.5 6.7 6.9 7.1a3.7 3.7 0 0 0-1.1 2.7v3.1"/></svg><span>GitHub</span></a>
+      <a class="x-profile" href="{X_PROFILE}" aria-label="X, @mohamedkmahdy" title="X · @mohamedkmahdy"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 2.2h5.94l5.48 7.24 6.24-7.24h2.08l-7.36 8.53L22.5 21.8h-5.96l-5.87-7.94-6.86 7.94H1.7l7.99-9.24Zm2.91 1.52 12.36 16.56h2.26L7.16 3.72Z"/></svg></a>
+      <a href="{BIMPLUSAI}" aria-label="BIMplusAI" title="BIMplusAI is under construction"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8L12 3L16 5.2 M3 8V16L12 21L21 16V13 M3 8L12 13L16 10.8 M12 13V21 M19 4V10M16 7H22"/></svg><span class="brand">BIM<b>plus</b>AI</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+  </article>
+  <footer>
+    <a class="save" download="Mohamed-K-Mahdy.vcf" href="Mohamed-K-Mahdy.vcf"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M19 6v6m-3-3h6"/></svg><span>Save contact</span></a>
+    <button id="tt" type="button" aria-label="Dark mode" title="Change theme"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+  </footer>
+</main>
+<script>
+{JS_THEME}
+// Keep links shared from the earlier homepage useful.
+function followProfileLink() {{
+  const key = location.hash.slice(1);
+  if ({json.dumps(platforms)}.includes(key)) {{
+    location.replace("work.html" + location.hash);
+  }} else if (key === "experience") {{
+    document.getElementById("about").scrollIntoView();
+  }} else {{
+    const project = document.getElementById(key);
+    if (project?.matches("details")) project.open = true;
+  }}
+}}
+followProfileLink();
+addEventListener("hashchange", followProfileLink);
+</script>
+</body></html>"""
+
+
+def contact_card():
+    lines = [
+        "BEGIN:VCARD", "VERSION:3.0", "N:Mahdy;Mohamed;K.;;", f"FN:{NAME}",
+        "TITLE:" + html.unescape(ROLE), f"EMAIL;TYPE=INTERNET:{EMAIL}",
+        f"URL:{BASE}/", f"URL:{LINKEDIN}", f"URL:{GITHUB}", f"URL:{X_PROFILE}", f"URL:{BIMPLUSAI}",
+        "ADR;TYPE=WORK:;;;Munich;;;Germany", "END:VCARD", "",
+    ]
+    return "\r\n".join(lines).encode("utf-8")
+
+
+def build_work():
     by_slug = {p["slug"]: p for p in P}
 
     def entry(slug):
@@ -1531,22 +1648,6 @@ def build_index():
                    for key, label, slugs in PLATFORMS)
     collections = "".join(platform(*args) for args in PLATFORMS)
 
-    def pillar(i, t, plain, ci, cats):
-        tools = [x.strip() for c in ci for x in re.split(r"\s·\s", CAPS[c][2])]
-        projs = [p for p in P if set(p['cats'].split()) & set(cats)]
-        links = " · ".join(f'<a href="projects/{p["slug"]}.html">{p["title"]}</a>' for p in projs)
-        return f"""<div class="pillar"><span class="num">0{i}</span><h3>{t}</h3><p>{plain}</p>
-      <ul aria-label="Tools">{"".join(f"<li>{x}</li>" for x in tools)}</ul>
-      <p class="see">Projects: {links}</p></div>"""
-    pillars = "".join(pillar(i, *x) for i, x in enumerate(PILLARS, 1))
-    also = "".join(f"<dt>{CAPS[c][0]}</dt><dd>{CAPS[c][2]}</dd>" for c in (4, 3))
-
-    ways = "".join(f'<li><b>{t}</b><span>{b}</span></li>' for t, b in WAYS)
-    def job(when, place, role, summary):
-        return f"""
-    <li><span class="when">{when}</span><div class="job">
-      <h3>{role} <small>· {place}</small></h3><p>{summary}</p>
-    </div></li>"""
     note_rows = "".join(f"""
     <a class="note" href="notes/{n['slug']}.html"><time datetime="{n['date']}">{nice_date(n['date'])}</time>
       <div><h3>{n['title']}</h3><p>{n['lead']}</p></div><span class="go">Read →</span></a>""" for n in NOTES)
@@ -1561,33 +1662,13 @@ def build_index():
 </div></section>
 
 """ if PUBLISH_NOTES else ""
-    recent = "".join(job(*j) for j in JOBS[:4])
-    older = "".join(job(*j) for j in JOBS[4:])
-
-    return head(f"{NAME} | BIM &amp; AI Solutions Architect",
-                "Mohamed K. Mahdy is a BIM &amp; AI Solutions Architect in Munich. Six years of software development for architecture and engineering: Revit and Navisworks add-ins, batch automation, cloud integrations and AI on BIM data.",
-                "", BASE, "og-image.png?v=" + hashlib.sha1(open(os.path.join(SITE, "og-image.png"), "rb").read()).hexdigest()[:8],
-                extra=person_ld() + '<meta name="google-site-verification" content="Gh_Y4zDJrPsQuyGixeHalLNtRG6ToXv2HcZ_dXotk8M">\n') + f"""
+    return head(f"Projects | {NAME}",
+                "Revit and Navisworks plugins, desktop apps, web tools and dashboards by Mohamed K. Mahdy.",
+                "", BASE + "/work") + f"""
 <main id="main">
-<div class="hero band"><div class="wrap">
-<div class="grid">
-  <div>
-    <p class="hello"><b aria-hidden="true"></b>Munich, Germany</p>
-    <h1>{NAME}</h1>
-    <p class="role">{ROLE}</p>
-    <p class="lede">I build Revit and Navisworks plugins, desktop apps and AI tools for engineering teams. My work spans six years in Egypt, the UAE and Germany.</p>
-    <div class="links">
-      <a class="btn primary" href="#work">Explore tools</a>
-      <a class="btn" href="#contact">Contact</a>
-    </div>
-  </div>
-  {WORKFLOW}
-</div>
-</div></div>
-
 <section id="work"><div class="wrap">
   <div class="index-heading">
-    <h2>Tools by platform</h2>
+    <h1>Tools by platform</h1>
     <span>{len(P)} projects</span>
   </div>
   <nav class="platforms" aria-label="Projects by platform">{jump}</nav>
@@ -1596,49 +1677,7 @@ def build_index():
   <script src="assets/catalogue.js" defer></script>
 </div></section>
 
-{notes_section}<section id="experience"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Experience</p>
-    <h2>Professional experience</h2>
-    <p>Six organisations and a freelance practice, in Cairo, Dubai and Munich.</p>
-  </div>
-  <ol class="timeline">{recent}</ol>
-  <details class="earlier"><summary>Earlier roles, 2020 to 2024</summary><ol class="timeline">{older}</ol></details>
-</div></section>
-
-<section id="about"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">About</p>
-    <h2>Background</h2>
-  </div>
-  <div class="about">
-  <div>
-    <img class="portrait" src="img/headshot.jpg" alt="Portrait of {NAME}" width="84" height="84" loading="lazy">
-    <p>Architectural engineer by training (B.Sc., Alexandria University). Since 2020 I have developed
-    software for architecture and engineering teams in Cairo, Dubai and Munich: Revit and Navisworks add-ins,
-    automated model-checking and export pipelines, cloud integrations, Power BI reporting and AI tools on
-    BIM data, alongside 18 freelance client projects.</p>
-    <p>M.Sc. in Information Technologies for the Built Environment from the Technical University of Munich,
-    completed in 2026. The programme covers semantic modelling and software engineering together with GIS,
-    spatial data mining, photogrammetry and remote sensing.</p>
-  </div>
-  <div class="side">
-  <div class="edu">
-    <h3>Education</h3>
-    <div><b>Technical University of Munich</b><span>M.Sc. Information Technologies for the Built Environment</span><em>2024 to 2026</em></div>
-    <div><b>Information Technology Institute</b><span>Intensive Code Camp: BIM Automation Development</span><em>2022 · Giza</em></div>
-    <div><b>Alexandria University</b><span>B.Sc. Architectural Engineering</span><em>2014 to 2020</em></div>
-    <div><b>Autodesk</b><span>Certified Professional, Revit Architecture</span><em>2020</em></div>
-  </div>
-  <div class="edu">
-    <h3>Languages</h3>
-    <div><b>Arabic</b><span>Native</span></div>
-    <div><b>English</b><span>Professional working (IELTS Academic 6.5)</span></div>
-    <div><b>German</b><span>Elementary (A2)</span></div>
-  </div>
-  </div>
-  </div>
-</div></section>
+{notes_section}
 </main>
 {contact("")}
 <script>{JS_THEME}</script>
@@ -1709,6 +1748,7 @@ def build_og(p):
 # ---------------------------------------------------------------- project page
 def project_figure(slug):
     names = {'acc-integrations': 'acc-backup', 'clash-management': 'clash-organizer', 'speckle-llm': 'askbim', 'bim-analytics': 'project-health', 'clash-matrix': 'clash-matrix', 'interior-finishes': 'interior-finishes', 'boq-builder': 'boq-builder'}
+    names.update({key: key for key in ("draftpraxis", "bim-batch", "bimplusai")})
     if slug not in names:
         return ""
     with open(os.path.join(SITE, "assets", "figures", names[slug] + ".svg"), encoding="utf-8") as file:
@@ -1776,7 +1816,7 @@ def build_project(i, p):
                 f"{BASE}/projects/{p['slug']}", og) + f"""
 <main id="main">
 <div class="band"><div class="wrap read">
-  <a class="crumb" href="../index.html#work">← All projects</a>
+  <a class="crumb" href="../work.html">← All projects</a>
   <div class="phead">
 {project_figure(p['slug'])}
     <span class="tag">{p['tag']}</span>
@@ -1814,7 +1854,7 @@ def build_note(n):
     return head(f"{n['title']} | {NAME}", html.escape(n['lead'], quote=True), "../", f"{BASE}/notes/{n['slug']}", og) + f"""
 <main id="main">
 <div class="band"><div class="wrap read">
-  <a class="crumb" href="../index.html#notes">← All notes</a>
+  <a class="crumb" href="../work.html#notes">← All notes</a>
   <div class="phead">
     <span class="tag">Note · <time datetime="{n['date']}">{nice_date(n['date'])}</time></span>
     <h1 style="font-size:clamp(30px,4.6vw,44px);line-height:1.12">{n['title']}</h1>
@@ -1840,7 +1880,7 @@ def build_404():
   <p class="sub">The address may have changed or may have been entered incorrectly.</p>
   <div class="links">
     <a class="btn primary" href="/">Return to the home page</a>
-    <a class="btn" href="/#work">View projects</a>
+    <a class="btn" href="/work">View projects</a>
   </div>
 </div></div>
 </main>
@@ -1876,7 +1916,10 @@ os.makedirs(OUT_PROJ, exist_ok=True)
 open(os.path.join(SITE, "CNAME"), "w").write(DOMAIN + "\n")
 CSS_VER = hashlib.sha1(CSS.encode()).hexdigest()[:8]
 open(os.path.join(SITE, 'style.css'), 'w').write(CSS)
-open(os.path.join(SITE, 'index.html'), 'w').write(build_index())
+Path(SITE, "profile.css").write_text(PROFILE_CSS, encoding="utf-8")
+Path(SITE, "index.html").write_text(build_index(), encoding="utf-8")
+Path(SITE, "work.html").write_text(build_work(), encoding="utf-8")
+Path(SITE, "Mohamed-K-Mahdy.vcf").write_bytes(contact_card())
 og_made = [build_og(p) for p in P]
 # preview images of pages that no longer exist (renamed or split projects)
 for f in (os.listdir(os.path.join(SITE, 'og')) if os.path.isdir(os.path.join(SITE, 'og')) else []):
@@ -1917,12 +1960,13 @@ open(os.path.join(SITE, '_redirects'), 'w').write("".join(
 # (the project's pages.dev address, and the page the preview image is rendered from).
 open(os.path.join(SITE, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{u}</loc></url>\n" for u in [BASE + "/"] + [f"{BASE}/projects/{p['slug']}" for p in P])
+    + "".join(f"  <url><loc>{u}</loc></url>\n" for u in [BASE + "/", BASE + "/work"] + [f"{BASE}/projects/{p['slug']}" for p in P])
     + '</urlset>\n')
 open(os.path.join(SITE, 'robots.txt'), 'w').write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 open(os.path.join(SITE, '_headers'), 'w').write(
-    "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\n/_og-source*\n  X-Robots-Tag: noindex\n")
-print(f"built: index.html, style.css, {len(P)} project pages, {len(NOTES) if PUBLISH_NOTES else 0} notes, {sum(og_made)} preview images")
+    "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\n/_og-source*\n  X-Robots-Tag: noindex\n\n"
+    "/Mohamed-K-Mahdy.vcf\n  Content-Type: text/vcard\n  X-Robots-Tag: noindex\n")
+print(f"built: index.html, work.html, profile.css, style.css, {len(P)} project pages, {len(NOTES) if PUBLISH_NOTES else 0} notes, {sum(og_made)} preview images")
 for p in P:
     n = len(p['media']) + sum(len(media) for _, _, media in p.get('extra_galleries', []))
     print(f"  projects/{p['slug']}.html  ({n} media)" if n else f"  projects/{p['slug']}.html")

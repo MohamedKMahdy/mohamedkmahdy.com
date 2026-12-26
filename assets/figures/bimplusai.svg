@@ -1,0 +1,5 @@
+<svg class="product-figure" xmlns="http://www.w3.org/2000/svg" width="240" height="156" viewBox="0 0 120 78" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+    <path d="M17 25L47 10L77 25V55L47 70L17 55Z M17 25L47 40L77 25 M47 40V70 M29 19L59 34V49L77 40 M29 19V49L47 58" stroke-width="1.15"/><path d="M88 25H108 M98 15V35 M77 46H98V40" stroke="#939894"/><rect x="95" y="22" width="6" height="6" stroke="none" fill="var(--md-illustration)"/>
+  </g>
+</svg>

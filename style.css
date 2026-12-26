@@ -446,7 +446,7 @@ footer .byline a:is(:hover, :focus-visible) {
 #work { padding-block: clamp(38px, 4vw, 64px) 72px; background: var(--card); }
 .index-heading, .platforms, .entry { display: flex; align-items: baseline; }
 .index-heading { justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.index-heading h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); font-weight: 470; }
+.index-heading h1 { margin: 0; font-size: clamp(25px, 3vw, 34px); font-weight: 470; }
 .index-heading > span, .platforms small {
   color: var(--fg-faint); font-size: 12px; font-variant-numeric: tabular-nums;
 }

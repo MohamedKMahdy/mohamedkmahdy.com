@@ -3,3 +3,7 @@ https://:project.pages.dev/*
 
 /_og-source*
   X-Robots-Tag: noindex
+
+/Mohamed-K-Mahdy.vcf
+  Content-Type: text/vcard
+  X-Robots-Tag: noindex

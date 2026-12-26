@@ -55,7 +55,7 @@ export async function onRequest({ request, next }) {
   if (project && pausedPlugins.has(project[1])) {
     return new Response(null, {
       status: 302,
-      headers: { Location: "/#revit", "Cache-Control": "no-store" },
+      headers: { Location: "/work#revit", "Cache-Control": "no-store" },
     });
   }
   if (retiredMedia.has(url.pathname)) {
