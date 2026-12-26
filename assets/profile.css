@@ -1,9 +1,8 @@
 /* Personal card. Colors and type come from the Mahdy UI tokens. */
 :root {
-  --drawing: #557787;
   --shadow: 0 12px 36px -16px #23272012, 0 1px 3px #23272005;
 }
-:root[data-theme="dark"] { --drawing: #9cbac7; --shadow: none; }
+:root[data-theme="dark"] { --shadow: none; }
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -18,15 +17,14 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
 }
-main { width: min(100%, 804px); margin-inline: auto; }
+main { width: min(100%, 760px); margin-inline: auto; }
 article {
   position: relative;
-  isolation: isolate;
   background: var(--md-panel);
   border: 1px solid var(--md-line);
   border-radius: 14px;
   box-shadow: var(--shadow);
-  padding: 46px 56px 0;
+  padding: 46px 50px 0;
 }
 button, a { touch-action: manipulation; cursor: pointer; color: inherit; }
 a { text-decoration: none; }
@@ -38,22 +36,18 @@ svg {
   stroke: currentColor; fill: none; stroke-width: 1.55;
   stroke-linecap: round; stroke-linejoin: round;
 }
-.portrait { display: block; width: 82px; height: 82px; border-radius: 50%; border: 1px solid var(--md-line); }
-.engraving {
-  position: absolute; z-index: -1; pointer-events: none;
-  right: 30px; top: 15px; width: 245px; height: auto;
-  color: var(--drawing); --wash: var(--md-panel);
-}
-h1 { font-size: clamp(35px, 5.25vw, 47px); line-height: 1.09; letter-spacing: -.061em; font-weight: 505; margin: 24px 0 7px; }
+.identity { display: flex; align-items: center; gap: 25px; }
+.portrait { display: block; flex-shrink: 0; width: 94px; height: 94px; border-radius: 50%; border: 1px solid var(--md-line); }
+h1 { font-size: clamp(35px, 5.25vw, 47px); line-height: 1.09; letter-spacing: -.061em; font-weight: 505; margin: 0 0 7px; }
 p { margin: 0; }
 .meta { display: flex; align-items: baseline; gap: 15px; }
 .role { font-size: 21px; letter-spacing: -.035em; font-weight: 412; color: var(--md-soft); }
 .place { display: flex; align-items: center; gap: 5px; font-size: 15px; color: var(--md-quiet); letter-spacing: -.012em; }
 .place::before { content: ""; height: 15px; border-left: 1px solid var(--md-line); margin-right: 10px; }
 .place svg { width: 15px; height: 15px; }
-.bio { max-width: 60ch; color: var(--md-soft); line-height: 1.55; letter-spacing: -.013em; margin-top: 23px; text-wrap: pretty; }
+.bio { max-width: 70ch; color: var(--md-soft); line-height: 1.55; letter-spacing: -.013em; margin-top: 28px; text-wrap: pretty; }
 nav a:hover span, .save:hover span { text-decoration: underline; text-underline-offset: 4px; }
-nav { display: flex; align-items: center; gap: 32px; border-top: 1px solid var(--md-line); margin-top: 38px; padding: 21px 0; }
+nav { display: flex; align-items: center; gap: 32px; border-top: 1px solid var(--md-line); margin-top: 32px; padding: 21px 0; }
 nav a, .save {
   display: inline-flex; align-items: center; gap: 8px; min-height: 42px;
   font-size: 15px; font-weight: 488; letter-spacing: -.015em;
@@ -80,7 +74,8 @@ footer { display: flex; justify-content: space-between; align-items: center; mar
 .skip:focus { top: 8px; left: 8px; background: var(--md-panel); padding: 8px; z-index: 1; }
 @media (max-width: 850px) {
   article { padding: 37px 38px 0; }
-  .engraving { width: 29%; right: 22px; top: 24px; }
+  .identity { gap: 20px; }
+  .portrait { width: 84px; height: 84px; }
   .meta { gap: 12px; }
   .role { font-size: 19px; }
   .place { font-size: 14px; }
@@ -96,8 +91,8 @@ footer { display: flex; justify-content: space-between; align-items: center; mar
   body { padding: 18px 14px 8px; }
   main { max-width: 472px; }
   article { padding: 30px 25px 0; border-radius: 12px; }
+  .identity { display: block; }
   .portrait { width: 72px; height: 72px; }
-  .engraving { top: 3px; right: 5px; width: min(42%, 137px); }
   h1 { font-size: clamp(26px, 8.15vw, 39px); margin: 29px 0 7px; letter-spacing: -.056em; }
   .role { font-size: clamp(16px, 4.6vw, 20px); }
   .place { font-size: 13px; }

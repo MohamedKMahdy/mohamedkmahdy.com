@@ -88,7 +88,7 @@ def build_index():
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@mohamedkmahdy">
 <meta name="twitter:image" content="{BASE}/{og}">
-<link rel="icon" type="image/svg+xml" href="assets/portfolio.svg?v=031">
+<link rel="icon" type="image/svg+xml" href="{versioned('assets/favicon.svg')}">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{versioned('profile.css')}">
 {person_ld()}{VERIFICATION}</head>
@@ -96,14 +96,17 @@ def build_index():
 <a class="skip" href="#main">Skip to content</a>
 <main id="main">
   <article aria-labelledby="name">
-    {asset("layers.svg")}
-    <img class="portrait" src="{versioned('img/headshot.jpg')}" alt="{NAME}" width="82" height="82">
-    <h1 id="name">{NAME}</h1>
-    <div class="meta">
-      <p class="role">{ROLE}</p>
-      <p class="place"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Munich, Germany</p>
-    </div>
-    <p class="bio" id="about">I trained as an architectural engineer. Since 2020, I’ve built software for engineering teams in Cairo, Dubai and Munich.</p>
+    <header class="identity">
+      <img class="portrait" src="{versioned('img/headshot.jpg')}" alt="{NAME}" width="82" height="82">
+      <div>
+        <h1 id="name">{NAME}</h1>
+        <div class="meta">
+          <p class="role">{ROLE}</p>
+          <p class="place"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Munich, Germany</p>
+        </div>
+      </div>
+    </header>
+    <p class="bio" id="about">I trained as an architectural engineer. I’ve built software for teams in Cairo, Dubai and Munich to automate model checks and project reporting.</p>
     <nav id="contact" aria-label="Contact and work">
       <a href="mailto:{EMAIL}" title="{EMAIL}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.3" y="4.5" width="19.4" height="15" rx="3"/><path d="m3.3 6 7.1 5.6q1.6 1.3 3.2 0L20.7 6"/></svg><span>Email</span></a>
       <a href="{LINKEDIN}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7.3 10.6v6.2M7.3 7.3v.05M11.5 16.8v-6.2M11.5 13.3a2.7 2.7 0 0 1 5.4 0v3.5" stroke-width="1.85"/></svg><span>LinkedIn</span></a>
