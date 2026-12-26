@@ -112,7 +112,7 @@ def build_index():
       <a href="{LINKEDIN}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7.3 10.6v6.2M7.3 7.3v.05M11.5 16.8v-6.2M11.5 13.3a2.7 2.7 0 0 1 5.4 0v3.5" stroke-width="1.85"/></svg><span>LinkedIn</span></a>
       <a href="{GITHUB}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.8 21.4c-4.1 1.3-4-1.6-5.7-2.6m11.8 3.1v-3.1c.1-1-.2-2-1-2.7 3.4-.4 6.9-1.5 6.9-7.1a5.3 5.3 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.5a13.6 13.6 0 0 0-6.6 0C6 1.1 4.8 1.5 4.8 1.5a5 5 0 0 0-.1 3.7A5.3 5.3 0 0 0 3.2 9c0 5.6 3.5 6.7 6.9 7.1a3.7 3.7 0 0 0-1.1 2.7v3.1"/></svg><span>GitHub</span></a>
       <a class="x-profile" href="{X_PROFILE}" aria-label="X, @mohamedkmahdy" title="X · @mohamedkmahdy"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 2.2h5.94l5.48 7.24 6.24-7.24h2.08l-7.36 8.53L22.5 21.8h-5.96l-5.87-7.94-6.86 7.94H1.7l7.99-9.24Zm2.91 1.52 12.36 16.56h2.26L7.16 3.72Z"/></svg></a>
-      <a class="portfolio" id="work" href="{BIMPLUSAI}" title="BIMplusAI · Under construction">
+      <a class="portfolio" id="work" href="{BIMPLUSAI}" title="BIMplusAI · Sign in to view projects">
         View portfolio
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg>
       </a>
