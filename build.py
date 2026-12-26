@@ -26,19 +26,6 @@ def versioned(name):
     return f"{name}?v={revision}"
 
 
-JS_THEME = """(function(){
-var r=document.documentElement,t=document.getElementById('tt');
-function apply(dark){
-  r.setAttribute('data-theme',dark?'dark':'light');
-  t.setAttribute('aria-pressed',String(dark));
-  t.title=dark?'Switch to light mode':'Switch to dark mode';
-}
-apply(r.getAttribute('data-theme')==='dark');
-t.addEventListener('click',function(){
-  apply(r.getAttribute('data-theme')!=='dark');
-  try{localStorage.setItem('theme',r.getAttribute('data-theme'))}catch(e){}
-});})();"""
-
 def person_ld():
     # Structured data (schema.org) for search engines: who the site belongs to. Facts only.
     data = {"@context": "https://schema.org", "@graph": [
@@ -73,7 +60,6 @@ def build_index():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{NAME} | {ROLE}</title>
-<script>try{{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{BASE}/">
 <meta property="og:title" content="{NAME} | {ROLE}">
@@ -124,11 +110,9 @@ def build_index():
   </article>
   <footer>
     <a class="save" download="Mohamed-K-Mahdy.vcf" href="Mohamed-K-Mahdy.vcf"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M19 6v6m-3-3h6"/></svg><span>Save contact</span></a>
-    <button id="tt" type="button" aria-label="Dark mode" title="Change theme"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
   </footer>
 </main>
 <script>
-{JS_THEME}
 // Redirect bookmarked platform sections from the former catalogue.
 function followPortfolioBookmark() {{
   const platforms = ["revit", "desktop", "web", "navisworks", "speckle", "power-bi", "modelling",
@@ -160,7 +144,6 @@ def build():
 <meta name="robots" content="noindex">
 <title>Page not found | {NAME}</title>
 <link rel="stylesheet" href="/{versioned('profile.css')}">
-<script>try{{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head>
 <body>
 <main><article>

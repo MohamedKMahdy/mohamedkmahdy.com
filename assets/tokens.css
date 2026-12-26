@@ -4,9 +4,9 @@
   font-weight: 100 900;
   font-display: swap;
 }
-/* BIMplusAI UI (1984b72ca5) • embedded for offline use */
+/* BIMplusAI UI 0.4.0 • embedded for offline use */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --md-base: #F7F7F5;
   --md-panel: #FFFFFF;
   --md-raised: #F0F1EF;
@@ -23,27 +23,8 @@
   --md-warning: #8A4F15;
   --md-danger: #AC3D32;
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --md-base: #181C1D;
-  --md-panel: #202628;
-  --md-raised: #2B3336;
-  --md-ink: #F1F4F3;
-  --md-inverse: #181C1D;
-  --md-soft: #BFCACD;
-  --md-quiet: #A6B4B8;
-  --md-line: #394549;
-  --md-edge: #758A91;
-  --md-tint: #2B3E48;
-  --md-accent: #A9C9D8;
-  --md-illustration: #A9C9D8;
-  --md-sky: #45616D;
-  --md-warning: #F1C586;
-  --md-danger: #FFAFA6;
-}
 @media (prefers-contrast: more) {
-  :root,
-  :root[data-theme] {
+  :root {
     --md-soft: color-mix(in srgb, var(--md-ink) 90%, var(--md-panel));
     --md-quiet: color-mix(in srgb, var(--md-ink) 82%, var(--md-panel));
     --md-edge: color-mix(in srgb, var(--md-ink) 70%, var(--md-panel));

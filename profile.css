@@ -4,9 +4,9 @@
   font-weight: 100 900;
   font-display: swap;
 }
-/* BIMplusAI UI (1984b72ca5) • embedded for offline use */
+/* BIMplusAI UI 0.4.0 • embedded for offline use */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --md-base: #F7F7F5;
   --md-panel: #FFFFFF;
   --md-raised: #F0F1EF;
@@ -23,27 +23,8 @@
   --md-warning: #8A4F15;
   --md-danger: #AC3D32;
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --md-base: #181C1D;
-  --md-panel: #202628;
-  --md-raised: #2B3336;
-  --md-ink: #F1F4F3;
-  --md-inverse: #181C1D;
-  --md-soft: #BFCACD;
-  --md-quiet: #A6B4B8;
-  --md-line: #394549;
-  --md-edge: #758A91;
-  --md-tint: #2B3E48;
-  --md-accent: #A9C9D8;
-  --md-illustration: #A9C9D8;
-  --md-sky: #45616D;
-  --md-warning: #F1C586;
-  --md-danger: #FFAFA6;
-}
 @media (prefers-contrast: more) {
-  :root,
-  :root[data-theme] {
+  :root {
     --md-soft: color-mix(in srgb, var(--md-ink) 90%, var(--md-panel));
     --md-quiet: color-mix(in srgb, var(--md-ink) 82%, var(--md-panel));
     --md-edge: color-mix(in srgb, var(--md-ink) 70%, var(--md-panel));
@@ -55,7 +36,6 @@
 :root {
   --shadow: 0 12px 36px -16px #23272012, 0 1px 3px #23272005;
 }
-:root[data-theme="dark"] { --shadow: none; }
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -79,11 +59,10 @@ article {
   box-shadow: var(--shadow);
   padding: 46px 50px 0;
 }
-button, a { touch-action: manipulation; cursor: pointer; color: inherit; }
+a { touch-action: manipulation; cursor: pointer; color: inherit; }
 a { text-decoration: none; }
-button { border: 0; background: none; padding: 0; font: inherit; }
 :focus-visible { outline: 2px solid var(--md-accent); outline-offset: 3px; border-radius: 3px; }
-a:hover, button:hover { color: var(--md-accent); }
+a:hover { color: var(--md-accent); }
 svg {
   width: 18px; height: 18px; flex-shrink: 0;
   stroke: currentColor; fill: none; stroke-width: 1.55;
@@ -124,8 +103,6 @@ nav .portfolio {
 footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding: 0 4px; color: var(--md-quiet); }
 .save { font-weight: 430; font-size: 13px; gap: 6px; }
 .save svg { height: 16px; width: 16px; }
-#tt { height: 42px; width: 42px; display: grid; place-items: center; margin-right: -10px; }
-#tt svg { height: 19px; width: 19px; }
 .skip { position: absolute; left: -10000px; }
 .skip:focus { top: 8px; left: 8px; background: var(--md-panel); padding: 8px; z-index: 1; }
 @media (max-width: 850px) {
@@ -173,8 +150,7 @@ footer { display: flex; justify-content: space-between; align-items: center; mar
   nav .portfolio { width: 100%; justify-content: center; }
 }
 
-nav .portfolio:active, #tt:active { filter: brightness(.92); }
+nav .portfolio:active { filter: brightness(.92); }
 @media (pointer: coarse) {
-  nav a, .save, #tt { min-height: 44px; }
+  nav a, .save { min-height: 44px; }
 }
-@media (pointer: coarse) { #tt { min-width: 44px; } }
