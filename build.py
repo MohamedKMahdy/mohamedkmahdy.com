@@ -106,7 +106,11 @@ def build_index():
         </div>
       </div>
     </header>
-    <p class="bio" id="about">I build software and AI systems for architects and engineers. I help teams plan their digital transformation, decide what to automate and bring new tools into everyday use.</p>
+    <div class="bio" id="about">
+      <p>I build software and AI systems for architects and engineers. At Sweco, I help project teams plan their digital transformation and decide what to automate.</p>
+      <p>My research at the Technical University of Munich explored how AI can learn a designer’s Revit routines and automate their workflow.</p>
+      <p>I also run BIMplusAI, a free newsletter and project archive. Explore the projects or share yours at <a href="{BIMPLUSAI}">{BIMPLUSAI.rstrip("/")}</a></p>
+    </div>
     <nav id="contact" aria-label="Contact and work">
       <a href="mailto:{EMAIL}" title="{EMAIL}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.3" y="4.5" width="19.4" height="15" rx="3"/><path d="m3.3 6 7.1 5.6q1.6 1.3 3.2 0L20.7 6"/></svg><span>Email</span></a>
       <a href="{LINKEDIN}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7.3 10.6v6.2M7.3 7.3v.05M11.5 16.8v-6.2M11.5 13.3a2.7 2.7 0 0 1 5.4 0v3.5" stroke-width="1.85"/></svg><span>LinkedIn</span></a>

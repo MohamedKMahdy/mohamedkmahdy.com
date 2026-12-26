@@ -46,6 +46,9 @@ p { margin: 0; }
 .place::before { content: ""; height: 15px; border-left: 1px solid var(--md-line); margin-right: 10px; }
 .place svg { width: 15px; height: 15px; }
 .bio { max-width: 70ch; color: var(--md-soft); line-height: 1.55; letter-spacing: -.013em; margin-top: 28px; text-wrap: pretty; }
+.bio p + p { margin-top: .8em; }
+.bio a { color: var(--md-accent); text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.bio a:hover { color: var(--md-ink); }
 nav a:hover span, .save:hover span { text-decoration: underline; text-underline-offset: 4px; }
 nav { display: flex; align-items: center; gap: 32px; border-top: 1px solid var(--md-line); margin-top: 32px; padding: 21px 0; }
 nav a, .save {
