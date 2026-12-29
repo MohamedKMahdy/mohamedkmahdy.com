@@ -18,7 +18,7 @@ GITHUB = "https://github.com/MohamedKMahdy"
 X_PROFILE = "https://x.com/mohamedkmahdy"
 BIMPLUSAI = "https://bimplusai.com/"
 # Add only a verified public ORCID and published bibliographic metadata.
-ORCID_URL = ""
+ORCID_URL = "https://orcid.org/0009-0001-8593-0017"
 PAPER = None  # When live, use a dict with title, doi and authors (in published order).
 VERIFICATION = '<meta name="google-site-verification" content="Gh_Y4zDJrPsQuyGixeHalLNtRG6ToXv2HcZ_dXotk8M">\n'
 
