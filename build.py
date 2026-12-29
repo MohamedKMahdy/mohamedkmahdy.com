@@ -115,6 +115,7 @@ def build_index():
   </article>
   <footer>
     <a class="save" download="Mohamed-K-Mahdy.vcf" href="Mohamed-K-Mahdy.vcf"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M19 6v6m-3-3h6"/></svg><span>Save contact</span></a>
+    <a class="save" rel="me" href="{X_PROFILE}" aria-label="X profile, @{HANDLE}"><span>@{HANDLE}</span></a>
   </footer>
 </main>
 <script>
