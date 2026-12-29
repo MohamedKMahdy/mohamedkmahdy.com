@@ -38,11 +38,15 @@ def person_ld():
          "alternateName": [HANDLE, "@" + HANDLE, "Mohamed K Mahdy", "Mohamed Mahdy", "Mahdy"],
          "givenName": "Mohamed", "familyName": "Mahdy",
          "mainEntityOfPage": {"@id": BASE + "/#profile"},
+         "description": "BIM & AI Solutions Architect in Munich who builds software for architects and engineers and publishes BIMplusAI.",
+         "knowsAbout": ["Building information modeling", "Revit automation", "Artificial intelligence", "Digital transformation"],
          "image": BASE + "/img/headshot.jpg", "jobTitle": html.unescape(ROLE),
           "address": {"@type": "PostalAddress", "addressLocality": "Munich", "addressCountry": "DE"},
          "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Technical University of Munich"},
                       {"@type": "CollegeOrUniversity", "name": "Alexandria University"}],
-         "sameAs": [LINKEDIN, GITHUB, X_PROFILE]}]}
+         "sameAs": [LINKEDIN, GITHUB, X_PROFILE]},
+        {"@type": "WebSite", "@id": BIMPLUSAI + "#website", "name": "BIMplusAI",
+         "url": BIMPLUSAI, "publisher": {"@id": BASE + "/#person"}}]}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
 
 def contact_card():
