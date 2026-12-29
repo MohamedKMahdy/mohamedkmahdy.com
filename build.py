@@ -3,6 +3,7 @@
 import hashlib
 import html
 import json
+import re
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
@@ -16,6 +17,9 @@ LINKEDIN = "https://www.linkedin.com/in/mohamedkmahdy/"
 GITHUB = "https://github.com/MohamedKMahdy"
 X_PROFILE = "https://x.com/mohamedkmahdy"
 BIMPLUSAI = "https://bimplusai.com/"
+# Add only a verified public ORCID and published bibliographic metadata.
+ORCID_URL = ""
+PAPER = None  # When live, use a dict with title, doi and authors (in published order).
 VERIFICATION = '<meta name="google-site-verification" content="Gh_Y4zDJrPsQuyGixeHalLNtRG6ToXv2HcZ_dXotk8M">\n'
 
 def asset(name):
@@ -25,6 +29,24 @@ def asset(name):
 def versioned(name):
     revision = hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:12]
     return f"{name}?v={revision}"
+
+
+def research_links():
+    links = []
+    if ORCID_URL:
+        if not re.fullmatch(r"https://orcid\.org/(?:[0-9]{4}-){3}[0-9]{3}[0-9X]", ORCID_URL):
+            raise ValueError("Check the ORCID URL")
+        links.append(f'<a href="{ORCID_URL}" rel="me">ORCID</a>')
+    if PAPER:
+        if not re.fullmatch(r"10\.[0-9]{4,9}/[^\s]+", PAPER["doi"]) or NAME not in PAPER["authors"]:
+            raise ValueError("Check the DOI and published author list")
+        links.append(f'<a href="{html.escape(doi_url())}">{html.escape(PAPER["title"])}</a>')
+    return ("<p>" + " · ".join(links) + "</p>") if links else ""
+
+
+def doi_url():
+    from urllib.parse import quote
+    return "https://doi.org/" + quote(PAPER["doi"], safe="/")
 
 
 def person_ld():
@@ -47,7 +69,16 @@ def person_ld():
          "sameAs": [LINKEDIN, GITHUB, X_PROFILE]},
         {"@type": "WebSite", "@id": BIMPLUSAI + "#website", "name": "BIMplusAI",
          "url": BIMPLUSAI, "publisher": {"@id": BASE + "/#person"}}]}
-    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
+    graph = data["@graph"]
+    person = next(item for item in graph if item["@type"] == "Person")
+    if ORCID_URL:
+        person["sameAs"].append(ORCID_URL)
+    if PAPER:
+        graph.append({"@type": "ScholarlyArticle", "@id": doi_url(), "url": doi_url(),
+                      "name": PAPER["title"], "identifier": PAPER["doi"],
+                      "author": [{"@id": person["@id"]} if name == NAME else
+                                 {"@type": "Person", "name": name} for name in PAPER["authors"]]})
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + '</script>\n'
 
 def contact_card():
     lines = [
@@ -104,8 +135,8 @@ def build_index():
     </header>
     <div class="bio" id="about">
       <p>I build software and AI systems for architects and engineers. At Sweco, I help project teams plan their digital transformation and decide what to automate.</p>
-      <p>My research at the Technical University of Munich explored how AI can learn a designer’s Revit workflow and automate it.</p>
-      <p>I also run BIMplusAI, a free newsletter and project showcase. Explore the projects or share yours at <a href="{BIMPLUSAI}">{BIMPLUSAI.rstrip("/")}</a></p>
+      <p>My research at the Technical University of Munich explored how AI can learn a designer’s Revit workflow and automate it.</p>{research_links()}
+      <p>I also run BIMplusAI, a free newsletter and project showcase. Read my <a href="{BIMPLUSAI}guides">BIM and AI guides</a>, explore the projects or share yours at <a href="{BIMPLUSAI}">{BIMPLUSAI.rstrip("/")}</a></p>
     </div>
     <nav id="contact" aria-label="Contact and work">
       <a href="mailto:{EMAIL}" title="{EMAIL}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.3" y="4.5" width="19.4" height="15" rx="3"/><path d="m3.3 6 7.1 5.6q1.6 1.3 3.2 0L20.7 6"/></svg><span>Email</span></a>
