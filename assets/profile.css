@@ -120,3 +120,21 @@ nav .portfolio:active { filter: brightness(.92); }
 @media (pointer: coarse) {
   nav a, .save { min-height: 44px; }
 }
+
+/* Keep mixed-script text and navigation readable in both directions. */
+.language:lang(ar) { font-size: 15px; }
+[dir="rtl"] :is(h1, .bio, .place, .save, nav a) { letter-spacing: normal; }
+[dir="rtl"] h1 { line-height: 1.35; }
+[dir="rtl"] .bio { line-height: 1.85; font-size: 17px; }
+[dir="rtl"] .place::before { margin: 0 0 0 8px; }
+[dir="rtl"] .portfolio { margin: 0 auto 0 0; }
+[dir="rtl"] .portfolio svg { transform: scaleX(-1); }
+footer { flex-wrap: wrap; column-gap: 8px; }
+@media (max-width: 655px) {
+  [dir="rtl"] #contact a:not(.portfolio):first-child { margin: 0 -9px 0 0; }
+  [dir="rtl"] .bio { font-size: 16px; }
+}
+@media (max-width: 370px) {
+  footer .save { font-size: 12px; }
+  footer { padding-inline: 0; column-gap: 4px; }
+}
