@@ -35,7 +35,7 @@ def person_ld():
         {"@type": "ProfilePage", "@id": BASE + "/#profile", "url": BASE + "/", "isPartOf": {"@id": BASE + "/#website"},
          "name": NAME + " | " + html.unescape(ROLE), "mainEntity": {"@id": BASE + "/#person"}},
         {"@type": "Person", "@id": BASE + "/#person", "name": NAME, "url": BASE + "/",
-         "alternateName": [HANDLE, "@" + HANDLE, "Mohamed K Mahdy", "Mohamed Mahdy"],
+         "alternateName": [HANDLE, "@" + HANDLE, "Mohamed K Mahdy", "Mohamed Mahdy", "Mahdy"],
          "givenName": "Mohamed", "familyName": "Mahdy",
          "mainEntityOfPage": {"@id": BASE + "/#profile"},
          "image": BASE + "/img/headshot.jpg", "jobTitle": html.unescape(ROLE),
