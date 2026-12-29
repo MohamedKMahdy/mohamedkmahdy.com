@@ -18,6 +18,7 @@ GITHUB = "https://github.com/MohamedKMahdy"
 X_PROFILE = "https://x.com/mohamedkmahdy"
 BIMPLUSAI = "https://bimplusai.com/"
 # Add only a verified public ORCID and published bibliographic metadata.
+RESEARCHGATE_URL = "https://www.researchgate.net/profile/Mohamed-Mahdy-33"
 ORCID_URL = "https://orcid.org/0009-0001-8593-0017"
 PAPER = None  # When live, use a dict with title, doi and authors (in published order).
 VERIFICATION = '<meta name="google-site-verification" content="Gh_Y4zDJrPsQuyGixeHalLNtRG6ToXv2HcZ_dXotk8M">\n'
@@ -37,6 +38,7 @@ def research_links():
         if not re.fullmatch(r"https://orcid\.org/(?:[0-9]{4}-){3}[0-9]{3}[0-9X]", ORCID_URL):
             raise ValueError("Check the ORCID URL")
         links.append(f'<a href="{ORCID_URL}" rel="me">ORCID</a>')
+    links.append(f'<a href="{RESEARCHGATE_URL}" rel="me">ResearchGate</a>')
     if PAPER:
         if not re.fullmatch(r"10\.[0-9]{4,9}/[^\s]+", PAPER["doi"]) or NAME not in PAPER["authors"]:
             raise ValueError("Check the DOI and published author list")
@@ -73,6 +75,7 @@ def person_ld():
     person = next(item for item in graph if item["@type"] == "Person")
     if ORCID_URL:
         person["sameAs"].append(ORCID_URL)
+    person["sameAs"].append(RESEARCHGATE_URL)
     if PAPER:
         graph.append({"@type": "ScholarlyArticle", "@id": doi_url(), "url": doi_url(),
                       "name": PAPER["title"], "identifier": PAPER["doi"],
