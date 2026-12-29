@@ -103,8 +103,8 @@ nav .portfolio {
 footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding: 0 4px; color: var(--md-quiet); }
 .save { font-weight: 430; font-size: 13px; gap: 6px; }
 .save svg { height: 16px; width: 16px; }
-.skip { position: absolute; left: -10000px; }
-.skip:focus { top: 8px; left: 8px; background: var(--md-panel); padding: 8px; z-index: 1; }
+.skip { position: absolute; inset-inline-start: -10000px; }
+.skip:focus { top: 8px; inset-inline-start: 8px; background: var(--md-panel); padding: 8px; z-index: 1; }
 @media (max-width: 850px) {
   article { padding: 37px 38px 0; }
   .identity { gap: 20px; }
