@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the single-page personal site. All portfolio content lives on BIMplusAI."""
+"""Build the personal site and public profile directory. All portfolio content lives on BIMplusAI."""
 import hashlib
 import html
 import json
@@ -23,6 +23,20 @@ RESEARCHGATE_URL = "https://www.researchgate.net/profile/Mohamed-Mahdy-33"
 ORCID_URL = "https://orcid.org/0009-0001-8593-0017"
 PAPER = None  # When live, use a dict with title, doi and authors (in published order).
 VERIFICATION = '<meta name="google-site-verification" content="Gh_Y4zDJrPsQuyGixeHalLNtRG6ToXv2HcZ_dXotk8M">\n'
+
+EXTRA_PROFILES = [
+    ("ResearchGate", RESEARCHGATE_URL),
+    ("BIMplusAI", BIMPLUSAI + "authors/mohamedkmahdy"),
+    ("YouTube", "https://www.youtube.com/@mohamedkmahdy"),
+    ("DEV Community", "https://dev.to/mohamedkmahdy"),
+    ("Medium", "https://mohamedkmahdy.medium.com/"),
+    ("GitLab", "https://gitlab.com/mohamedkmahdy"),
+    ("Stack Overflow", "https://stackoverflow.com/users/33409225/mohamedkmahdy"),
+    ("Gravatar", "https://gravatar.com/rainy14e9593f42"),
+    ("Speckle Community", "https://speckle.community/u/mohamedkmahdy"),
+    ("Autodesk Community", "https://forums.autodesk.com/t5/user/viewprofilepage/user-id/19875873"),
+]
+
 
 def asset(name):
     return (SITE / "assets" / name).read_text(encoding="utf-8").strip()
@@ -84,12 +98,7 @@ def person_ld(lang):
     person = next(item for item in graph if item["@type"] == "Person")
     if ORCID_URL:
         person["sameAs"].append(ORCID_URL)
-    person["sameAs"].extend([RESEARCHGATE_URL, BIMPLUSAI + "authors/mohamedkmahdy",
-        "https://www.youtube.com/@mohamedkmahdy", "https://dev.to/mohamedkmahdy",
-        "https://mohamedkmahdy.medium.com/", "https://gitlab.com/mohamedkmahdy",
-        "https://stackoverflow.com/users/33409225/mohamedkmahdy",
-        "https://gravatar.com/rainy14e9593f42", "https://speckle.community/u/mohamedkmahdy",
-        "https://forums.autodesk.com/t5/user/viewprofilepage/user-id/19875873"])
+    person["sameAs"].extend(url for _, url in EXTRA_PROFILES)
     if PAPER:
         graph.append({"@type": "ScholarlyArticle", "@id": doi_url(), "url": doi_url(),
                       "name": PAPER["title"], "identifier": PAPER["doi"],
@@ -216,6 +225,50 @@ addEventListener("hashchange", followPortfolioBookmark);
 """
 
 
+def build_profiles():
+    url = BASE + "/profiles/"
+    links = dict(EXTRA_PROFILES, LinkedIn=LINKEDIN, GitHub=GITHUB, X=X_PROFILE, ORCID=ORCID_URL)
+    groups = [
+        ("Professional", ["LinkedIn", "X", "Gravatar"]),
+        ("Research", ["ORCID", "ResearchGate"]),
+        ("BIM & AI", ["BIMplusAI", "Autodesk Community", "Speckle Community"]),
+        ("Development", ["GitHub", "GitLab", "Stack Overflow"]),
+        ("Writing & video", ["DEV Community", "Medium", "YouTube"]),
+    ]
+    sections = []
+    for label, names in groups:
+        rows = "".join(
+            f'<li><a rel="me" href="{html.escape(links[key])}">{key}<span aria-hidden="true">↗</span></a></li>'
+            for key in names if links[key]
+        )
+        sections.append(f'<section><h2>{html.escape(label)}</h2><ul>{rows}</ul></section>')
+    return f"""<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public profiles | {NAME}</title>
+<meta name="description" content="Find Mohamed K. Mahdy (@{HANDLE}) on BIMplusAI, GitHub, LinkedIn, ORCID and other research and developer platforms.">
+<link rel="canonical" href="{url}">
+<link rel="icon" type="image/svg+xml" href="/{versioned('assets/favicon.svg')}">
+<link rel="stylesheet" href="/{versioned('profile.css')}">
+<link rel="stylesheet" href="/{versioned('assets/directory.css')}">
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"ProfilePage","url":url,"mainEntity":{"@type":"Person","@id":BASE+"/#person","name":NAME,"alternateName":[HANDLE, AR_NAME, "Mohamed Mahdy"],"url":BASE+"/","image":BASE+"/img/headshot.jpg","sameAs":[u for u in links.values() if u]}},ensure_ascii=False)}</script>
+</head>
+<body><main>
+<article>
+<header class="identity">
+<a href="/" aria-label="Back to {NAME}"><img class="portrait" src="/{versioned('img/headshot.jpg')}" alt="" width="78" height="78"></a>
+<div><h1>{NAME}</h1><p class="role">{ROLE}</p></div>
+</header>
+<p class="intro">I build software and AI systems for architects and engineers.</p>
+<div class="directory">{''.join(sections)}</div>
+</article>
+<footer><a class="save" href="/">← mohamedkmahdy.com</a><span class="save">@{HANDLE}</span></footer>
+</main></body></html>
+"""
+
+
 def build():
     css = asset("tokens.css") + "\n\n" + asset("profile.css") + "\n"
     (SITE / "profile.css").write_text(css, encoding="utf-8")
@@ -224,11 +277,14 @@ def build():
         (SITE / lang).mkdir(exist_ok=True)
         (SITE / lang / "index.html").write_text(build_index(lang), encoding="utf-8")
     (SITE / "Mohamed-K-Mahdy.vcf").write_bytes(contact_card())
+    (SITE / "profiles").mkdir(exist_ok=True)
+    (SITE / "profiles/index.html").write_text(build_profiles(), encoding="utf-8")
     (SITE / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{BASE}/</loc></url>
   <url><loc>{BASE}/de/</loc></url>
   <url><loc>{BASE}/ar/</loc></url>
+  <url><loc>{BASE}/profiles/</loc></url>
 </urlset>
 """, encoding="utf-8")
     (SITE / "404.html").write_text(f"""<!doctype html>
