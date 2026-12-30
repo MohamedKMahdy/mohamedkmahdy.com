@@ -111,11 +111,11 @@ def build_index(ar=False):
     bio = f"""
       <p>أطوّر برمجيات وأنظمة ذكاء اصطناعي للمعماريين والمهندسين. في شركة Sweco، أساعد فرق المشاريع على التخطيط للتحوّل الرقمي وتحديد المهام التي يمكن أتمتتها.</p>
       <p>في بحثي بجامعة ميونخ التقنية، درست كيف يمكن للذكاء الاصطناعي أن يتعلّم أسلوب المصمّم من سجلّات Revit، ثم يؤتمت الخطوات المتكرّرة.</p>{research_links()}
-      <p>أنشر <a href="{BIMPLUSAI}" lang="en">BIMplusAI</a>، وهي نشرة مجانية ومنصّة لعرض مشاريع نمذجة معلومات البناء والذكاء الاصطناعي. يمكنك قراءة <a href="{BIMPLUSAI}authors/mohamedkmahdy" hreflang="en">دروسي عن استخدام الأدوات</a> بالإنجليزية أو مشاركة مشروعك.</p>
+      <p>أنشر <a href="{BIMPLUSAI}" lang="en">BIMplusAI</a>، وهي نشرة مجانية ومنصّة لعرض مشاريع نمذجة معلومات البناء والذكاء الاصطناعي. يمكنك استكشاف المشاريع أو مشاركة مشروعك.</p>
     """ if ar else f"""
       <p>I build software and AI systems for architects and engineers. At Sweco, I help project teams plan their digital transformation and decide what to automate.</p>
       <p>My research at the Technical University of Munich explored how AI can learn a designer’s Revit workflow and automate it.</p>{research_links()}
-      <p>I also run BIMplusAI, a free newsletter and project showcase. Read my <a href="{BIMPLUSAI}authors/mohamedkmahdy">BIM software tutorials</a>, explore the projects or share yours at <a href="{BIMPLUSAI}">{BIMPLUSAI.rstrip("/")}</a></p>
+      <p>I also run BIMplusAI, a free newsletter and project showcase. Explore the projects or share yours at <a href="{BIMPLUSAI}">{BIMPLUSAI.rstrip("/")}</a></p>
     """
     og = versioned("og-image.png")
     return f"""<!doctype html>
