@@ -239,6 +239,8 @@ def build_profiles():
             f'<li><a rel="me" href="{html.escape(links[key])}">{key}<span aria-hidden="true">↗</span></a></li>'
             for key in names if links[key]
         )
+        if label == "Research":
+            rows = '<li><a href="/research/">Revit research</a></li>' + rows
         sections.append(f'<section><h2>{html.escape(label)}</h2><ul>{rows}</ul></section>')
     return f"""<!doctype html>
 <html lang="en" dir="ltr">
@@ -267,6 +269,46 @@ def build_profiles():
 """
 
 
+def build_research():
+    url = BASE + "/research/"
+    title = "Learning from Revit workflows | " + NAME
+    description = "Mohamed K. Mahdy’s MSc research at the Technical University of Munich explored how AI can learn a designer’s workflow from Revit logs."
+    page = {
+        "@context": "https://schema.org", "@type": "WebPage",
+        "url": url, "name": title, "description": description, "inLanguage": "en",
+        "author": {"@type": "Person", "@id": BASE + "/#person", "url": BASE + "/",
+                   "name": NAME, "alternateName": [AR_NAME, HANDLE, "Mohamed Mahdy"],
+                   "sameAs": [ORCID_URL, RESEARCHGATE_URL]},
+    }
+    return f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/{versioned('assets/favicon.svg')}">
+<link rel="stylesheet" href="/{versioned('profile.css')}">
+<script type="application/ld+json">{json.dumps(page, ensure_ascii=False)}</script>
+</head><body><main>
+<article>
+<p class="save">MSc research · Technical University of Munich</p>
+<h1>Learning from Revit workflows</h1>
+<p class="role"><a href="/">{NAME}</a> · <span lang="ar" dir="rtl">{AR_NAME}</span></p>
+<div class="bio">
+<p>Can AI learn how a designer works in Revit well enough to automate the repetitive parts? At the Technical University of Munich, I explored that question using Revit logs.</p>
+<p>Imagine a designer preparing floor plans for a drawing set. For each level, they duplicate a view, rename it and apply a view template. On one floor, they also adjust the crop to show a courtyard.</p>
+<p>A log can record the sequence of commands. The harder question is which steps belong to the routine. Should the next plan inherit the same crop, or was that a decision about one particular floor?</p>
+<p>That distinction is what interests me about workflow automation. I want a tool that can repeat the setup and leave the designer in control of what the drawing shows.</p>
+<p lang="ar" dir="rtl">في بحثي للماجستير بجامعة ميونخ التقنية، درست كيف يمكن للذكاء الاصطناعي أن يتعلّم من سجلات Revit لأتمتة الخطوات المتكررة في عمل المصمّم.</p>
+<p><a href="{ORCID_URL}">ORCID</a> · <a href="{RESEARCHGATE_URL}">ResearchGate</a> · <a href="/profiles/">All profiles</a></p>
+</div>
+</article>
+<footer><a class="save" href="/">← mohamedkmahdy.com</a><a class="save" href="{BIMPLUSAI}authors/{HANDLE}">BIMplusAI ↗</a></footer>
+</main></body></html>
+"""
+
+
 def build():
     css = asset("tokens.css") + "\n\n" + asset("profile.css") + "\n"
     (SITE / "profile.css").write_text(css, encoding="utf-8")
@@ -275,6 +317,8 @@ def build():
         (SITE / lang).mkdir(exist_ok=True)
         (SITE / lang / "index.html").write_text(build_index(lang), encoding="utf-8")
     (SITE / "Mohamed-K-Mahdy.vcf").write_bytes(contact_card())
+    (SITE / "research").mkdir(exist_ok=True)
+    (SITE / "research/index.html").write_text(build_research(), encoding="utf-8")
     (SITE / "profiles").mkdir(exist_ok=True)
     (SITE / "profiles/index.html").write_text(build_profiles(), encoding="utf-8")
     (SITE / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -282,6 +326,7 @@ def build():
   <url><loc>{BASE}/</loc></url>
   <url><loc>{BASE}/de/</loc></url>
   <url><loc>{BASE}/ar/</loc></url>
+  <url><loc>{BASE}/research/</loc></url>
   <url><loc>{BASE}/profiles/</loc></url>
 </urlset>
 """, encoding="utf-8")
