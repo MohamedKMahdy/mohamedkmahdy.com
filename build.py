@@ -52,10 +52,11 @@ def doi_url():
     return "https://doi.org/" + quote(PAPER["doi"], safe="/")
 
 
-def person_ld(ar=False):
+def person_ld(lang):
+    ar = lang == "ar"
     # Structured data (schema.org) for search engines: who the site belongs to. Facts only.
     data = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": NAME, "alternateName": HANDLE, "inLanguage": ["en", "ar"],
+        {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": NAME, "alternateName": HANDLE, "inLanguage": ["en", "ar", "de"],
          "publisher": {"@id": BASE + "/#person"}},
         {"@type": "ProfilePage", "@id": BASE + "/#profile", "url": BASE + "/", "isPartOf": {"@id": BASE + "/#website"},
          "name": NAME + " | " + html.unescape(ROLE), "mainEntity": {"@id": BASE + "/#person"}},
@@ -74,14 +75,21 @@ def person_ld(ar=False):
          "url": BIMPLUSAI, "publisher": {"@id": BASE + "/#person"}}]}
     graph = data["@graph"]
     profile = graph[1]
-    profile["inLanguage"] = "ar" if ar else "en"
+    profile["inLanguage"] = lang
+    if lang == "de":
+        profile.update({"@id": BASE + "/de/#profile", "url": BASE + "/de/"})
     if ar:
         profile.update({"@id": BASE + "/ar/#profile", "url": BASE + "/ar/",
                         "name": AR_NAME + " | " + html.unescape(ROLE)})
     person = next(item for item in graph if item["@type"] == "Person")
     if ORCID_URL:
         person["sameAs"].append(ORCID_URL)
-    person["sameAs"].extend([RESEARCHGATE_URL, BIMPLUSAI + "authors/mohamedkmahdy"])
+    person["sameAs"].extend([RESEARCHGATE_URL, BIMPLUSAI + "authors/mohamedkmahdy",
+        "https://www.youtube.com/@mohamedkmahdy", "https://dev.to/mohamedkmahdy",
+        "https://mohamedkmahdy.medium.com/", "https://gitlab.com/mohamedkmahdy",
+        "https://stackoverflow.com/users/33409225/mohamedkmahdy",
+        "https://gravatar.com/rainy14e9593f42", "https://speckle.community/u/mohamedkmahdy",
+        "https://forums.autodesk.com/t5/user/viewprofilepage/user-id/19875873"])
     if PAPER:
         graph.append({"@type": "ScholarlyArticle", "@id": doi_url(), "url": doi_url(),
                       "name": PAPER["title"], "identifier": PAPER["doi"],
@@ -99,15 +107,21 @@ def contact_card():
     return "\r\n".join(lines).encode("utf-8")
 
 
-def build_index(ar=False):
+def build_index(lang="en"):
+    ar, de = lang == "ar", lang == "de"
     name = AR_NAME if ar else NAME
-    lang, direction = ("ar", "rtl") if ar else ("en", "ltr")
-    url = BASE + ("/ar/" if ar else "/")
-    location = "ميونخ، ألمانيا" if ar else "Munich, Germany"
-    description = (f"محمد مهدي (@{HANDLE})، مهندس حلول نمذجة معلومات البناء والذكاء الاصطناعي في ميونخ. تعرّف على أبحاثي وأدواتي ودروسي على BIMplusAI."
-                   if ar else f"{NAME} (@{HANDLE}), {ROLE} in Munich. Explore BIMplusAI or connect on LinkedIn, GitHub and X.")
-    switch = ('<a class="save language" href="/" lang="en" hreflang="en">English</a>' if ar else
-              '<a class="save language" href="/ar/" lang="ar" hreflang="ar">العربية</a>')
+    direction = "rtl" if ar else "ltr"
+    paths = {"en": "/", "ar": "/ar/", "de": "/de/"}
+    url = BASE + paths[lang]
+    location = "ميونخ، ألمانيا" if ar else "München, Deutschland" if de else "Munich, Germany"
+    description = {
+        "en": f"Mohamed Mahdy (@{HANDLE}), {ROLE} in Munich. Explore BIMplusAI or connect on LinkedIn, GitHub and X.",
+        "de": f"Mohamed Mahdy (@{HANDLE}), {ROLE} in München. Software und KI für Architektur und Ingenieurwesen.",
+        "ar": f"محمد مهدي (Mohamed Mahdy)، مهندس حلول نمذجة معلومات البناء والذكاء الاصطناعي في ميونخ. تعرّف على أبحاثي وأعمالي على BIMplusAI."
+    }[lang]
+    switch = " ".join(f'<a class="save language" href="{paths[key]}" lang="{key}" hreflang="{key}">{label}</a>'
+                      for key, label in [("en","English"), ("de","Deutsch"), ("ar","العربية")] if key != lang)
+    other_name = '<bdi lang="en">Mohamed Mahdy</bdi>' if ar else '<bdi lang="ar">محمد مهدي</bdi>'
     bio = f"""
       <p>أطوّر برمجيات وأنظمة ذكاء اصطناعي للمعماريين والمهندسين. في شركة Sweco، أساعد فرق المشاريع على التخطيط للتحوّل الرقمي وتحديد المهام التي يمكن أتمتتها.</p>
       <p>في بحثي بجامعة ميونخ التقنية، درست كيف يمكن للذكاء الاصطناعي أن يتعلّم أسلوب المصمّم من سجلّات Revit، ثم يؤتمت الخطوات المتكرّرة.</p>{research_links()}
@@ -116,6 +130,12 @@ def build_index(ar=False):
       <p>I build software and AI systems for architects and engineers. At Sweco, I help project teams plan their digital transformation and decide what to automate.</p>
       <p>My research at the Technical University of Munich explored how AI can learn a designer’s Revit workflow and automate it.</p>{research_links()}
       <p>I also run BIMplusAI, a free newsletter and project showcase. Explore the projects or share yours at <a href="{BIMPLUSAI}">{BIMPLUSAI.rstrip("/")}</a></p>
+    """
+    if de:
+        bio = f"""
+      <p>Ich entwickle Software und KI-Systeme für Architektur- und Ingenieurbüros. Bei Sweco unterstütze ich Projektteams dabei, ihre digitale Transformation zu planen und geeignete Aufgaben für die Automatisierung auszuwählen.</p>
+      <p>An der Technischen Universität München habe ich untersucht, wie KI die Arbeitsweise eines Planers in Revit erlernen und automatisieren kann.</p>{research_links()}
+      <p>Außerdem betreibe ich BIMplusAI, einen kostenlosen Newsletter mit einer Plattform für Projekte. Auf <a href="{BIMPLUSAI}">bimplusai.com</a> kannst du Projekte entdecken oder dein eigenes vorstellen.</p>
     """
     og = versioned("og-image.png")
     return f"""<!doctype html>
@@ -127,6 +147,7 @@ def build_index(ar=False):
 <meta name="description" content="{description}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en" href="{BASE}/">
+<link rel="alternate" hreflang="de" href="{BASE}/de/">
 <link rel="alternate" hreflang="ar" href="{BASE}/ar/">
 <link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:title" content="{name} | {ROLE}">
@@ -145,15 +166,16 @@ def build_index(ar=False):
 <link rel="icon" type="image/svg+xml" href="/{versioned('assets/favicon.svg')}">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/{versioned('profile.css')}">
-{person_ld(ar)}{VERIFICATION}</head>
+{person_ld(lang)}{VERIFICATION}</head>
 <body>
-<a class="skip" href="#main">{"انتقل إلى المحتوى" if ar else "Skip to content"}</a>
+<a class="skip" href="#main">{"انتقل إلى المحتوى" if ar else "Zum Inhalt" if de else "Skip to content"}</a>
 <main id="main">
   <article aria-labelledby="name">
     <header class="identity">
       <img class="portrait" src="/{versioned('img/headshot.jpg')}" alt="{name}" width="82" height="82">
       <div>
         <h1 id="name">{name}</h1>
+        <div class="also">{other_name}</div>
         <div class="meta">
           <p class="role" dir="ltr" lang="en">{ROLE}</p>
           <p class="place"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>{location}</p>
@@ -163,19 +185,19 @@ def build_index(ar=False):
     <div class="bio" id="about">
       {bio.strip()}
     </div>
-    <nav id="contact" aria-label="{'التواصل والأعمال' if ar else 'Contact and work'}">
-      <a href="mailto:{EMAIL}" title="{EMAIL}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.3" y="4.5" width="19.4" height="15" rx="3"/><path d="m3.3 6 7.1 5.6q1.6 1.3 3.2 0L20.7 6"/></svg><span>{"البريد الإلكتروني" if ar else "Email"}</span></a>
+    <nav id="contact" aria-label="{'التواصل والأعمال' if ar else 'Kontakt und Projekte' if de else 'Contact and work'}">
+      <a href="mailto:{EMAIL}" title="{EMAIL}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.3" y="4.5" width="19.4" height="15" rx="3"/><path d="m3.3 6 7.1 5.6q1.6 1.3 3.2 0L20.7 6"/></svg><span>{"البريد الإلكتروني" if ar else "E-Mail" if de else "Email"}</span></a>
       <a rel="me" href="{LINKEDIN}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7.3 10.6v6.2M7.3 7.3v.05M11.5 16.8v-6.2M11.5 13.3a2.7 2.7 0 0 1 5.4 0v3.5" stroke-width="1.85"/></svg><span>LinkedIn</span></a>
       <a rel="me" href="{GITHUB}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.8 21.4c-4.1 1.3-4-1.6-5.7-2.6m11.8 3.1v-3.1c.1-1-.2-2-1-2.7 3.4-.4 6.9-1.5 6.9-7.1a5.3 5.3 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.5a13.6 13.6 0 0 0-6.6 0C6 1.1 4.8 1.5 4.8 1.5a5 5 0 0 0-.1 3.7A5.3 5.3 0 0 0 3.2 9c0 5.6 3.5 6.7 6.9 7.1a3.7 3.7 0 0 0-1.1 2.7v3.1"/></svg><span>GitHub</span></a>
       <a class="x-profile" rel="me" href="{X_PROFILE}" aria-label="X, @mohamedkmahdy" title="X · @mohamedkmahdy"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 2.2h5.94l5.48 7.24 6.24-7.24h2.08l-7.36 8.53L22.5 21.8h-5.96l-5.87-7.94-6.86 7.94H1.7l7.99-9.24Zm2.91 1.52 12.36 16.56h2.26L7.16 3.72Z"/></svg></a>
-      <a class="portfolio" id="work" href="{BIMPLUSAI}" title="BIMplusAI · {'سجّل الدخول لعرض المشاريع' if ar else 'Sign in to view projects'}">
-        {"تصفّح أعمالي" if ar else "View portfolio"}
+      <a class="portfolio" id="work" href="{BIMPLUSAI}" title="BIMplusAI · {'سجّل الدخول لعرض المشاريع' if ar else 'Für Projekte anmelden' if de else 'Sign in to view projects'}">
+        {"تصفّح أعمالي" if ar else "Portfolio ansehen" if de else "View portfolio"}
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg>
       </a>
     </nav>
   </article>
   <footer>
-    <a class="save" download="Mohamed-K-Mahdy.vcf" href="/Mohamed-K-Mahdy.vcf"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M19 6v6m-3-3h6"/></svg><span>{"حفظ بياناتي" if ar else "Save contact"}</span></a>
+    <a class="save" download="Mohamed-K-Mahdy.vcf" href="/Mohamed-K-Mahdy.vcf"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M19 6v6m-3-3h6"/></svg><span>{"حفظ بياناتي" if ar else "Kontakt speichern" if de else "Save contact"}</span></a>
     {switch}
     <a class="save" dir="ltr" rel="me" href="{X_PROFILE}" aria-label="X profile, @{HANDLE}"><span>@{HANDLE}</span></a>
   </footer>
@@ -198,12 +220,14 @@ def build():
     css = asset("tokens.css") + "\n\n" + asset("profile.css") + "\n"
     (SITE / "profile.css").write_text(css, encoding="utf-8")
     (SITE / "index.html").write_text(build_index(), encoding="utf-8")
-    (SITE / "ar").mkdir(exist_ok=True)
-    (SITE / "ar/index.html").write_text(build_index(ar=True), encoding="utf-8")
+    for lang in ("ar", "de"):
+        (SITE / lang).mkdir(exist_ok=True)
+        (SITE / lang / "index.html").write_text(build_index(lang), encoding="utf-8")
     (SITE / "Mohamed-K-Mahdy.vcf").write_bytes(contact_card())
     (SITE / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{BASE}/</loc></url>
+  <url><loc>{BASE}/de/</loc></url>
   <url><loc>{BASE}/ar/</loc></url>
 </urlset>
 """, encoding="utf-8")
@@ -225,7 +249,7 @@ def build():
 </body>
 </html>
 """, encoding="utf-8")
-    print("Built personal profile, contact card and bilingual sitemap.")
+    print("Built personal profile, contact card and multilingual sitemap.")
 
 
 if __name__ == "__main__":

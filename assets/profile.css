@@ -138,3 +138,9 @@ footer { flex-wrap: wrap; column-gap: 8px; }
   footer .save { font-size: 12px; }
   footer { padding-inline: 0; column-gap: 4px; }
 }
+.also { color: var(--md-quiet); font-size: 15px; line-height: 1.5; margin: 3px 0 6px; }
+.also bdi:lang(ar) { font-size: 17px; }
+@media (max-width: 500px) {
+  footer { display: grid; grid-template-columns: repeat(2, auto); }
+  footer .save:nth-child(even) { justify-self: end; }
+}
